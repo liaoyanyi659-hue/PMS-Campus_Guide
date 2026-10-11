@@ -29,7 +29,31 @@
   const say = (v) => {
     $("#notice").textContent = v;
   };
+  const reviewText=s=>window.PMS_UI.translate(s);
+  let reviewPhotoEpoch=0,reviewPhotoURLs=[],reviewPhotoControllers=[];
+  function clearReviewPhotos(){reviewPhotoEpoch++;reviewPhotoControllers.forEach(c=>c.abort());reviewPhotoControllers=[];reviewPhotoURLs.forEach(s=>URL.revokeObjectURL(s));reviewPhotoURLs=[];}
+  function reviewCard(p){
+    const pending=p.status==='pending',privatePost=p.status!=='published';
+    const images=(p.images||[]).map(id=>privatePost?`<a data-review-photo-link="${Number(id)}" target="_blank" rel="noopener noreferrer"><img data-review-photo="${Number(id)}" alt="${esc(p.title)}" data-user-content><span>Open full photo</span></a>`:`<a href="${esc(base+'?action=image&id='+Number(id))}" target="_blank" rel="noopener noreferrer"><img src="${esc(base+'?action=image&id='+Number(id))}" alt="${esc(p.title)}" data-user-content loading="lazy"><span>Open full photo</span></a>`).join('');
+    const actions=pending?`<button data-post-review="${Number(p.id)}" data-decision="approve" ${images?'disabled':''}>Approve post</button><button class="secondary" data-post-review="${Number(p.id)}" data-decision="reject" ${images?'disabled':''}>Reject post</button>`:['published','hidden'].includes(p.status)?`<button data-moderate="${Number(p.id)}">${p.status==='hidden'?'Restore':'Hide'}</button><button class="secondary" data-pin="${Number(p.id)}">${p.is_pinned?'Unpin':'Pin'}</button>`:'';
+    return `<article class="record" data-review-record="${Number(p.id)}"><h3><span data-user-content>${esc(p.title)}</span></h3><small>#${Number(p.id)} · <span data-user-content>${esc(p.nickname)}</span>${p.is_anonymous?' (anonymous publicly)':''}</small><span class="badge">${pending?'Awaiting review':p.status==='rejected'?'Not approved':esc(p.status)}</span><p data-user-content>${esc(p.body)}</p>${p.category==='lost_found'?`<p data-user-content>${esc(p.lf_kind)} · ${esc(p.lf_location)} · ${esc(p.lf_date)}</p>`:''}<div class="photo-grid">${images}</div>${pending?`<label>Review note (required when rejecting)<textarea data-post-review-note="${Number(p.id)}" rows="2" maxlength="500" data-user-content></textarea></label>`:p.review_note?`<p><span>Review note</span>: <span data-user-content>${esc(p.review_note)}</span></p>`:''}<div class="actions">${actions}<a href="community.html?post=${Number(p.id)}" target="_blank" rel="noopener">View & comments ↗</a></div></article>`;
+  }
+  async function loadReviewPhotos(){
+    const epoch=reviewPhotoEpoch;
+    await Promise.all([...document.querySelectorAll('[data-review-record]')].map(async card=>{
+      try{await Promise.all([...card.querySelectorAll('[data-review-photo]')].map(async img=>{
+        const controller=new AbortController();reviewPhotoControllers.push(controller);const timer=setTimeout(()=>controller.abort(),30000);
+        try{const url=new URL(base);url.searchParams.set('action','private_post_image');url.searchParams.set('id',img.dataset.reviewPhoto);
+          const response=await fetch(url,{headers:{Authorization:'Bearer '+token},credentials:'omit',cache:'no-store',signal:controller.signal});
+          if(!response.ok)throw Error();const blob=await response.blob();if(epoch!==reviewPhotoEpoch)return;const src=URL.createObjectURL(blob);reviewPhotoURLs.push(src);img.src=src;img.closest('a').href=src;
+          await img.decode();
+        }finally{clearTimeout(timer);}
+      }));if(epoch===reviewPhotoEpoch)card.querySelectorAll('[data-post-review]').forEach(b=>b.disabled=false);
+      }catch(e){if(epoch===reviewPhotoEpoch){const note=document.createElement('p');note.textContent=reviewText('Could not load private photos. Reload before reviewing.');card.append(note);}}
+    }));
+  }
   function sessionOff() {
+    clearReviewPhotos();
     token = "";
     user = null;
     document.dispatchEvent(new CustomEvent("pms-admin-session", { detail: null }));
@@ -213,6 +237,7 @@
       }).join(''));
     }
     if (tab === "forum") {
+      clearReviewPhotos();
       const r = await api("admin_forum", undefined, {
         q: $("#forum-search").value,
         status: $("#forum-status").value,
@@ -221,12 +246,10 @@
       forum = r.posts;
       $("#forum-list").innerHTML =
         forum
-          .map(
-            (p) =>
-              `<article class="record"><h3><span data-user-content>${esc(p.title)}</span></h3><small>#${Number(p.id)} · <span data-user-content>${esc(p.nickname)}</span>${p.is_anonymous ? " (anonymous publicly)" : ""}</small><span class="badge">${esc(p.status)}</span><p data-user-content>${esc(p.body.slice(0, 400))}</p><div class="actions"><button data-moderate="${Number(p.id)}">${p.status === "hidden" ? "Restore" : "Hide"}</button><button class="secondary" data-pin="${Number(p.id)}">${p.is_pinned ? "Unpin" : "Pin"}</button><a href="community.html?post=${Number(p.id)}" target="_blank" rel="noopener">View & comments ↗</a></div></article>`,
-          )
+          .map(reviewCard)
           .join("") || "<p>No posts found.</p>";
       pager("forum", r.has_more);
+      await loadReviewPhotos();
       const reports = (await api("admin_reports")).reports;
       $("#report-list").innerHTML =
         reports
@@ -262,6 +285,7 @@
     const b = e.target.closest("[data-tab]");
     if (!b) return;
     tab = b.dataset.tab;
+    if(tab!=='forum')clearReviewPhotos();
     document
       .querySelectorAll(".panel")
       .forEach((p) => (p.hidden = p.id !== tab));
@@ -624,6 +648,15 @@
         await load();
         say("Photo updated.");
       });
+    if(b.dataset.postReview)run(b,async()=>{
+      const id=Number(b.dataset.postReview),p=forum.find(p=>Number(p.id)===id);
+      if(!p||p.status!=='pending')return;
+      const note=$(`[data-post-review-note="${id}"]`).value.trim();
+      if(b.dataset.decision==='reject'&&!note)throw Error(reviewText('Enter a review note before rejecting.'));
+      if(!confirm(reviewText(b.dataset.decision==='approve'?'Approve this version of the post?':'Reject this version of the post?')))return;
+      await api('review_post',{id,review_version:Number(p.review_version),decision:b.dataset.decision,note});
+      await load();say(reviewText('Post review saved.'));
+    });
     const pid = b.dataset.moderate || b.dataset.pin;
     if (pid)
       run(b, async () => {

@@ -1,4 +1,24 @@
 window.PMS_UI_COPY = [
+["Open full photo", "Buka foto penuh", "打开完整照片"],
+["Submit for review", "Hantar untuk semakan", "提交审核"],
+["Save and resubmit", "Simpan dan hantar semula", "保存并重新提交审核"],
+["Awaiting review", "Menunggu semakan", "待审核"],
+["Not approved", "Tidak diluluskan", "未获批准"],
+["Approve post", "Luluskan siaran", "批准帖子"],
+["Reject post", "Tolak siaran", "拒绝帖子"],
+["Review note (required when rejecting)", "Catatan semakan (wajib jika ditolak)", "审核备注（拒绝时必填）"],
+["Enter a review note before rejecting.", "Masukkan catatan sebelum menolak.", "请填写拒绝原因。"],
+["Approve this version of the post?", "Luluskan versi siaran ini?", "批准这个版本的帖子？"],
+["Reject this version of the post?", "Tolak versi siaran ini?", "拒绝这个版本的帖子？"],
+["Post review saved.", "Semakan siaran disimpan.", "帖子审核已保存。"],
+["Post changed. Reload before editing or reviewing.", "Siaran berubah. Muat semula sebelum menyunting atau menyemak.", "帖子已更改，请重新加载后再修改或审核。"],
+["Pending posts must be reviewed in the Admin Forum page.", "Siaran menunggu perlu disemak pada halaman Forum pentadbir.", "待审帖子必须在 Admin 的 Forum 页面审核。"],
+["Forum review upgrade is required. Ask the administrator to install migration 10.", "Naik taraf semakan forum diperlukan. Minta pentadbir memasang migrasi 10.", "论坛审核尚未配置，请管理员安装升级 SQL 10。"],
+["Submitted for Admin review. It will appear publicly after approval. View it in My profile.", "Dihantar untuk semakan pentadbir. Siaran dipaparkan kepada umum selepas diluluskan. Lihat di Profil saya.", "已提交 Admin 审核，批准后才会公开。可在个人资料查看。"],
+["Changes sent for Admin review. The post will appear publicly after approval.", "Perubahan dihantar untuk semakan pentadbir. Siaran dipaparkan kepada umum selepas diluluskan.", "修改已提交 Admin 审核，批准后帖子才会公开。"],
+["Only you and administrators can view this post until it is approved.", "Hanya anda dan pentadbir boleh melihat siaran ini sehingga diluluskan.", "批准前，只有你和 Admin 可以查看这个帖子。"],
+["Review note", "Catatan semakan", "审核备注"],
+["Could not load private photos. Reload before reviewing.", "Foto peribadi gagal dimuatkan. Muat semula sebelum menyemak.", "未能加载私人照片，请重新加载后再审核。"],
 ["JTMK building, with teaching laboratories and the JMSK department. See the floor directory below.", "Bangunan JTMK dengan makmal pengajaran dan jabatan JMSK. Lihat panduan tingkat di bawah.", "JTMK 大楼设有教学实验室和 JMSK 部门，具体地点请看下方楼层目录。"],
 ["This building houses JP, JPA and the Examination Unit. BK classrooms and UPLI are listed below; JMSK is in the JTMK building.", "Bangunan ini menempatkan JP, JPA dan Unit Peperiksaan. Bilik BK dan UPLI disenaraikan di bawah; JMSK berada di bangunan JTMK.", "此大楼设有 JP、JPA 和考试单位；BK 课室与 UPLI 位置见下方目录。JMSK 位于 JTMK 大楼。"],
 ["JTMK building · courtyard and staircase", "Bangunan JTMK · ruang tengah dan tangga", "JTMK 大楼 · 中庭与楼梯"],
@@ -4489,9 +4509,9 @@ window.PMS_UI_COPY = [
     "设施报修 ↗"
   ],
   [
-    "Opens the PMS eComplaint website in a new tab.",
-    "Buka laman eComplaint PMS dalam tab baharu.",
-    "新窗口打开 PMS eComplaint 网站。"
+    "Sign in to prepare facility complaint documents.",
+    "Log masuk untuk menyediakan dokumen aduan fasiliti.",
+    "登录后准备设施报修文件。"
   ],
   [
     "Stay in the loop",

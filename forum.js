@@ -58,6 +58,20 @@
       if (v !== "" && v != null) u.searchParams.set(k, String(v));
     return u.href;
   };
+  const reviewText=s=>window.PMS_UI.translate(s);
+  let privatePhotoEpoch=0,privatePhotoURLs=[],privatePhotoControllers=[];
+  function clearPrivatePhotos(){privatePhotoEpoch++;privatePhotoControllers.forEach(c=>c.abort());privatePhotoControllers=[];privatePhotoURLs.forEach(s=>URL.revokeObjectURL(s));privatePhotoURLs=[];}
+  async function privatePhotos(){
+    clearPrivatePhotos();const epoch=privatePhotoEpoch;
+    try{await Promise.all([...document.querySelectorAll('[data-private-post-photo]')].map(async img=>{
+      const controller=new AbortController();privatePhotoControllers.push(controller);const timer=setTimeout(()=>controller.abort(),30000);
+      try{const response=await fetch(url('private_post_image',{id:img.dataset.privatePostPhoto}),{headers:{Authorization:'Bearer '+state.token},cache:'no-store',credentials:'omit',signal:controller.signal});
+        if(!response.ok)throw Error(reviewText('Could not load private photos. Reload before reviewing.'));
+        const blob=await response.blob();if(epoch!==privatePhotoEpoch)return;const src=URL.createObjectURL(blob);privatePhotoURLs.push(src);img.src=src;
+      }finally{clearTimeout(timer);}
+    }));}catch(e){if(epoch===privatePhotoEpoch)toast(reviewText('Could not load private photos. Reload before reviewing.'));}
+  }
+  $('#post-dialog').addEventListener('close',clearPrivatePhotos);
   let toastTimer;
   function toast(message) {
     $("#toast").textContent = message;
@@ -69,6 +83,7 @@
     $("#connection").classList.toggle("error", bad);
   }
   function setToken(token) {
+    if(!token){clearPrivatePhotos();$('#post-detail').replaceChildren();}
     state.token = token;
     try {
       if (token) sessionStorage.setItem("pms-forum-token", token);
@@ -164,6 +179,7 @@
     return false;
   }
   function photos(p) {
+    if(p.status!=='published')return p.images?.length?`<div class="photos ${p.images.length===1?'single':''}">${p.images.map(id=>`<img data-private-post-photo="${Number(id)}" alt="${esc(p.title)}" data-no-translate>`).join('')}</div>`:'';
     return p.images?.length
       ? `<div class="photos ${p.images.length === 1 ? "single" : ""}">${p.images.map((id) => `<a href="${esc(url("image", { id }))}" target="_blank" rel="noopener noreferrer"><img src="${esc(url("image", { id }))}" alt="${esc(p.title)}" data-no-translate loading="lazy" decoding="async"></a>`).join("")}</div>`
       : "";
@@ -173,7 +189,7 @@
         p.is_owner === true ||
         (state.user && Number(state.user.id) === Number(p.user_id)),
       admin = state.user?.role === "admin";
-    return `<article class="${detail ? "post-full" : "post-card"}"><div class="post-meta"><span class="avatar" aria-hidden="true">${p.is_anonymous ? "?" : p.avatar_user_id ? `<img src="${esc(url("avatar",{id:p.avatar_user_id}))}" alt="" loading="lazy">` : esc([...p.nickname][0] || "P")}</span><strong>${p.is_anonymous ? "<span>匿名同学</span>" : "<span data-no-translate>" + esc(p.nickname) + "</span>"}</strong>${p.is_anonymous && admin ? "<span data-no-translate>" + esc(p.nickname) + "</span>" : ""}<span class="date"><time data-date="${esc(p.created_at)}">${esc(date(p.created_at))}</time></span><span class="badge">${esc(labels[p.category])}</span>${p.is_pinned ? '<span class="badge pinned">置顶</span>' : ""}${p.status === "hidden" ? '<span class="badge">已隐藏</span>' : ""}</div>${detail ? `<h2><span data-no-translate>${esc(p.title)}</span></h2>` : `<button class="post-title" data-action="open" data-id="${p.id}"><span data-no-translate>${esc(p.title)}</span></button>`}<p class="post-text ${detail ? "" : "preview"}"><span data-no-translate>${esc(p.body)}</span></p>${p.category === "lost_found" ? `<p class="lost-meta"><span>${p.lf_kind === "found" ? "捡到" : "遗失"}</span> · <span data-no-translate>${esc(p.lf_location)}</span> · <span data-no-translate>${esc(p.lf_date)}</span> · <strong>${p.lf_resolved ? "已找回 / 已归还" : "仍在寻找 / 待认领"}</strong></p>` : ""}${p.status === "published" ? photos(p) : ""}<div class="post-actions">${p.status === "published" ? `<button data-action="like" data-id="${p.id}" class="${p.liked ? "liked" : ""}" aria-pressed="${!!p.liked}">${p.liked ? "♥" : "♡"} ${p.like_count}</button><button data-action="open" data-id="${p.id}">评论 ${p.comment_count}</button>` : ""}${(own || admin) && p.category === "lost_found" && p.status === "published" ? `<button data-action="resolve-lost" data-id="${p.id}">${p.lf_resolved ? "重新开放" : "标记已找回 / 已归还"}</button>` : ""}${own && p.status === "published" ? `<button data-action="edit" data-id="${p.id}">编辑</button>` : ""}${own || admin ? `<button data-action="delete" data-id="${p.id}">删除</button>` : ""}${admin ? `<button data-action="pin" data-id="${p.id}">${p.is_pinned ? "取消置顶" : "置顶"}</button><button data-action="hide" data-id="${p.id}">${p.status === "hidden" ? "恢复公开" : "隐藏"}</button>` : ""}${p.status === "published" ? `<button class="report" data-action="report" data-id="${p.id}">举报</button>` : ""}</div></article>`;
+    return `<article class="${detail ? "post-full" : "post-card"}"><div class="post-meta"><span class="avatar" aria-hidden="true">${p.is_anonymous ? "?" : p.avatar_user_id ? `<img src="${esc(url("avatar",{id:p.avatar_user_id}))}" alt="" loading="lazy">` : esc([...p.nickname][0] || "P")}</span><strong>${p.is_anonymous ? "<span>匿名同学</span>" : "<span data-no-translate>" + esc(p.nickname) + "</span>"}</strong>${p.is_anonymous && admin ? "<span data-no-translate>" + esc(p.nickname) + "</span>" : ""}<span class="date"><time data-date="${esc(p.created_at)}">${esc(date(p.created_at))}</time></span><span class="badge">${esc(labels[p.category])}</span>${p.is_pinned ? '<span class="badge pinned">置顶</span>' : ""}${p.status === "hidden" ? '<span class="badge">已隐藏</span>' : p.status==="pending"?'<span class="badge">Awaiting review</span>':p.status==="rejected"?'<span class="badge">Not approved</span>':""}</div>${detail ? `<h2><span data-no-translate>${esc(p.title)}</span></h2>` : `<button class="post-title" data-action="open" data-id="${p.id}"><span data-no-translate>${esc(p.title)}</span></button>`}<p class="post-text ${detail ? "" : "preview"}"><span data-no-translate>${esc(p.body)}</span></p>${p.category === "lost_found" ? `<p class="lost-meta"><span>${p.lf_kind === "found" ? "捡到" : "遗失"}</span> · <span data-no-translate>${esc(p.lf_location)}</span> · <span data-no-translate>${esc(p.lf_date)}</span> · <strong>${p.lf_resolved ? "已找回 / 已归还" : "仍在寻找 / 待认领"}</strong></p>` : ""}${photos(p)}<div class="post-actions">${p.status === "published" ? `<button data-action="like" data-id="${p.id}" class="${p.liked ? "liked" : ""}" aria-pressed="${!!p.liked}">${p.liked ? "♥" : "♡"} ${p.like_count}</button><button data-action="open" data-id="${p.id}">评论 ${p.comment_count}</button>` : ""}${(own || admin) && p.category === "lost_found" && p.status === "published" ? `<button data-action="resolve-lost" data-id="${p.id}">${p.lf_resolved ? "重新开放" : "标记已找回 / 已归还"}</button>` : ""}${own && ["published","pending","rejected"].includes(p.status) ? `<button data-action="edit" data-id="${p.id}">编辑</button>` : ""}${own || admin ? `<button data-action="delete" data-id="${p.id}">删除</button>` : ""}${admin && ["published","hidden"].includes(p.status) ? `<button data-action="pin" data-id="${p.id}">${p.is_pinned ? "取消置顶" : "置顶"}</button><button data-action="hide" data-id="${p.id}">${p.status === "hidden" ? "恢复公开" : "隐藏"}</button>` : ""}${p.status === "published" ? `<button class="report" data-action="report" data-id="${p.id}">举报</button>` : ""}</div></article>`;
   }
   function renderFeed() {
     const posts = [...state.posts.values()];
@@ -242,6 +258,12 @@
     state.current = { ...r.post, lastComment: after };
     if (state.posts.has(Number(id))) state.posts.set(Number(id), r.post);
     $("#post-detail").innerHTML = card(r.post, true);
+    if(r.post.status!=='published'){
+      const note=document.createElement('p');note.textContent=reviewText('Only you and administrators can view this post until it is approved.');$('#post-detail').prepend(note);
+      if(r.post.review_note){const reason=document.createElement('p');reason.setAttribute('data-no-translate','');reason.textContent=reviewText('Review note')+': '+r.post.review_note;$('#post-detail').append(reason);}
+    }
+    await privatePhotos();
+    if(request!==postRequest)return;
     if (appendComments)
       $("#comments").insertAdjacentHTML(
         "beforeend",
@@ -269,7 +291,7 @@
     $("#compose-form").elements.is_anonymous.disabled = !!edit;
     clearPreviews();
     $("#compose-title").textContent = edit ? "编辑帖子" : "分享校园日常";
-    $("#publish-button").textContent = edit ? "保存修改" : "发布";
+    $("#publish-button").textContent = reviewText(edit?'Save and resubmit':'Submit for review');
     $("#photo-input-wrap").hidden = !!edit;
     $("#edit-photo-note").hidden = !edit;
     if (edit)
@@ -363,19 +385,21 @@
     e.preventDefault();
     submit(e.currentTarget, async () => {
       const form = e.currentTarget;
+      const health=await api('health');
+      if(health.forum_review!==true)throw Error(reviewText('Forum review upgrade is required. Ask the administrator to install migration 10.'));
+      const wasEditing=!!state.editing;
       let id;
       if (form.elements.category.value === "lost_found") {
-        const h = await api("health");
-        if (!h.campus_services) throw new Error("请先完成校园服务后台升级。");
+        if (!health.campus_services) throw new Error("请先完成校园服务后台升级。");
       }
       if (!state.editing && form.elements.is_anonymous.checked) {
-        const health = await api("health");
         if (health.anonymous_posts !== true)
           throw new Error("匿名投稿功能尚未在服务器启用，请先完成后端升级。");
       }
       if (state.editing) {
         const data = Object.fromEntries(new FormData(form));
         data.id = state.editing.id;
+        data.review_version=state.editing.review_version;
         await api("edit_post", { method: "POST", data });
         id = state.editing.id;
       } else {
@@ -390,9 +414,9 @@
       $("#compose-dialog").close();
       clearPreviews();
       state.editing = null;
-      toast("已保存。");
       await loadFeed();
       await openPost(id);
+      toast(reviewText(wasEditing?'Changes sent for Admin review. The post will appear publicly after approval.':'Submitted for Admin review. It will appear publicly after approval. View it in My profile.'));
     });
   });
   $("#photos").addEventListener("change", () => {

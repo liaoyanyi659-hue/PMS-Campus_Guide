@@ -1,6 +1,14 @@
 /* Additive navigation: existing page controllers and backend remain unchanged. */
 (() => {
   "use strict";
+  // All complaint entries use the existing dedicated login and safe return path.
+  document.addEventListener('click', (event) => {
+    const link=event.target.closest('a[href]');if(!link)return;
+    const target=new URL(link.href,location.href);
+    if(target.origin!==location.origin || target.pathname.split('/').pop()!=='complaints.html')return;
+    let signedIn=false;try{signedIn=!!sessionStorage.getItem('pms-forum-token');}catch(_){}
+    if(!signedIn){event.preventDefault();event.stopImmediatePropagation();location.assign('login.html?next=complaints.html');}
+  },true);
   if (document.getElementById("pms-navigation-menu")) return;
   const header = document.querySelector("body > header");
   if (!header || !window.HTMLDialogElement) return;

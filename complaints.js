@@ -18,7 +18,7 @@
   function notice(key,error=false){noticeKey=key;noticeError=error;$('#fc-notice').textContent=t(key);$('#fc-notice').dataset.error=String(error);}
   function date(v){return new Date(v.replace(' ','T')+'Z').toLocaleString(({en:'en-MY',ms:'ms-MY',zh:'zh-CN'})[window.PMS_UI?.language]||'en-MY',{timeZone:'Asia/Kuala_Lumpur'})+' MYT';}
   function translated(){document.querySelectorAll('[data-fc]').forEach(e=>e.textContent=t(e.dataset.fc));notice(noticeKey,noticeError);$('#fc-heading').textContent=t(record?'edit':'new');$('#fc-meta').textContent=record?`${record.reference} · ${t('state')}\n${t('created')}: ${date(record.created_at)}\n${t('updated')}: ${date(record.updated_at)} · ${t('version')} ${record.version}`:'';renderPreviews();renderList();}
-  function unauthorized(){loadEpoch++;release();record=null;rows=[];form.reset();dirty=false;$('#fc-content').hidden=true;$('#fc-login').hidden=false;sessionStorage.removeItem('pms-forum-token');notice('session',true);}
+  function unauthorized(){loadEpoch++;release();record=null;rows=[];form.reset();dirty=false;$('#fc-content').hidden=true;$('#fc-login').hidden=false;sessionStorage.removeItem('pms-forum-token');notice('session',true);location.replace('login.html?next=complaints.html');}
   async function request(action,query={},body=null,blob=false){
     if(!token()){unauthorized();throw Object.assign(Error(),{key:'session'});}
     const url=new URL(window.PMS_FORUM_CONFIG.api,location.href);url.searchParams.set('action',action);Object.entries(query).forEach(([k,v])=>url.searchParams.set(k,String(v)));
@@ -74,5 +74,5 @@
   document.addEventListener('pms-language-change',translated);translated();
   window.addEventListener('pageshow',()=>{if(!token())unauthorized();});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!token())unauthorized();});
-  if(!token()){notice('loginRequired');$('#fc-login').hidden=false;}else{withBusy(async()=>{await request('me');$('#fc-content').hidden=false;await refresh();notice('new');});}
+  if(!token()){notice('loginRequired');$('#fc-login').hidden=false;location.replace('login.html?next=complaints.html');}else{withBusy(async()=>{await request('me');$('#fc-content').hidden=false;await refresh();notice('new');});}
 })();
