@@ -640,39 +640,6 @@ body > header.account-header .pms-menu-trigger {
   background: linear-gradient(#16201b00, #16201bd9 70%);
 }
 /* The stage makes its own layer, so its name tags stay under the mist unless they are above it here. */
-.hero-stage:has(.hero-spots) {
-  z-index: 0;
-}
-.hero-spots button {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  transform: translate(-50%, -100%);
-  min-height: 0;
-  padding: 12px 8px 26px;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font: 600 14px/1 var(--text);
-  white-space: nowrap;
-}
-.hero-spots button::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 5px 0 21px;
-  border-radius: 3px;
-  background: var(--paper);
-}
-.hero-spots button::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 1.5px;
-  height: 21px;
-  background: var(--paper);
-}
 .hero-campus h1 {
   position: absolute;
   z-index: 2;
@@ -755,11 +722,6 @@ body > header.account-header .pms-menu-trigger {
   }
   .hero-campus::before {
     background: linear-gradient(#ccd4d7 46%, #ccd4d700);
-  }
-  .hero-spots button {
-    left: var(--dx);
-    top: var(--dy);
-    font-size: 15px;
   }
   .hero-campus h1,
   :lang(zh-CN) .hero-campus h1 {
