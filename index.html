@@ -1,39 +1,42 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ayamguntingqiela.com; connect-src 'self' https://ayamguntingqiela.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ayamguntingqiela.com; connect-src 'self' https://ayamguntingqiela.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>PMS 校园探索 — 新生指南</title>
-    <meta
-      name="description"
-      content="Politeknik Muadzam Shah 中文校园地图与新生指南。"
-    />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2335413f'/%3E%3Cpath d='M8 23V9h9a5 5 0 010 10h-5' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E"
-    />
-    <link rel="stylesheet" href="theme.css?v=1.17" />
-    <link rel="stylesheet" href="redesign.css?v=1.17" />
+    <meta name="description" content="Student-made campus map, opening times and new-student guide for Politeknik Muadzam Shah. English · Bahasa Melayu · 中文" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PMS Campus Explorer" />
+    <meta property="og:description" content="Student-made campus map, opening times and new-student guide for Politeknik Muadzam Shah. English · Bahasa Melayu · 中文" />
+    <meta property="og:url" content="https://liaoyanyi659-hue.github.io/PMS-Campus_Guide/" />
+    <meta property="og:image" content="https://liaoyanyi659-hue.github.io/PMS-Campus_Guide/icons/share-preview.jpg?v=1.25" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="fonts/xiaowei-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="theme.css?v=1.23" />
+    <link rel="stylesheet" href="redesign.css?v=1.23" />
     <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="icons/pms-192.png" />
-    <meta name="theme-color" content="#15334d" />
-    <link rel="stylesheet" href="polish.css?v=1.17" />
-    <link rel="stylesheet" href="navigation.css?v=1.17" />
-    <script src="ui-copy.js?v=1.17-review1"></script>
-    <script src="ui-core.js?v=1.17"></script>
-    <link rel="stylesheet" href="ui-system.css?v=1.17" />
-    <link rel="stylesheet" href="mobile-layout.css?v=1.17" />
-  <link rel="stylesheet" href="accounts.css?v=1.17" />
-<link rel="stylesheet" href="restore-theme.css?v=1.17">
-<link rel="stylesheet" href="display-fix.css?v=1.17">
+    <link rel="apple-touch-icon" href="icons/apple-touch-180.png" />
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=1.25" />
+    <meta name="theme-color" content="#ccd4d7" />
+    <link rel="stylesheet" href="polish.css?v=1.23" />
+    <link rel="stylesheet" href="navigation.css?v=1.23" />
+    <script src="campus-light.js?v=1.26"></script>
+    <script src="ui-copy.js?v=1.26"></script>
+    <script src="ui-core.js?v=1.23"></script>
+    <link rel="stylesheet" href="ui-system.css?v=1.23" />
+    <link rel="stylesheet" href="mobile-layout.css?v=1.23" />
+  <link rel="stylesheet" href="accounts.css?v=1.23" />
+<link rel="stylesheet" href="restore-theme.css?v=1.23">
+<link rel="stylesheet" href="display-fix.css?v=1.23"><link rel="stylesheet" href="look.css?v=1.26">
 </head>
   <body>
     <a class="skip-link" href="#main-content">跳到主要内容</a>
-    <header>
+    <header class="account-header pms-guide-header">
       <div class="brand">
-        <div class="logo">PMS<span>EXPLORE</span></div>
-        <div><b>PMS 校园探索</b><small>POLITEKNIK MUADZAM SHAH</small></div>
+        <div class="logo"><img class="logo-mark" src="icons/logo.svg?v=1.25" width="42" height="52" alt=""></div>
+        <div><b>PMS 校园探索</b><small>Politeknik Muadzam Shah</small></div>
       </div>
       <nav aria-label="主要导航">
         <button class="active" data-page="explore" aria-current="page">
@@ -107,92 +110,148 @@
     </header>
     <main id="main-content">
       <section id="explore" class="page active">
-        <div class="intro">
-          <div>
-            <div class="eyebrow">PMS CAMPUS GUIDE</div>
-            <h1>刚来 PMS？带你认一认校园！</h1>
-            <p>找课室、找吃的、拿包裹，校园大小事这里看。</p>
+        <div class="hero-campus">
+          <div class="hero-stage">
+            <picture data-light="dawn">
+              <source media="(min-width: 851px)" srcset="photos/scene/campus-3d.webp?v=1.26" width="1900" height="1003" />
+              <img src="photos/scene/campus-3d-m.webp?v=1.26" width="975" height="1950" alt="清晨的 PMS 校园，3D 地图画面" loading="lazy" />
+            </picture>
+            <picture data-light="noon">
+              <source media="(min-width: 851px)" srcset="photos/scene/campus-3d-noon.webp" width="1900" height="1003" />
+              <img src="photos/scene/campus-3d-noon-m.webp" width="975" height="1950" alt="中午的 PMS 校园，3D 地图画面" loading="lazy" />
+            </picture>
+            <picture data-light="dusk">
+              <source media="(min-width: 851px)" srcset="photos/scene/campus-3d-dusk.webp" width="1900" height="1003" />
+              <img src="photos/scene/campus-3d-dusk-m.webp" width="975" height="1950" alt="傍晚的 PMS 校园，3D 地图画面" loading="lazy" />
+            </picture>
+            <picture data-light="night">
+              <source media="(min-width: 851px)" srcset="photos/scene/campus-3d-night.webp" width="1900" height="1003" />
+              <img src="photos/scene/campus-3d-night-m.webp" width="975" height="1950" alt="夜晚的 PMS 校园，3D 地图画面" loading="lazy" />
+            </picture>
+            <video class="hero-film" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <svg class="hero-mark" viewBox="0 -10 100 100" aria-hidden="true"><path d="M31.74 73.33A38 38 0 0 1 14.95 54.67L32.84 48.16A19 19 0 0 0 40.09 56.21zM13.72 51.29A38 38 0 0 1 14.59 26.21L31.99 33.95A19 19 0 0 0 31.61 44.78zM16.06 22.92A38 38 0 0 1 34.11 5.48L41.25 23.14A19 19 0 0 0 33.45 30.66zM37.45 4.13A38 38 0 0 1 62.55 4.13L55.42 21.79A19 19 0 0 0 44.58 21.79zM65.89 5.48A38 38 0 0 1 83.94 22.92L66.55 30.66A19 19 0 0 0 58.75 23.14zM85.41 26.21A38 38 0 0 1 86.28 51.29L68.39 44.78A19 19 0 0 0 68.01 33.95zM85.05 54.67A38 38 0 0 1 68.26 73.33L59.91 56.21A19 19 0 0 0 67.16 48.16zM47.0 54h6V96h-6z"/><circle cx="50" cy="40" r="9.5"/></svg>
           </div>
-          <span class="eyebrow">MUADZAM SHAH · PAHANG</span>
+          <h1>刚来 PMS？带你认一认校园</h1>
+          <div class="hero-go">
+            <p>整座校园都做成了 3D。先走一遍，再看哪条路有遮雨。</p>
+            <a class="hero-3d" href="https://liaoyanyi659-hue.github.io/map-pms-3d/" target="_blank" rel="noopener">进入 3D 校园</a>
+            <a class="hero-plan" href="#campus-map">看平面图</a>
+          </div>
         </div>
-        <div class="map-tools">
-          <div class="quick-places" aria-label="常用地点">
-            <span>常用地点</span><button data-quick="食堂">食堂</button
-            ><button data-quick="学生宿舍区">宿舍</button
-            ><button data-quick="图书馆">图书馆</button
-            ><button data-quick="包裹中心">包裹中心</button>
-          </div>
-          <div class="searchbar">
-            <label for="place-search">找地点或服务</label>
-            <div>
-              <input
-                id="place-search"
-                type="search"
-                placeholder="例如：图书馆、打印、洗衣、JTMK"
-                autocomplete="off"
-              /><button id="clear-search" type="button">清除筛选</button>
+        <script src="campus-opening.js?v=1.26"></script>
+        <section class="map-band" id="campus-map" aria-labelledby="campus-map-title">
+          <div class="map-head">
+            <h2 id="campus-map-title">校园地图</h2>
+            <div class="map-view" role="group" aria-label="地图样式">
+              <button type="button" data-map-view="plan" aria-pressed="true">平面图</button
+              ><button type="button" data-map-view="satellite" aria-pressed="false">卫星图</button
+              ><a href="https://liaoyanyi659-hue.github.io/map-pms-3d/" target="_blank" rel="noopener" aria-label="3D 校园地图">3D</a>
             </div>
-            <span id="search-count" role="status"></span>
           </div>
-          <div class="selectrow" aria-label="地点分类">
-            <button class="active" data-filter="all">全部地点</button
-            ><button data-filter="教学区域">教学区域</button
-            ><button data-filter="校园设施">校园设施</button
-            ><button data-filter="校园生活">校园生活</button>
-          </div>
-          <p class="maphelp">
-            想去哪里？点击地图上的地点编号就能查看详情。地点较近时会分开放，细线连接对应位置；也可以放大地图慢慢看。
-          </p>
-        </div>
-        <div class="maplayout">
-          <div class="map">
-            <div class="maplabel">探索地图</div>
-            <div class="mapviewport" id="mapviewport">
-              <div class="canvas" id="canvas">
-                <img
-                  class="campus-image"
-                  src="campus-map-clean.png"
-                  alt="PMS 校园卫星地图，已清理黄色路线箭头"
-                />
-                <div id="pins"></div>
+          <div class="map-tools">
+            <div class="searchbar">
+              <label class="sr-only" for="place-search">找地点或服务</label>
+              <div>
+                <input
+                  id="place-search"
+                  type="search"
+                  placeholder="图书馆、打印、洗衣、JTMK"
+                  autocomplete="off"
+                /><button id="clear-search" type="button">清除筛选</button>
               </div>
+              <span id="search-count" role="status"></span>
             </div>
-            <div class="legend">区域示意 · 非实时导航</div>
+          </div>
+          <div class="maplayout">
+            <div class="map">
+              <div class="mapviewport" id="mapviewport">
+                <div class="canvas" id="canvas">
+                  <img
+                    class="campus-image"
+                    data-view="plan"
+                    src="campus-roofs-m.webp"
+                    srcset="campus-roofs-m.webp 1080w, campus-roofs.webp 1682w"
+                    sizes="(min-width: 851px) 760px, 100vw"
+                    width="841"
+                    height="1120"
+                    loading="lazy"
+                    alt="PMS 校园俯视图，3D 地图画面"
+                  />
+                  <img
+                    class="campus-image"
+                    data-view="satellite"
+                    src="campus-map-clean.webp"
+                    width="1071"
+                    height="1469"
+                    loading="lazy"
+                    hidden
+                    alt="PMS 校园卫星地图，已清理黄色路线箭头"
+                  />
+                  <div id="pins"></div>
+                </div>
+              </div>
+              <div class="legend">区域示意 · 非实时导航</div>
             <div class="zoom">
               <button id="minus" aria-label="缩小">−</button
               ><button id="reset" aria-label="还原比例">↺</button
               ><button id="plus" aria-label="放大">+</button>
             </div>
           </div>
-          <aside class="side" id="detail" aria-live="polite"></aside>
-        </div>
-        <h2 class="sectiontitle">地点一览</h2>
-        <p class="source-note">选择一个地点，查看位置、开放时间和实用资讯。</p>
-        <div class="directory" id="directory" aria-label="校园地点列表"></div>
+            <aside class="side is-default" id="detail" aria-live="polite"></aside>
+          </div>
+        </section>
+        <details class="all-places" id="all-places">
+          <summary>全部地点</summary>
+          <div class="selectrow" role="group" aria-label="地点分类">
+            <button class="active" data-filter="all">全部地点</button
+            ><button data-filter="教学区域">教学区域</button
+            ><button data-filter="校园设施">校园设施</button
+            ><button data-filter="校园生活">校园生活</button>
+          </div>
+          <div class="directory" id="directory" aria-label="校园地点列表"></div>
+        </details>
+        <section class="scenery" aria-labelledby="scenery-title">
+          <figure class="scenery-wide">
+            <img src="photos/scene/sunset.webp?v=1.26" width="1152" height="1137" alt="傍晚的校园湖" loading="lazy" decoding="async" />
+            <h2 id="scenery-title">校园风景</h2>
+            <figcaption>傍晚的校园湖</figcaption>
+          </figure>
+          <div class="scenery-row" tabindex="0" role="region" aria-label="更多校园照片">
+            <figure>
+              <img src="photos/scene/blossom.webp" width="800" height="1067" alt="花开时的伊斯兰中心" loading="lazy" decoding="async" />
+              <figcaption>花开时的伊斯兰中心</figcaption>
+            </figure>
+            <figure>
+              <img src="photos/scene/lake.webp" width="1100" height="825" alt="白天的校园湖" loading="lazy" decoding="async" />
+              <figcaption>白天的校园湖</figcaption>
+            </figure>
+            <figure>
+              <img src="photos/scene/hostel.webp" width="800" height="1067" alt="湖边的宿舍" loading="lazy" decoding="async" />
+              <figcaption>湖边的宿舍</figcaption>
+            </figure>
+            <figure>
+              <img src="photos/scene/plaza.webp" width="1000" height="750" alt="Lantai Seni 活动现场" loading="lazy" decoding="async" />
+              <figcaption>Lantai Seni 活动现场</figcaption>
+            </figure>
+          </div>
+        </section>
         <h2 class="sectiontitle">常用服务</h2>
         <div class="resourcebar">
           <a
-            href="https://polycc.cidos.edu.my/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >CIDOS · 学习平台<small>查看课程资料、作业要求与截止日期</small></a
-          ><a
             href="https://datastudio.google.com/reporting/deb24628-453a-47b0-ab08-ba9ecd11f483/page/cwv3C"
             target="_blank"
             rel="noopener noreferrer"
-            >包裹查询 · Pusat Parcel<small
-              >打开包裹查询报表，找到自己的姓名、订单编号和
-              Bakul（篮子）号；记录后前往 Bizz Mall 的 Pusat
-              Parcel，向柜台报手机号码最后四位领取包裹。</small
-            ></a
+            >包裹查询<small>找到名字、订单编号和篮子号，再去 Bizz Mall 领取</small></a
+          ><a href="https://polycc.cidos.edu.my/" target="_blank" rel="noopener noreferrer"
+            >CIDOS 学习平台<small>课程资料、作业要求和截止日期</small></a
           ><a
             href="https://drive.google.com/drive/folders/1A4c5a6CFvhPxrKgaGEKQq7LqVCpbeLjy"
             target="_blank"
             rel="noopener noreferrer"
-            >历年考题 · Past Year Papers<small
-              >打开 Google Drive 资料文件夹</small
-            ></a
-          >
+            >历年考题<small>Google Drive 资料夹</small></a
+          ><a href="community.html?category=lost_found"
+            >失物招领<small>捡到或丢了东西，来论坛说一声</small></a
+          ><a href="campus.html">资讯与活动<small>校园通知和近期活动</small></a>
         </div>
       </section>
       <section id="guide" class="page">
@@ -299,7 +358,7 @@
               <section class="guide-block" id="hostel-blocks">
                 <h3>宿舍分区 · Kamsis</h3>
                 <p>
-                  <strong>男生宿舍：Block 1–5。女生宿舍：Block A–E。</strong>
+                  <strong>男生宿舍：Block A–E。女生宿舍：Block 1–5。</strong>
                 </p>
                 <p>
                   报到时先确认自己的 Block
@@ -328,7 +387,7 @@
                     <p>每个插座位置只有一个插口；房间设有双开门大衣橱。</p>
                   </article>
                   <article>
-                    <h4>男生宿舍饮水机</h4>
+                    <h4>宿舍饮水机</h4>
                     <p>
                       Block 1／Block 2 区域与 Block 3／Block 4
                       区域各有一台饮水机。
@@ -571,7 +630,9 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     ><img
-                      src="photos/timetable-example.jpeg"
+                      src="photos/small/timetable-example.webp"
+                      width="1284"
+                      height="1722" class="photo-notice"
                       alt="课表阅读示例 · DIT5A，Sesi 1:2026/2027 · 点击放大查看"
                       loading="lazy"
                       decoding="async"
@@ -759,7 +820,7 @@
           <span>校园社区 · PMS Community</span>
           <h2>校园生活，听听同学怎么说。</h2>
           <p>分享校园见闻、美景、问题和日常心情。</p>
-          <a href="community.html">进入校园社区 ↗</a>
+          <a href="community.html">进入校园社区</a>
         </div>
         <div class="outing-entry">
           <a href="#outing-guide">周末去哪？打开外出篇</a>
@@ -811,13 +872,15 @@
                 rel="noopener noreferrer"
                 aria-label="查看Kompleks Sukan 体育综合设施外观完整照片（新窗口）"
                 ><img
-                  src="photos/sports-complex.jpeg"
+                  src="photos/small/sports-complex.webp"
+                  width="960"
+                  height="720" class="photo-scene"
                   alt="Kompleks Sukan 体育综合设施外观"
                   loading="lazy"
                   decoding="async"
               /></a>
               <figcaption>
-                Kompleks Sukan 体育综合设施外观 · 点击查看原图
+                Kompleks Sukan 体育综合设施外观
               </figcaption>
             </figure>
             <figure class="location-photo">
@@ -827,12 +890,14 @@
                 rel="noopener noreferrer"
                 aria-label="查看田径场跑道与草地完整照片（新窗口）"
                 ><img
-                  src="photos/athletics-track.jpeg"
+                  src="photos/small/athletics-track.webp"
+                  width="960"
+                  height="720" class="photo-scene"
                   alt="田径场跑道与草地"
                   loading="lazy"
                   decoding="async"
               /></a>
-              <figcaption>田径场跑道与草地 · 点击查看原图</figcaption>
+              <figcaption>田径场跑道与草地</figcaption>
             </figure>
             <div class="hours">
               <span>每日开放时间</span><strong>08:00–19:00</strong>
@@ -909,14 +974,14 @@
           </div>
           <div class="outing-areas">
             <article id="outing-satelit" class="outing-area">
-              <span class="outing-number">01 / SATELIT</span>
+              <span class="outing-number" data-no-translate>Satelit</span>
               <h3>约朋友吃饭，顺便剪个头发</h3>
               <p>想吃快餐、买杯饮料或补日用品，可以从这一区开始。</p>
               <iframe
                 title="Satelit map"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
-                src="https://maps.google.com/maps?q=Marrybrown%20Muadzam%20Shah&amp;z=16&amp;output=embed"
+                data-src="https://maps.google.com/maps?q=Marrybrown%20Muadzam%20Shah&amp;z=16&amp;output=embed"
               ></iframe>
               <div class="outing-places">
                 <div class="outing-place">
@@ -968,14 +1033,14 @@
               </div>
             </article>
             <article id="outing-bandar" class="outing-area">
-              <span class="outing-number">02 / BANDAR</span>
+              <span class="outing-number" data-no-translate>Bandar</span>
               <h3>补生活用品，星期六逛 Pasar</h3>
               <p>要补货、去银行或逛市集，可以安排来 Bandar。</p>
               <iframe
                 title="Bandar map"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
-                src="https://maps.google.com/maps?q=Eco-Shop%20Muadzam%20Shah%20Jalan%20Medan%20Mewah%2011&amp;z=16&amp;output=embed"
+                data-src="https://maps.google.com/maps?q=Eco-Shop%20Muadzam%20Shah%20Jalan%20Medan%20Mewah%2011&amp;z=16&amp;output=embed"
               ></iframe>
               <div class="outing-places">
                 <div class="outing-place">
@@ -1006,7 +1071,9 @@
                       target="_blank"
                       rel="noopener noreferrer"
                       ><img
-                        src="photos/bandar-pasar.jpeg"
+                        src="photos/small/bandar-pasar.webp"
+                        width="720"
+                        height="960" class="photo-scene"
                         alt="Bandar 星期六 Pasar 实景"
                         loading="lazy"
                     /></a>
@@ -1074,7 +1141,9 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   ><img
-                    src="photos/salon-interior.jpeg"
+                    src="photos/small/salon-interior.webp"
+                    width="720"
+                    height="956" class="photo-scene"
                     alt="店内环境"
                     loading="lazy"
                 /></a>
@@ -1086,7 +1155,9 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   ><img
-                    src="photos/salon-prices.jpeg"
+                    src="photos/small/salon-prices.webp"
+                    width="1284"
+                    height="949" class="photo-notice"
                     alt="查看店内价目表原图"
                     loading="lazy"
                 /></a>
@@ -1228,9 +1299,12 @@
         </div>
         <div class="about">
           <img
-            src="photos/pusat-islam.jpeg"
+            src="photos/scene/islam.webp"
+            width="1100"
+            height="755"
             alt="PMS 湖畔与伊斯兰中心"
             class="about-photo"
+            loading="lazy"
           />
           <div class="about-copy">
             <div class="eyebrow">探索校园生活</div>
@@ -1323,7 +1397,7 @@
             >
           </article>
         </div>
-        <h2 class="sectiontitle">校园实景相册 · 校园风景</h2>
+        <h2 class="sectiontitle">校园风景</h2>
         <p class="source-note">
           湖边、花开，还有放学路上的晚霞。一起看看同学镜头里的
           PMS，点击照片可查看大图。
@@ -1335,7 +1409,9 @@
               target="_blank"
               rel="noopener noreferrer"
               ><img
-                src="photos/campus-lake-day.jpeg"
+                src="photos/small/campus-lake-day.webp"
+                width="960"
+                height="720"
                 alt="湖畔的晴天"
                 loading="lazy"
                 decoding="async"
@@ -1348,7 +1424,9 @@
               target="_blank"
               rel="noopener noreferrer"
               ><img
-                src="photos/campus-lake-sunset.jpeg"
+                src="photos/small/campus-lake-sunset.webp"
+                width="720"
+                height="960"
                 alt="湖边的金色晚霞"
                 loading="lazy"
                 decoding="async"
@@ -1361,7 +1439,9 @@
               target="_blank"
               rel="noopener noreferrer"
               ><img
-                src="photos/campus-blossoms.jpeg"
+                src="photos/small/campus-blossoms.webp"
+                width="720"
+                height="960"
                 alt="花开的校园一角"
                 loading="lazy"
                 decoding="async"
@@ -1374,7 +1454,9 @@
               target="_blank"
               rel="noopener noreferrer"
               ><img
-                src="photos/campus-reflections.jpeg"
+                src="photos/small/campus-reflections.webp"
+                width="720"
+                height="960"
                 alt="红屋顶与湖中倒影"
                 loading="lazy"
                 decoding="async"
@@ -1387,7 +1469,9 @@
               target="_blank"
               rel="noopener noreferrer"
               ><img
-                src="photos/campus-golden-sky.jpeg"
+                src="photos/small/campus-golden-sky.webp"
+                width="720"
+                height="960"
                 alt="抬头遇见夕阳"
                 loading="lazy"
                 decoding="async"
@@ -1400,7 +1484,9 @@
               target="_blank"
               rel="noopener noreferrer"
               ><img
-                src="photos/campus-evening-lane.jpeg"
+                src="photos/small/campus-evening-lane.webp"
+                width="720"
+                height="960"
                 alt="雨后的小路与夕阳"
                 loading="lazy"
                 decoding="async"
@@ -1413,7 +1499,9 @@
               target="_blank"
               rel="noopener noreferrer"
               ><img
-                src="photos/campus-sports-dusk.jpeg"
+                src="photos/small/campus-sports-dusk.webp"
+                width="960"
+                height="720"
                 alt="体育馆前的粉橙天空"
                 loading="lazy"
                 decoding="async"
@@ -1483,27 +1571,28 @@
       </form>
     </dialog>
     <footer>
+      <b>PMS 校园探索</b>
       <span>© PMS 校园探索 · 学生项目草稿，非 PMS 官方网站。</span
       ><span>开放时间及使用条例以校方最新通知为准。</span
       ><a href="community.html">校园社区 · Community</a
       ><a href="admin.html">Admin</a>
     </footer>
-    <script src="life-data.js?v=1.17"></script>
-    <script src="enhancements.js?v=1.17"></script>
-    <script src="map-ui.js?v=1.17"></script>
-    <script src="app.js?v=1.17"></script>
-    <script src="guide-tools.js?v=1.17"></script>
-    <script src="translations.js?v=1.17"></script>
-    <script src="site-tools.js?v=1.17"></script>
+    <script src="life-data.js?v=1.22"></script>
+    <script src="enhancements.js?v=1.23"></script>
+    <script src="map-ui.js?v=1.26"></script>
+    <script src="photo-sizes.js?v=1.22"></script>
+    <script src="app.js?v=1.26"></script>
+    <script src="guide-tools.js?v=1.26"></script>
+    <script src="site-tools.js?v=1.23"></script>
     <script src="language.js?v=1.17"></script>
-    <script src="usability.js?v=1.17"></script>
-    <script src="campus-entry.js?v=1.17"></script>
+    <script src="usability.js?v=1.23"></script>
+    <script src="campus-entry.js?v=1.23"></script>
     <script src="forum-config.js?v=1.17"></script>
-    <script src="cms-public.js?v=1.17"></script>
-    <script src="complete.js?v=1.17"></script>
-    <script src="navigation.js?v=1.17-review1"></script>
+    <script src="cms-public.js?v=1.26"></script>
+    <script src="complete.js?v=1.24"></script>
+    <script src="navigation.js?v=1.21"></script>
     <script src="ui-friendly.js?v=1.17"></script>
-    <script src="mobile-layout.js?v=1.17"></script>
-  <script src="accounts.js?v=1.17-review1"></script>
-<script src="header-classic.js?v=1.17"></script><script src="repair.js?v=1.17"></script></body>
+    <script src="mobile-layout.js?v=1.25"></script>
+  <script src="accounts.js?v=1.25"></script>
+<script src="header-classic.js?v=1.23"></script><script src="repair.js?v=1.17"></script></body>
 </html>

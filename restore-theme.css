@@ -1,26 +1,28 @@
+/* Base layer: look.css, which is not in a layer, always wins over this file. */
+@layer base {
 /* v1.15 — warm ivory / charcoal green, compact two-row header. */
-:root{--brand:#35413f;--ink:#303837;--muted:#746d63;--line:#e4ddd2;--canvas:#f8f6f1;--blue:#35413f;--green:#397c7b;--nav:#35413f}
-body{background:#f8f6f1;color:#303837}
+:root{--brand:#17392f;--ink:#1c2925;--muted:#55635b;--line:#d7e4d2;--canvas:#f3f7f2;--blue:#17392f;--green:#1f5c49;--nav:#17392f}
+body{background:#f3f7f2;color:#1c2925}
 body>header.account-header{grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;padding:18px 5%;background:#fff}
 .account-header>.brand{grid-column:1;grid-row:1}
 .account-header>.language-control,.account-header>select{grid-column:2;grid-row:1;width:150px;max-width:100%;display:block}
 .account-header .compact-toolbar{grid-column:1/-1;grid-row:2;display:flex;gap:10px;width:100%;justify-content:flex-end}
 .account-header #shared-account{display:none!important}
-.account-header .compact-toolbar .global-search-button{display:flex;align-items:center;justify-content:space-between;flex:1;min-width:0;width:auto;min-height:44px;margin:0;padding:10px 15px;border:1px solid #e4ddd2;background:#f5f2ec;color:#746d63;text-align:left;border-radius:12px;box-shadow:none;font-size:14px}
-.account-header .compact-toolbar .global-search-button:after{content:'⌕';position:static;margin-left:10px;font-size:23px;color:#746d63}
+.account-header .compact-toolbar .global-search-button{display:flex;align-items:center;justify-content:space-between;flex:1;min-width:0;width:auto;min-height:44px;margin:0;padding:10px 15px;border:1px solid #d7e4d2;background:#eef5ec;color:#55635b;text-align:left;border-radius:12px;box-shadow:none;font-size:14px}
+.account-header .compact-toolbar .global-search-button:after{content:'⌕';position:static;margin-left:10px;font-size:23px;color:#55635b}
 .account-header .pms-navigation-actions{flex:0 0 auto;margin:0;gap:8px}
-.account-header .pms-forum-direct,.account-header .pms-menu-trigger{background:#f5f2ec;color:#35413f;border:1px solid #e4ddd2;min-height:44px}
-.account-header .logo{background:#35413f;color:white}
+.account-header .pms-forum-direct,.account-header .pms-menu-trigger{background:#eef5ec;color:#17392f;border:1px solid #d7e4d2;min-height:44px}
+.account-header .logo{background:#17392f;color:white}
 .account-header .logo .logo-word{color:#fff}
 .account-header .logo small{display:block!important;color:#fff!important;margin:5px 0 0!important;font-size:6px!important;letter-spacing:1px;line-height:1.3}
-.account-header .brand small{color:#746d63}
+.account-header .brand small{color:#55635b}
 .account-header>nav{grid-row:3}
-.account-header select{background:#f5f2ec;color:#35413f;border:1px solid #e4ddd2;border-radius:12px}
-#explore>.intro{background:#eee9df;color:#303837}
-#explore>.intro h1,#explore>.intro h2{color:#303837}
-#explore>.intro p{color:#625e56}
-#explore>.intro .eyebrow{color:#80565b}
-#explore>.intro:after{background:linear-gradient(90deg,#eee9df 0%,#eee9dfaa 45%,#eee9df44),url('photos/campus-lake-day.jpeg') center/cover}
+.account-header select{background:#eef5ec;color:#17392f;border:1px solid #d7e4d2;border-radius:12px}
+#explore>.intro{background:#e3ede0;color:#1c2925}
+#explore>.intro h1,#explore>.intro h2{color:#1c2925}
+#explore>.intro p{color:#55635b}
+#explore>.intro .eyebrow{color:#a8452a}
+#explore>.intro:after{background:linear-gradient(90deg,#e3ede0 0%,#e3ede0aa 45%,#e3ede044),url('photos/small/campus-lake-day.webp') center/cover}
 @media(max-width:850px){
  body>header.account-header{grid-template-columns:minmax(0,1fr) 116px;gap:12px;padding:15px 5%}
  .account-header>.language-control,.account-header>select{width:116px;min-width:0}
@@ -29,9 +31,9 @@ body>header.account-header{grid-template-columns:minmax(0,1fr) auto;gap:14px 20p
  .account-header .compact-toolbar{grid-row:2;gap:8px}
  .account-header .compact-toolbar .global-search-button{font-size:13px;padding:9px 12px}
  .account-header .pms-forum-direct{padding:9px 12px;font-size:13px}
- .pms-guide-header.account-header>nav{background:#f2efe8;border-color:#e4ddd2;grid-row:auto}
- .pms-guide-header.account-header>nav button{background:transparent;color:#746d63}
- .pms-guide-header.account-header>nav button.active{background:#35413f;color:#fff}
+ .pms-guide-header.account-header>nav{background:#ebf2e8;border-color:#d7e4d2;grid-row:auto}
+ .pms-guide-header.account-header>nav button{background:transparent;color:#55635b}
+ .pms-guide-header.account-header>nav button.active{background:#17392f;color:#fff}
 }
 @media(max-width:360px){.account-header .brand b,.account-header .brand-name{font-size:13px}.account-header .logo{width:46px;height:46px;flex-basis:46px}.account-header .pms-forum-direct{padding:9px}}
 /* v1.15.2 — match the user's original horizontal logo and school subtitle. */
@@ -39,16 +41,16 @@ body>header.account-header{padding:18px 4%;column-gap:18px;row-gap:18px;grid-tem
 body>header.account-header .brand{display:flex;align-items:center;min-width:0;gap:12px}
 body>header.account-header .brand>div:not(.logo){flex:1;min-width:0}
 body>header.account-header .brand b,body>header.account-header .brand-name{display:block;white-space:normal;font-size:18px;line-height:1.3;letter-spacing:-.02em}
-body>header.account-header .brand .institution-name{display:block!important;font-size:11px;line-height:1.6;letter-spacing:.07em;color:#77736d;margin:7px 0 0;white-space:normal}
-body>header.account-header .logo{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;flex:0 0 84px;width:84px;min-width:84px;height:60px;padding:9px 7px;border-radius:15px;background:#35413f;box-shadow:0 3px 0 #505a57;gap:0}
+body>header.account-header .brand .institution-name{display:block!important;font-size:11px;line-height:1.6;letter-spacing:.07em;color:#6d7b69;margin:7px 0 0;white-space:normal}
+body>header.account-header .logo{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;flex:0 0 84px;width:84px;min-width:84px;height:60px;padding:9px 7px;border-radius:15px;background:#17392f;box-shadow:0 3px 0 #102a22;gap:0}
 body>header.account-header .logo .logo-word{font:800 27px/1 Arial,sans-serif;letter-spacing:0;color:#fff;width:auto}
 body>header.account-header .logo small{font:700 7px/1.2 Arial,sans-serif!important;letter-spacing:1.5px!important;color:#fff!important;margin:7px 0 0!important;display:block!important}
 body>header.account-header>.language-control,body>header.account-header>select{width:150px;max-width:150px}
-body>header.account-header select{background:#f4f1eb;border:0;min-height:42px;font-size:14px;padding:10px;border-radius:15px}
-body>header.account-header .compact-toolbar .global-search-button{background:#35413f;color:#fff;border-color:#35413f;min-height:44px;height:44px;font-weight:600;border-radius:12px}
-body>header.account-header .compact-toolbar .global-search-button:after{color:#b8b4aa}
-body>header.account-header .pms-forum-direct{background:#f4f1eb;color:#35413f;border:1px solid #ddd8cf;font-weight:650;height:44px;min-height:44px;box-sizing:border-box}
-body>header.account-header .pms-menu-trigger{background:#35413f;color:#fff;border-color:#35413f;height:44px;width:44px;min-height:44px;border-radius:12px}
+body>header.account-header select{background:#edf4eb;border:0;min-height:42px;font-size:14px;padding:10px;border-radius:15px}
+body>header.account-header .compact-toolbar .global-search-button{background:#17392f;color:#fff;border-color:#17392f;min-height:44px;height:44px;font-weight:600;border-radius:12px}
+body>header.account-header .compact-toolbar .global-search-button:after{color:#acbaa8}
+body>header.account-header .pms-forum-direct{background:#edf4eb;color:#17392f;border:1px solid #d2ddcf;font-weight:650;height:44px;min-height:44px;box-sizing:border-box}
+body>header.account-header .pms-menu-trigger{background:#17392f;color:#fff;border-color:#17392f;height:44px;width:44px;min-height:44px;border-radius:12px}
 @media(max-width:850px){
  body>header.account-header{grid-template-columns:minmax(0,1fr) 112px;padding:16px 4%;gap:18px 12px}
  body>header.account-header .brand{gap:10px}
@@ -62,3 +64,4 @@ body>header.account-header .pms-menu-trigger{background:#35413f;color:#fff;borde
  body>header.account-header .compact-toolbar{gap:10px}
 }
 @media(max-width:360px){body>header.account-header{grid-template-columns:minmax(0,1fr) 92px;column-gap:10px}body>header.account-header>.language-control,body>header.account-header>select{width:92px;max-width:92px}body>header.account-header .logo{flex-basis:64px;width:64px;min-width:64px}body>header.account-header .brand b,body>header.account-header .brand-name{font-size:13px}}
+}

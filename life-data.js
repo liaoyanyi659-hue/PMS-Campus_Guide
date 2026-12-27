@@ -97,7 +97,7 @@ const lifeEntries = [
     sections: [
       [
         "附近服务",
-        "<p>旁边有洗衣服务，位于 女生宿舍后方：洗衣 RM5／37 分钟，烘衣 RM4／40 分钟。</p>",
+        "<p>旁边有洗衣服务，位于女生宿舍后方：洗衣 RM5／37 分钟，烘衣 RM4／40 分钟。</p>",
       ],
     ],
   },
@@ -110,6 +110,13 @@ function hoursMarkup(e) {
       .join("") +
     "</dl>"
   );
+}
+// Cards with a known timetable lead with today's status; the rest opens on demand.
+function detailsMarkup(e) {
+  const body = hoursMarkup(e) + sectionsMarkup(e);
+  return e.hours.some(([, time]) => /\d{2}:\d{2}/.test(time))
+    ? `<details class="reading-details"><summary>完整时间与详情</summary>${body}</details>`
+    : body;
 }
 function sectionsMarkup(e) {
   return e.sections.map(([title, body]) => `<h3>${title}</h3>${body}`).join("");

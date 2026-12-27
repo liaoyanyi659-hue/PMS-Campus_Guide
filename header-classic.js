@@ -9,5 +9,5 @@
   let name=brand.querySelector('.brand-name');
   if(name){const wrapper=document.createElement('div');name.before(wrapper);wrapper.append(name);subtitle=document.createElement('small');wrapper.append(subtitle);}
  }
- if(subtitle){subtitle.textContent='POLITEKNIK MUADZAM SHAH';subtitle.classList.add('institution-name');subtitle.setAttribute('data-no-translate','');}
+ if(subtitle){subtitle.textContent='Politeknik Muadzam Shah';subtitle.classList.add('institution-name');subtitle.setAttribute('data-no-translate','');}
 })();

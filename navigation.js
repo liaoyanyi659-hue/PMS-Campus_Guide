@@ -30,6 +30,7 @@
       "Community account",
       "Language",
       "Admin dashboard",
+      "3D campus map",
     ],
     ms: [
       "Menu",
@@ -48,6 +49,7 @@
       "Akaun komuniti",
       "Bahasa",
       "Panel pentadbir",
+      "Peta kampus 3D",
     ],
     zh: [
       "菜单",
@@ -66,6 +68,7 @@
       "社区账号",
       "语言",
       "管理后台",
+      "3D 校园地图",
     ],
   };
   const existingLanguage = document.querySelector(
@@ -88,11 +91,33 @@
   if (document.getElementById("language-select"))
     header.classList.add("pms-guide-header");
   header.append(actions);
+  // The home page has its own tabs; other pages get matching links on small screens.
+  const pageIcons = [
+    '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/>',
+    '<path d="M12 5C8 2 4 3 3 4v15c3-2 6-1 9 1 3-2 6-3 9-1V4c-3-2-6-1-9 1Zm0 0v15"/>',
+    '<path d="M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM17 9h2a3 3 0 0 1 0 6h-2M7 3v2M12 3v2"/>',
+    '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/>',
+  ];
+  let bottomNav = null;
+  if (!header.querySelector("nav button[data-page]")) {
+    bottomNav = document.createElement("nav");
+    bottomNav.className = "pms-bottom-nav";
+    bottomNav.setAttribute("data-no-translate", "");
+    bottomNav.setAttribute("aria-label", labels[lang][7]);
+    bottomNav.innerHTML = ["explore", "guide", "life", "about"]
+      .map(
+        (page, i) =>
+          `<a href="index.html#${page}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${pageIcons[i]}</svg>${text(8 + i)}</a>`,
+      )
+      .join("");
+    document.body.append(bottomNav);
+    document.body.classList.add("has-bottom-nav");
+  }
   const dialog = document.createElement("dialog");
   dialog.id = "pms-navigation-menu";
   dialog.setAttribute("aria-labelledby", "pms-menu-title");
   dialog.setAttribute("data-no-translate", "");
-  dialog.innerHTML = `<div class="pms-menu-heading"><div><small>PMS EXPLORE</small><h2 id="pms-menu-title">${text(0)}</h2></div><button class="pms-menu-close" type="button" aria-label="${labels[lang][1]}" autofocus>×</button></div><nav class="pms-menu-links" aria-label="${labels[lang][0]}"><h3>${text(2)}</h3><a href="community.html">${text(3)}</a><a href="complaints.html">${text(4)}</a><a href="community.html?category=lost_found">${text(5)}</a><a href="campus.html">${text(6)}</a><h3>${text(7)}</h3>${["explore", "guide", "life", "about"].map((page, i) => `<a href="index.html#${page}" data-menu-page="${page}">${text(8 + i)}</a>`).join("")}<h3>${text(12)}</h3><a href="login.html" id="pms-menu-account">${text(13)}</a><a href="profile.html" id="pms-menu-profile" hidden>My profile</a><a href="admin.html" id="pms-menu-admin" hidden>${text(15)}</a></nav><label class="pms-menu-language">${text(14)}<select id="pms-menu-language"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="zh">中文</option></select></label>`;
+  dialog.innerHTML = `<div class="pms-menu-heading"><div><small>PMS EXPLORE</small><h2 id="pms-menu-title">${text(0)}</h2></div><button class="pms-menu-close" type="button" aria-label="${labels[lang][1]}" autofocus>×</button></div><nav class="pms-menu-links" aria-label="${labels[lang][0]}"><h3>${text(2)}</h3><a href="community.html">${text(3)}</a><a href="complaints.html">${text(4)}</a><a href="community.html?category=lost_found">${text(5)}</a><a href="campus.html">${text(6)}</a><h3>${text(7)}</h3>${["explore", "guide", "life", "about"].map((page, i) => `<a href="index.html#${page}" data-menu-page="${page}">${text(8 + i)}</a>${i ? "" : `<a href="https://liaoyanyi659-hue.github.io/map-pms-3d/" target="_blank" rel="noopener">${text(16)}</a>`}`).join("")}<h3>${text(12)}</h3><a href="login.html" id="pms-menu-account">${text(13)}</a><a href="profile.html" id="pms-menu-profile" hidden>My profile</a><a href="admin.html" id="pms-menu-admin" hidden>${text(15)}</a></nav><label class="pms-menu-language">${text(14)}<select id="pms-menu-language"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="zh">中文</option></select></label>`;
   document.body.append(dialog);
   const trigger = actions.querySelector("button"),
     selector = dialog.querySelector("select");
@@ -170,12 +195,13 @@
   function applyLanguage(value) {
     if (!labels[value]) return;
     lang = value;
-    [dialog, actions].forEach((root) =>
-      root.querySelectorAll("[data-nav-label]").forEach((el) => {
+    [dialog, actions, bottomNav].forEach((root) =>
+      root?.querySelectorAll("[data-nav-label]").forEach((el) => {
         el.textContent = labels[lang][Number(el.dataset.navLabel)];
       }),
     );
     trigger.setAttribute("aria-label", labels[lang][0]);
+    bottomNav?.setAttribute("aria-label", labels[lang][7]);
     dialog.querySelector("nav").setAttribute("aria-label", labels[lang][0]);
     dialog
       .querySelector(".pms-menu-close")

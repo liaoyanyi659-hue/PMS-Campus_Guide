@@ -17,7 +17,7 @@
   const overview = document.createElement("section");
   overview.className = "guide-block";
   overview.id = "open-now";
-  document.querySelector("#life .outing-entry").after(overview);
+  document.querySelector("#life .community-entry").before(overview);
   function refreshHours() {
     const names = [
       "Coop Mart",
@@ -50,7 +50,7 @@
                   .join("") +
                 "</div>"
               : ""
-          }${name === "游泳池" ? "<p>" + t.note + "</p>" : ""}<small>资料更新：${dateFor(name)}</small></article>`;
+          }<small>资料更新：${dateFor(name)}</small></article>`;
         })
         .join("") +
       '</div><p class="detail-source">马来西亚时间 · ' +
@@ -74,7 +74,7 @@
   }
   document
     .querySelectorAll(
-      "#guide .guide-block,#outing-guide .outing-area,#outing-guide .outing-feature",
+      "#guide .guide-chapter-heading,#outing-guide .outing-area,#outing-guide .outing-feature",
     )
     .forEach((el) => stamp(el, "2026-10-03"));
   document

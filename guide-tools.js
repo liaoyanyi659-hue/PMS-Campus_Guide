@@ -1,9 +1,10 @@
 const $ = (id) => document.getElementById(id);
 $("place-search").addEventListener("input", (e) => {
   searchQuery = e.target.value;
+  if (searchQuery.trim()) $("all-places").open = true;
   render();
 });
-$("clear-search").onclick = () => {
+$("clear-search").onclick = (e) => {
   searchQuery = "";
   filter = "all";
   $("place-search").value = "";
@@ -13,7 +14,8 @@ $("clear-search").onclick = () => {
     b.setAttribute("aria-pressed", String(active));
   });
   render();
-  $("place-search").focus();
+  // Other buttons also call this; only a real tap should bring up the keyboard.
+  if (e.isTrusted) $("place-search").focus();
 };
 const checklistGroups = [
   [
@@ -59,18 +61,22 @@ let itemCount = 0;
 $("check-items").innerHTML = checklistGroups
   .map(
     ([name, items], g) =>
-      `<fieldset><legend>${name}</legend>${items
+      `<details class="tip-fold check-group"><summary><span>${name}</span><span class="check-count" data-no-translate></span></summary><fieldset><legend class="sr-only">${name}</legend>${items
         .map((text, j) => {
           itemCount++;
           const id = `${g}-${j}`;
           return `<label class="check-item"><input type="checkbox" data-check="${id}" ${checked[id] === true ? "checked" : ""}><span>${text}</span></label>`;
         })
-        .join("")}</fieldset>`,
+        .join("")}</fieldset></details>`,
   )
   .join("");
 function updateChecks() {
   const done = document.querySelectorAll("[data-check]:checked").length;
   $("check-progress").textContent = `已完成 ${done} / ${itemCount} 项`;
+  document.querySelectorAll(".check-group").forEach((group) => {
+    group.querySelector(".check-count").textContent =
+      `${group.querySelectorAll(":checked").length} / ${group.querySelectorAll("input").length}`;
+  });
   try {
     localStorage.setItem(storageKey, JSON.stringify(checked));
     $("storage-note").textContent = "已保存在当前浏览器。";
@@ -95,6 +101,10 @@ $("reset-checklist").onclick = () => {
   updateChecks();
 };
 updateChecks();
+// Start at the first group that still has something to do.
+Array.from(document.querySelectorAll(".check-group"))
+  .find((group) => group.querySelector("input:not(:checked)"))
+  ?.setAttribute("open", "");
 const directoryUrl =
   "https://pms.mypolycc.edu.my/index.php/hubungi-kami-2/direktori";
 $("contact-list").innerHTML =
@@ -118,7 +128,7 @@ $("contact-list").innerHTML =
   ]
     .map(
       ([name, help, where]) =>
-        `<article class="contact-card"><h3>${name}</h3><p>${help}</p><p>${where}</p><small>专用电话待确认；以下为学校总机。</small><p><a href="tel:+6094502005">拨打总机 09-450 2005</a></p><a href="${directoryUrl}" target="_blank" rel="noopener noreferrer">查看官方通讯录</a></article>`,
+        `<details class="contact-card tip-fold"><summary><h3>${name}</h3></summary><p>${help}</p><p>${where}</p><small>专用电话待确认；以下为学校总机。</small><p><a href="tel:+6094502005">拨打总机 09-450 2005</a></p><a href="${directoryUrl}" target="_blank" rel="noopener noreferrer">查看官方通讯录</a></details>`,
     )
     .join("");
 $("contact-list").innerHTML +=
@@ -141,7 +151,7 @@ const questions = [
   ],
   [
     "男生和女生宿舍怎样分？",
-    "男生宿舍：Block 1–5。女生宿舍：Block A–E。",
+    "男生宿舍：Block A–E。女生宿舍：Block 1–5。",
     "学生宿舍区",
   ],
   [
@@ -274,14 +284,6 @@ setInterval(
   60000,
 );
 
-document.querySelectorAll("[data-quick]").forEach(
-  (b) =>
-    (b.onclick = () => {
-      $("clear-search").click();
-      selectPlace(places.findIndex((p) => p[0] === b.dataset.quick));
-      $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
-    }),
-);
 document
   .querySelector(".campus-image")
   .addEventListener("load", () => render());

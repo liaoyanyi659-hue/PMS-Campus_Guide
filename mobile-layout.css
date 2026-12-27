@@ -1,3 +1,5 @@
+/* Base layer: look.css, which is not in a layer, always wins over this file. */
+@layer base {
 /* v1.8 — actual component layouts, loaded after every legacy stylesheet. */
 body {
   overflow-x: clip;
@@ -10,7 +12,7 @@ body {
   box-sizing: border-box;
   padding: 24px;
   background: #fff;
-  border: 1px solid #e4ddd2;
+  border: 1px solid #d7e4d2;
   border-radius: 24px;
 }
 #life .campus-entry {
@@ -28,10 +30,10 @@ body {
   margin: 0;
 }
 .today-date {
-  background: #f3efe8;
+  background: #ebf2e9;
   padding: 6px 10px;
   border-radius: 20px;
-  color: #746d63;
+  color: #55635b;
   white-space: nowrap;
   font-size: 12px;
 }
@@ -41,8 +43,8 @@ body {
   gap: 16px;
 }
 #today-pms .today-panel {
-  background: #f8f6f1;
-  border: 1px solid #ece6dd;
+  background: #f3f7f2;
+  border: 1px solid #e1ebde;
   border-radius: 18px;
   padding: 20px;
   min-width: 0;
@@ -58,7 +60,7 @@ body {
   height: 36px;
   flex: 0 0 36px;
   background: #e7ece5;
-  color: #35413f;
+  color: #17392f;
   border-radius: 11px;
   font-size: 23px;
   line-height: 1;
@@ -70,11 +72,11 @@ body {
 #today-pms p {
   font-size: 14px;
   margin: 6px 0 14px;
-  color: #746d63;
+  color: #55635b;
 }
 #today-pms small {
   font-size: 12px;
-  color: #746d63;
+  color: #55635b;
 }
 .today-stats {
   display: grid;
@@ -93,11 +95,11 @@ body {
 .today-stats strong {
   font-size: 28px;
   line-height: 1.2;
-  color: #35413f;
+  color: #17392f;
 }
 .today-stats span {
   font-size: 12px;
-  color: #746d63;
+  color: #55635b;
 }
 #today-pms .today-link {
   margin-top: auto;
@@ -109,7 +111,7 @@ body {
   font-weight: 600;
   font-size: 14px;
   text-decoration: none;
-  color: #35413f;
+  color: #17392f;
 }
 #life .service-heading h2 {
   margin: 0 0 8px;
@@ -118,7 +120,7 @@ body {
 #life .service-heading p {
   margin: 0 0 20px;
   font-size: 15px;
-  color: #746d63;
+  color: #55635b;
 }
 #life .campus-entry-actions {
   display: grid;
@@ -129,11 +131,11 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  border: 1px solid #e4ddd2;
+  border: 1px solid #d7e4d2;
   border-radius: 16px;
   padding: 18px;
-  color: #35413f;
-  background: #f8f6f1;
+  color: #17392f;
+  background: #f3f7f2;
   font-size: 15px;
   text-decoration: none;
   min-width: 0;
@@ -144,7 +146,7 @@ body {
 #life .service-tile small {
   display: block;
   font-size: 12px;
-  color: #746d63;
+  color: #55635b;
   margin-top: 4px;
 }
 .service-arrow {
@@ -173,7 +175,7 @@ body > header.compact-header {
 .compact-header .brand-name,
 .compact-header .brand > span:last-child:not(.logo) {
   min-width: 0;
-  color: #35413f;
+  color: #17392f;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -198,7 +200,7 @@ body > header.compact-header {
   text-align: center;
   line-height: 1;
   font-weight: 800;
-  background: #35413f;
+  background: #17392f;
   color: #fff;
   letter-spacing: 0;
 }
@@ -276,8 +278,8 @@ body > header.compact-header {
   padding: 28px;
   margin-top: 24px;
   border-radius: 24px;
-  background: #eee9df;
-  border: 1px solid #e4ddd2;
+  background: #e3ede0;
+  border: 1px solid #d7e4d2;
 }
 .compact-header ~ main .hero h1 {
   font-size: clamp(26px, 4vw, 40px);
@@ -305,7 +307,7 @@ body > header.compact-header {
 }
 .notifications {
   background: #fff;
-  border: 1px solid #e4ddd2;
+  border: 1px solid #d7e4d2;
   border-radius: 24px;
   padding: 24px;
   gap: 16px;
@@ -321,7 +323,7 @@ body > header.compact-header {
 }
 .notifications #push-status {
   border-left: 3px solid #aa8a61;
-  background: #f8f2e8;
+  background: #eef4ec;
   border-radius: 0 8px 8px 0;
   padding: 10px 12px;
   font-size: 13px;
@@ -337,7 +339,7 @@ body > header.compact-header {
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  background: #f8f6f1;
+  background: #f3f7f2;
   border-radius: 10px;
   font-size: 14px;
   min-height: 44px;
@@ -364,9 +366,9 @@ body > header.compact-header {
 }
 .feed-tools .categories button {
   flex: 0 0 auto;
-  background: #f3efe8;
-  color: #35413f;
-  border: 1px solid #e4ddd2;
+  background: #ebf2e9;
+  color: #17392f;
+  border: 1px solid #d7e4d2;
   border-radius: 24px;
   font-size: 13px;
   padding: 8px 14px;
@@ -374,9 +376,9 @@ body > header.compact-header {
   white-space: nowrap;
 }
 .feed-tools .categories button.selected {
-  background: #35413f;
+  background: #17392f;
   color: #fff;
-  border-color: #35413f;
+  border-color: #17392f;
 }
 .feed-tools form {
   display: flex;
@@ -530,4 +532,5 @@ body > header.compact-header {
   .notify-controls {
     grid-template-columns: 1fr;
   }
+}
 }

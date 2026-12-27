@@ -1,4 +1,16 @@
 window.PMS_UI_COPY = [
+["Photos can’t be uploaded right now. You can still post text.", "Foto tidak dapat dimuat naik buat masa ini. Anda masih boleh hantar teks.", "照片暂时无法上传，可以先发布文字。"],
+["Posting is not available right now. Please try again later. Your text is kept.", "Hantaran tidak tersedia buat masa ini. Sila cuba lagi nanti. Teks anda disimpan.", "暂时无法投稿，请稍后再试。你写的内容会保留。"],
+["Lost & Found posts are not available right now. Please try again later. Your text is kept.", "Hantaran Lost & Found tidak tersedia buat masa ini. Sila cuba lagi nanti. Teks anda disimpan.", "失物招领暂时无法投稿，请稍后再试。你写的内容会保留。"],
+["Anonymous posting is not available right now. Untick it to post with your nickname.", "Hantaran tanpa nama tidak tersedia buat masa ini. Nyahtanda pilihan itu untuk hantar dengan nama samaran anda.", "暂时无法匿名投稿。取消勾选匿名后仍可发布。"],
+["Plan", "Pelan", "平面图"],
+["Satellite", "Satelit", "卫星图"],
+["3D campus map", "Peta kampus 3D", "3D 校园地图"],
+["Past year papers", "Kertas soalan tahun lepas", "历年考题 · Past Year Papers"],
+["Campus scenery", "Pemandangan kampus", "校园风景"],
+["Map style", "Gaya peta", "地图样式"],
+["PMS campus from above, from the 3D map", "Kampus PMS dari atas, daripada peta 3D", "PMS 校园俯视图，3D 地图画面"],
+["Full hours & details", "Waktu penuh & butiran", "完整时间与详情"],
 ["Open full photo", "Buka foto penuh", "打开完整照片"],
 ["Submit for review", "Hantar untuk semakan", "提交审核"],
 ["Save and resubmit", "Simpan dan hantar semula", "保存并重新提交审核"],
@@ -1344,8 +1356,8 @@ window.PMS_UI_COPY = [
     "洗衣设施就在宿舍内，具体机器请到所在宿舍查看。"
   ],
   [
-    "Beside Bizz Mall, behind female hostel .",
-    "Di sebelah Bizz Mall, di belakang asrama perempuan .",
+    "Beside Bizz Mall, behind the female hostels.",
+    "Di sebelah Bizz Mall, di belakang asrama perempuan.",
     "Bizz Mall 旁边、女生宿舍后方。"
   ],
   [
@@ -1419,8 +1431,8 @@ window.PMS_UI_COPY = [
     "先确认机器类型、付款方式与设备状态，避免因故障而需要手洗。"
   ],
   [
-    "Beside Bizz Mall, behind female hostel . The map points to Bizz Mall; find the laundry beside it.",
-    "Di sebelah Bizz Mall, belakang asrama perempuan . Peta merujuk kawasan Bizz Mall; cari dobi di sebelahnya.",
+    "Beside Bizz Mall, behind the female hostels. The map points to Bizz Mall; find the laundry beside it.",
+    "Di sebelah Bizz Mall, belakang asrama perempuan. Peta merujuk kawasan Bizz Mall; cari dobi di sebelahnya.",
     "位于 Bizz Mall 旁边、女生宿舍后方。地图关联 Bizz Mall 区域，抵达后请到旁边的洗衣设施。"
   ],
   [
@@ -1444,9 +1456,9 @@ window.PMS_UI_COPY = [
     "校园小型购物区域之一，Pusat Parcel 包裹中心位于这里。"
   ],
   [
-    "Laundry beside it, behind female hostel : washing RM5/37 minutes, drying RM4/40 minutes.",
-    "Dobi di sebelahnya, belakang asrama perempuan : basuh RM5/37 minit, kering RM4/40 minit.",
-    "旁边有洗衣服务，位于 女生宿舍后方：洗衣 RM5／37 分钟，烘衣 RM4／40 分钟。"
+    "Laundry beside it, behind the female hostels: washing RM5/37 minutes, drying RM4/40 minutes.",
+    "Dobi di sebelahnya, belakang asrama perempuan: basuh RM5/37 minit, kering RM4/40 minit.",
+    "旁边有洗衣服务，位于女生宿舍后方：洗衣 RM5／37 分钟，烘衣 RM4／40 分钟。"
   ],
   [
     "Information feedback",
@@ -1754,8 +1766,8 @@ window.PMS_UI_COPY = [
     "宿舍洗衣和 Bizz Mall 洗衣有什么不同？"
   ],
   [
-    "Hostel machines are inside the hostels. Bizz Mall laundry is beside the mall, behind female hostel . Fees and payment methods differ.",
-    "Mesin asrama berada dalam asrama. Dobi Bizz Mall berada di sebelah mall, belakang asrama perempuan . Bayaran dan kaedah pembayaran berbeza.",
+    "Hostel machines are inside the hostels. Bizz Mall laundry is beside the mall, behind the female hostels. Fees and payment methods differ.",
+    "Mesin asrama berada dalam asrama. Dobi Bizz Mall berada di sebelah mall, belakang asrama perempuan. Bayaran dan kaedah pembayaran berbeza.",
     "宿舍洗衣设施就在宿舍内；Bizz Mall 的洗衣设施在商场旁、女生宿舍后方。两处收费和支付方式不同。"
   ],
   [
@@ -1999,6 +2011,11 @@ window.PMS_UI_COPY = [
     "附近"
   ],
   [
+    "Found 1 place",
+    "Ditemui 1 tempat",
+    "找到 1 个地点"
+  ],
+  [
     "Found",
     "Ditemui",
     "找到"
@@ -2059,9 +2076,9 @@ window.PMS_UI_COPY = [
     "包裹查询 · Pusat Parcel"
   ],
   [
-    "New to PMS? Let’s get to know campus!",
-    "Baru masuk PMS? Jom kenali kampus!",
-    "刚来 PMS？带你认一认校园！"
+    "New to PMS? Let’s get to know campus",
+    "Baru masuk PMS? Jom kenali kampus",
+    "刚来 PMS？带你认一认校园"
   ],
   [
     "Find your classroom, grab a bite or collect a parcel—all your campus essentials here.",
@@ -2509,9 +2526,9 @@ window.PMS_UI_COPY = [
     "宿舍分区 · Kamsis"
   ],
   [
-    "Male hostels: Blocks 1–5. Female hostels: Blocks A–E.",
-    "Asrama lelaki: Blok 1–5. Asrama perempuan: Blok A–E.",
-    "男生宿舍：Block 1–5。女生宿舍：Block A–E。"
+    "Male hostels: Blocks A–E. Female hostels: Blocks 1–5.",
+    "Asrama lelaki: Blok A–E. Asrama perempuan: Blok 1–5.",
+    "男生宿舍：Block A–E。女生宿舍：Block 1–5。"
   ],
   [
     "Confirm your block and room number at registration, then follow the signs. The map currently marks the hostel area, not individual blocks.",
@@ -3009,9 +3026,9 @@ window.PMS_UI_COPY = [
     "每个插座位置只有一个插口；房间设有双开门大衣橱。"
   ],
   [
-    "Water dispensers in the male hostels",
-    "Dispenser air di asrama lelaki",
-    "男生宿舍饮水机"
+    "Water dispensers in the hostels",
+    "Dispenser air di asrama",
+    "宿舍饮水机"
   ],
   [
     "There is one water dispenser in the Block 1 / Block 2 area and one in the Block 3 / Block 4 area.",
@@ -3304,9 +3321,9 @@ window.PMS_UI_COPY = [
     "分享校园见闻、美景、问题和日常心情。"
   ],
   [
-    "Visit the community ↗",
-    "Masuk komuniti kampus ↗",
-    "进入校园社区 ↗"
+    "Visit the community",
+    "Masuk komuniti kampus",
+    "进入校园社区"
   ],
   [
     "Campus forum",
@@ -3619,9 +3636,9 @@ window.PMS_UI_COPY = [
     "找课室、宿舍、营业时间和新生指南。"
   ],
   [
-    "Back to campus guide ↗",
-    "Kembali ke panduan kampus ↗",
-    "返回校园探索 ↗"
+    "Back to campus guide",
+    "Kembali ke panduan kampus",
+    "返回校园探索"
   ],
   [
     "PMS campus life, shared by students · Unofficial student forum",
@@ -3819,9 +3836,9 @@ window.PMS_UI_COPY = [
     "退出登录"
   ],
   [
-    "Invalid server response. Check the campus-api installation.",
-    "Respons pelayan tidak sah. Semak pemasangan campus-api.",
-    "后台没有返回正确资料，请检查 campus-api 文件是否安装完成。"
+    "The forum is having trouble right now. Please try again later.",
+    "Forum menghadapi masalah sekarang. Sila cuba sebentar lagi.",
+    "论坛服务暂时异常，请稍后重试。"
   ],
   [
     "Action failed. Please try again.",
@@ -3834,9 +3851,9 @@ window.PMS_UI_COPY = [
     "连接超时，请稍后重试。"
   ],
   [
-    "Cannot connect. Check your network, API address or cross-origin settings.",
-    "Tidak dapat menyambung. Semak rangkaian, alamat API atau tetapan rentas asal.",
-    "暂时连不到论坛，请检查网络、后台地址或跨域配置。"
+    "Can't reach the forum right now. Check your connection and try again.",
+    "Forum tidak dapat dihubungi sekarang. Semak sambungan anda dan cuba lagi.",
+    "暂时连不到论坛，请检查网络后重试。"
   ],
   [
     "Join the campus community",
@@ -3934,9 +3951,9 @@ window.PMS_UI_COPY = [
     "暂时无法读取帖子"
   ],
   [
-    "For a new installation, complete the Hostinger backend setup first.",
-    "Untuk pemasangan baharu, lengkapkan tetapan pelayan Hostinger dahulu.",
-    "如果是第一次安装，请先完成 Hostinger 后台配置。"
+    "Please try again later. You can still browse the campus guide.",
+    "Sila cuba sebentar lagi. Panduan kampus masih boleh dibaca.",
+    "请稍后再试，也可以先浏览校园指南。"
   ],
   [
     "Reconnect",
@@ -4134,9 +4151,9 @@ window.PMS_UI_COPY = [
     "分享校园见闻、美景、问题和日常心情。"
   ],
   [
-    "Visit the community ↗",
-    "Masuk komuniti kampus ↗",
-    "进入校园社区 ↗"
+    "Visit the community",
+    "Masuk komuniti kampus",
+    "进入校园社区"
   ],
   [
     "Campus forum",
@@ -5642,7 +5659,28 @@ window.PMS_UI_COPY = [
     "A translation is not available yet.",
     "Terjemahan belum tersedia.",
     "A translation is not available yet."
-  ]
+  ],
+  ["The whole campus is in 3D. Take a walk first, then check which paths keep you dry.", "Seluruh kampus ada dalam 3D. Jalan-jalan dahulu, kemudian lihat laluan yang berbumbung.", "整座校园都做成了 3D。先走一遍，再看哪条路有遮雨。"],
+  ["Open the 3D campus", "Masuk kampus 3D", "进入 3D 校园"],
+  ["See the map", "Lihat peta", "看平面图"],
+  ["PMS campus in the early morning, from the 3D map", "Kampus PMS pada awal pagi, daripada peta 3D", "清晨的 PMS 校园，3D 地图画面"],
+  ["PMS campus at midday, from the 3D map", "Kampus PMS pada tengah hari, daripada peta 3D", "中午的 PMS 校园，3D 地图画面"],
+  ["PMS campus at dusk, from the 3D map", "Kampus PMS waktu senja, daripada peta 3D", "傍晚的 PMS 校园，3D 地图画面"],
+  ["PMS campus at night, from the 3D map", "Kampus PMS pada waktu malam, daripada peta 3D", "夜晚的 PMS 校园，3D 地图画面"],
+  ["Library, printing, laundry, JTMK", "Perpustakaan, cetak, dobi, JTMK", "图书馆、打印、洗衣、JTMK"],
+  ["Campus lake at dusk", "Tasik kampus waktu senja", "傍晚的校园湖"],
+  ["The Islamic Centre in blossom season", "Pusat Islam ketika musim bunga", "花开时的伊斯兰中心"],
+  ["Hostels by the lake", "Asrama di tepi tasik", "湖边的宿舍"],
+  ["The campus lake by day", "Tasik kampus pada waktu siang", "白天的校园湖"],
+  ["At the Lantai Seni event", "Di acara Lantai Seni", "Lantai Seni 活动现场"],
+  ["More campus photos", "Lagi foto kampus", "更多校园照片"],
+  ["Find your parcel", "Semak bungkusan", "包裹查询"],
+  ["Look up your name, order and basket number, then collect at Bizz Mall", "Cari nama, nombor pesanan dan nombor bakul, kemudian ambil di Bizz Mall", "找到名字、订单编号和篮子号，再去 Bizz Mall 领取"],
+  ["CIDOS learning platform", "Platform pembelajaran CIDOS", "CIDOS 学习平台"],
+  ["Course materials, assignments and deadlines", "Bahan kursus, tugasan dan tarikh akhir", "课程资料、作业要求和截止日期"],
+  ["Google Drive folder", "Folder Google Drive", "Google Drive 资料夹"],
+  ["Found or lost something? Post it on the forum", "Jumpa atau hilang barang? Kongsi di forum", "捡到或丢了东西，来论坛说一声"],
+  ["Campus notices and upcoming events", "Notis kampus dan acara akan datang", "校园通知和近期活动"]
 ];
 
 window.PMS_UI_COPY.push(["Pending club applications","Permohonan kelab belum diluluskan","待审批社团申请"]);

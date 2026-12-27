@@ -18,7 +18,9 @@
   }
   const logo = brand.querySelector(".logo");
   logo.setAttribute("data-no-translate", "");
-  logo.innerHTML = '<span class="logo-word">PMS</span><small>EXPLORE</small>';
+  if (!logo.querySelector(".logo-mark"))
+    logo.innerHTML =
+      '<img class="logo-mark" src="icons/logo.svg?v=1.25" width="42" height="52" alt="">';
   const toolbar = document.createElement("div");
   toolbar.className = "compact-toolbar";
   header.append(language, toolbar);

@@ -147,7 +147,7 @@ places.push(
     83.2,
     47.8,
     "Kamsis",
-    "男生宿舍：Block 1–5。女生宿舍：Block A–E。报到时先确认自己的 Block 和房号，再跟着现场标示找宿舍。地图目前标示宿舍区域，尚未逐栋定位。",
+    "男生宿舍：Block A–E。女生宿舍：Block 1–5。报到时先确认自己的 Block 和房号，再跟着现场标示找宿舍。地图目前标示宿舍区域，尚未逐栋定位。",
   ],
 );
 
@@ -268,7 +268,7 @@ const parcelEntry = {
   sections: [],
 };
 lifeByName.set(parcelEntry.name, parcelEntry);
-let selected = 0,
+let selected = places.findIndex((p) => p[0] === "食堂"),
   filter = "all",
   zoom = 1,
   searchQuery = "";
@@ -304,12 +304,12 @@ const poolNotices = [
   ["photos/pool-rules.jpeg", "游泳池条规及一般开放时间（原告示）"],
 ];
 function poolPhotoMarkup() {
-  return poolNotices
+  return `<div class="photo-pair">${poolNotices
     .map(
       ([src, caption]) =>
-        `<figure class="location-photo"><a href="${src}" target="_blank" rel="noopener noreferrer" aria-label="查看${caption}（新窗口）"><img src="${src}" alt="${caption}" loading="lazy" decoding="async"></a><figcaption>${caption} · 点击查看原图</figcaption></figure>`,
+        `<figure class="location-photo"><a href="${src}" target="_blank" rel="noopener noreferrer" aria-label="${caption} · 点击查看原图">${PMS_PHOTO(src, caption)}</a><figcaption>${caption}</figcaption></figure>`,
     )
-    .join("");
+    .join("")}</div>`;
 }
 function photoMarkup(name) {
   const additions = {
@@ -320,26 +320,30 @@ function photoMarkup(name) {
   if (additions[name]) {
     const [src, captions] = additions[name];
     const caption = captions[window.PMS_UI?.language === "ms" ? 1 : window.PMS_UI?.language === "zh" ? 2 : 0];
-    return `<figure class="location-photo" data-no-translate><a href="${src}" target="_blank" rel="noopener noreferrer"><img src="${src}" alt="${caption}" loading="lazy" decoding="async"></a><figcaption>${caption}</figcaption></figure>`;
+    return `<figure class="location-photo" data-no-translate><a href="${src}" target="_blank" rel="noopener noreferrer">${PMS_PHOTO(src, caption)}</a><figcaption>${caption}</figcaption></figure>`;
   }
   const photo = locationPhotos[name];
   return photo
-    ? `<figure class="location-photo"><a href="${photo[0]}" target="_blank" rel="noopener noreferrer" aria-label="查看${name}完整照片（新窗口）"><img src="${photo[0]}" alt="${photo[1]}" loading="lazy" decoding="async"></a><figcaption>${photo[1]} · 点击查看原图${locationHints[name] ? `<span class="photo-location-hint">${locationHints[name]}</span>` : ""}</figcaption></figure>`
+    ? `<figure class="location-photo"><a href="${photo[0]}" target="_blank" rel="noopener noreferrer" aria-label="${photo[1]} · 点击查看原图">${PMS_PHOTO(photo[0], photo[1])}</a><figcaption>${photo[1]}${locationHints[name] ? `<span class="photo-location-hint">${locationHints[name]}</span>` : ""}</figcaption></figure>`
     : "";
 }
 const operating = "https://tbm2.my.canva.site/pmsoperating";
 const parcel =
   "https://datastudio.google.com/reporting/deb24628-453a-47b0-ab08-ba9ecd11f483/page/cwv3C";
+// Nothing is chosen when the page opens; the place card then stays out of the way on a phone.
+let placeChosen = false;
 function selectPlace(i) {
   selected = i;
+  placeChosen = true;
   render();
   const p = places[i];
   if (p[2] !== null) {
     const viewport = document.getElementById("mapviewport"),
       canvas = document.getElementById("canvas");
-    viewport.scrollTo({
-      left: (canvas.clientWidth * p[2]) / 100 - viewport.clientWidth / 2,
-      top: (canvas.clientHeight * p[3]) / 100 - viewport.clientHeight / 2,
+    // Do not scroll sideways or down when the whole map is already in view.
+    if (zoom > 1) viewport.scrollTo({
+      left: canvas.clientWidth * mapPoint(p).x - viewport.clientWidth / 2,
+      top: canvas.clientHeight * mapPoint(p).y - viewport.clientHeight / 2,
       behavior: "smooth",
     });
   }
@@ -353,11 +357,16 @@ function render() {
     );
   document.getElementById("search-count").textContent =
     `找到 ${visible.length} 个地点`;
+  const narrowed = filter !== "all" || !!searchQuery.trim();
+  if (visible.length && !visible.some((x) => x.i === selected)) selected = visible[0].i;
+  document
+    .getElementById("detail")
+    .classList.toggle("is-default", !placeChosen && !narrowed);
   renderMapPins(visible);
   document.getElementById("directory").innerHTML = visible
     .map(
       ({ p, i }) =>
-        `<button data-id="${i}" aria-pressed="${selected === i}"><span class="place-index">${String(i + 1).padStart(2, "0")}</span><span class="place-title">${p[0]}<small>${p[4]}</small></span></button>`,
+        `<button data-id="${i}" aria-pressed="${selected === i}"><span class="place-index">${i + 1}</span><span class="place-title">${p[0]}${PMS_UI.translate(p[0]) === PMS_UI.translate(p[4]) ? "" : `<small>${p[4]}</small>`}</span></button>`,
     )
     .join("");
 
@@ -367,10 +376,6 @@ function render() {
     document.getElementById("detail").innerHTML =
       "<h2>没有匹配的地点</h2><p>请修改关键词或清除筛选。</p>";
     return;
-  }
-  if (!visible.some((x) => x.i === selected)) {
-    selected = visible[0].i;
-    return render();
   }
   const p = places[selected],
     sports = selected === 3 || selected === 5,
@@ -392,7 +397,7 @@ function render() {
     ? "<ul><li>提供羽毛球、排球、乒乓球、跑道、篮球及射箭设施。</li><li>柜台可购买饮用水，并提供运动器材租借服务。</li><li>提供的指南注明阴天禁止户外运动；具体安排以现场指示为准。</li><li>傍晚 18:00–19:00 可欣赏夕阳，视天气而定。</li></ul>"
     : "<p>请以现场告示及校方通知为准；详细条例待补充。</p>";
   document.getElementById("detail").innerHTML =
-    `<div class="detail-top"><span class="tag">${p[1]}</span><button class="back-map" data-back-map>返回地图</button></div><h2>${p[0]}</h2><p lang="ms">${p[4]}</p>${photoMarkup(p[0])}<p>${p[5]}</p>${placeExtras(p)}${nearby.length ? `<div class="colocated"><h3>区域与相关服务</h3>${nearby.map(({ v, i }) => `<button data-id="${i}">查看${v[0]}</button>`).join("")}</div>` : ""}${p[0] === "Bizz Mall" || (p[1] === "教学区域" && p[0] !== "图书馆") ? "" : `<div class="detail"><h3>◷ 开放时间</h3>${entry ? hoursMarkup(entry) : `<p>${hours}</p>`}${p[0] === "游泳池" ? '<p class="detail-source">来源：维护者提供的泳池现场告示照片 · 2026年10月2日整理。</p>' : p[0] === "学术区食堂" ? '<p class="detail-source">营业时间由同学于 2026年10月3日提供。</p>' : p[0] === "图书馆" ? '<p class="detail-source">来源：同学提供的 Mini Library 现场告示照片 · 2026年10月4日整理。</p>' : p[0] === "Cafe Koi" ? '<p class="detail-source">营业时间由同学于 2026年10月4日提供。</p>' : p[0] === "包裹中心" ? '<p class="detail-source">来源：Pusat Parcel 营业时间告示 · 2026年10月4日整理。</p><a href="photos/parcel-hours.jpeg" target="_blank" rel="noopener noreferrer">查看包裹中心营业时间告示</a>' : sports || entry ? '<p class="detail-source">来源：维护者提供的生活指南 · 2026年10月2日录入，尚未向校方核实。</p>' : ""}${isShop && p[0] !== "图书馆" ? `<a class="external" href="${operating}" target="_blank" rel="noopener noreferrer">查看营业时间（Canva）</a>` : ""}${isParcel ? `<p>打开包裹查询报表，找到自己的姓名、订单编号和 Bakul（篮子）号；记录后前往 Bizz Mall 的 Pusat Parcel，向柜台报手机号码最后四位领取包裹。</p><a class="external" href="${parcel}" target="_blank" rel="noopener noreferrer">打开包裹查询报表</a>` : ""}</div>`}<div class="detail">${entry ? sectionsMarkup(entry) : `<h3>${sports ? "设施与注意事项" : "使用条例"}</h3>${rules}`}</div>${p[0] === "游泳池" ? poolPhotoMarkup() : ""}<div class="note">${p[2] === null ? "地图位置待确认，暂未放置标记。" : laundryParents[p[0]] ? (p[0] === "宿舍洗衣服务" ? "洗衣服务设在宿舍内，地图使用宿舍区标记。" : "洗衣服务设在 Bizz Mall 旁边，地图使用 Bizz Mall 区域标记，不代表洗衣机的精确位置。") : confirmedPositions.has(p[0]) ? "位置由维护者于 2026年10月2日确认；图钉表示建筑区域，楼层请见地点说明。" : "地图沿用原底图，设施位置对照补充参考图作约略标注，不代表具体入口。"} 时间与规定可能调整，请以校方及现场通知为准。</div>${reportButton(p[0])}`;
+    `<div class="detail-top"><span class="tag">${p[1]}</span><button class="back-map" data-back-map>返回地图</button></div><h2>${p[0]}</h2><p lang="ms">${p[4]}</p>${photoMarkup(p[0])}<p>${p[5]}</p>${placeExtras(p)}${nearby.length ? `<div class="colocated"><h3>区域与相关服务</h3>${nearby.map(({ v, i }) => `<button data-id="${i}">查看${v[0]}</button>`).join("")}</div>` : ""}${p[0] === "Bizz Mall" || (p[1] === "教学区域" && p[0] !== "图书馆") ? "" : `<div class="detail"><h3>开放时间</h3>${entry ? hoursMarkup(entry) : `<p>${hours}</p>`}${p[0] === "游泳池" ? '<p class="detail-source">来源：维护者提供的泳池现场告示照片 · 2026年10月2日整理。</p>' : p[0] === "学术区食堂" ? '<p class="detail-source">营业时间由同学于 2026年10月3日提供。</p>' : p[0] === "图书馆" ? '<p class="detail-source">来源：同学提供的 Mini Library 现场告示照片 · 2026年10月4日整理。</p>' : p[0] === "Cafe Koi" ? '<p class="detail-source">营业时间由同学于 2026年10月4日提供。</p>' : p[0] === "包裹中心" ? '<p class="detail-source">来源：Pusat Parcel 营业时间告示 · 2026年10月4日整理。</p><a href="photos/parcel-hours.jpeg" target="_blank" rel="noopener noreferrer">查看包裹中心营业时间告示</a>' : sports || entry ? '<p class="detail-source">来源：维护者提供的生活指南 · 2026年10月2日录入，尚未向校方核实。</p>' : ""}${isShop && p[0] !== "图书馆" ? `<a class="external" href="${operating}" target="_blank" rel="noopener noreferrer">查看营业时间（Canva）</a>` : ""}${isParcel ? `<p>打开包裹查询报表，找到自己的姓名、订单编号和 Bakul（篮子）号；记录后前往 Bizz Mall 的 Pusat Parcel，向柜台报手机号码最后四位领取包裹。</p><a class="external" href="${parcel}" target="_blank" rel="noopener noreferrer">打开包裹查询报表</a>` : ""}</div>`}<div class="detail">${entry ? sectionsMarkup(entry) : `<h3>${sports ? "设施与注意事项" : "使用条例"}</h3>${rules}`}</div>${p[0] === "游泳池" ? poolPhotoMarkup() : ""}<div class="note">${p[2] === null ? "地图位置待确认，暂未放置标记。" : laundryParents[p[0]] ? (p[0] === "宿舍洗衣服务" ? "洗衣服务设在宿舍内，地图使用宿舍区标记。" : "洗衣服务设在 Bizz Mall 旁边，地图使用 Bizz Mall 区域标记，不代表洗衣机的精确位置。") : confirmedPositions.has(p[0]) ? "位置由维护者于 2026年10月2日确认；图钉表示建筑区域，楼层请见地点说明。" : "地图沿用原底图，设施位置对照补充参考图作约略标注，不代表具体入口。"} 时间与规定可能调整，请以校方及现场通知为准。</div>${reportButton(p[0])}`;
   document.querySelectorAll("[data-id]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -438,8 +443,19 @@ document.querySelectorAll("[data-page]").forEach(
     }),
 );
 function setZoom(n) {
+  const viewport = document.getElementById("mapviewport"),
+    canvas = document.getElementById("canvas"),
+    // Zoom around the middle of what is showing.
+    x = (viewport.scrollLeft + viewport.clientWidth / 2) / canvas.clientWidth,
+    y = (viewport.scrollTop + viewport.clientHeight / 2) / canvas.clientHeight;
   zoom = Math.min(2.5, Math.max(1, n));
-  document.getElementById("canvas").style.width = `${zoom * 100}%`;
+  canvas.style.width = `${zoom * 100}%`;
+  if (x && y)
+    viewport.scrollTo({
+      left: x * canvas.clientWidth - viewport.clientWidth / 2,
+      top: y * canvas.clientHeight - viewport.clientHeight / 2,
+      behavior: "instant",
+    });
   document.getElementById("minus").disabled = zoom === 1;
   document.getElementById("plus").disabled = zoom === 2.5;
   render();
@@ -452,13 +468,16 @@ document.getElementById("reset").onclick = () => {
 };
 render();
 setZoom(1);
+// The names on the map have their own three languages, and their width depends on the font.
+document.addEventListener("pms-language-change", () => render());
+document.fonts?.ready.then(() => render());
 
 document.getElementById("daily-services").innerHTML = lifeEntries
   .map(
     (e) =>
-      `<article class="article"><span class="tag">餐饮 · 购物 · 洗衣</span><h2>${e.name}</h2>${photoMarkup(e.name)}<p>${e.ms}</p><p>${e.desc}</p>${e.name === "Bizz Mall" ? "" : (e.name === "食堂" ? "" : todayMarkup(e.name)) + hoursMarkup(e)}${sectionsMarkup(e)}</article>`,
+      `<article class="article"><span class="tag">餐饮 · 购物 · 洗衣</span><h2>${e.name}</h2>${photoMarkup(e.name)}<p>${e.ms}</p><p>${e.desc}</p>${e.name === "Bizz Mall" ? sectionsMarkup(e) : todayMarkup(e.name) + detailsMarkup(e)}</article>`,
   )
   .join("");
 
 document.getElementById("pool-guide").innerHTML =
-  `<span class="tag">运动与休闲</span><h2>游泳池 · Kolam Renang PMS</h2>${photoMarkup(poolEntry.name)}<p>位于 JPH 旁，按日期及使用人群分时开放。</p>${todayMarkup(poolEntry.name)}${hoursMarkup(poolEntry)}${sectionsMarkup(poolEntry)}<p class="detail-source">来源：泳池现场告示照片 · 2026年10月2日整理。</p>${poolPhotoMarkup()}`;
+  `<span class="tag">运动与休闲</span><h2>游泳池 · Kolam Renang PMS</h2>${photoMarkup(poolEntry.name)}<p>位于 JPH 旁，按日期及使用人群分时开放。</p>${todayMarkup(poolEntry.name)}${detailsMarkup(poolEntry)}<p class="detail-source">来源：泳池现场告示照片 · 2026年10月2日整理。</p>${poolPhotoMarkup()}`;

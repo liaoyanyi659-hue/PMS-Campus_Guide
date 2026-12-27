@@ -24,7 +24,7 @@
  }
  const destination=()=>{const v=new URL(location.href).searchParams.get('next');return ['index.html','community.html','campus.html','admin.html','profile.html','complaints.html'].includes(v)?v:'profile.html';};
  function loginLink(){const name=location.pathname.split('/').pop();return 'login.html?next='+encodeURIComponent(['index.html','community.html','campus.html','admin.html','profile.html','complaints.html'].includes(name)?name:'profile.html');}
- async function logout(){const b=$('#shared-auth');if(b)b.disabled=true;try{await api('logout',{});}catch(e){if(token()){alert(e.message);if(b)b.disabled=false;return;}}sessionStorage.removeItem('pms-forum-token');location.assign('login.html');}
+ async function logout(){const b=$('#shared-auth');if(b)b.disabled=true;try{await api('logout',{});}catch(e){if(token()){alert(e.message);if(b)b.disabled=false;return;}}sessionStorage.removeItem('pms-forum-token');sessionStorage.removeItem('pms-forum-draft');location.assign('login.html');}
  function renderAccount(){
   const controls=$('#shared-account');if(controls)controls.innerHTML=(user?`<a class="profile-link" href="profile.html">${esc(t('profile'))}</a>`:'')+`<button type="button" id="shared-auth">${esc(t(user?'logout':'login'))}</button>`;
   const auth=$('#shared-auth');if(auth)auth.onclick=()=>user?logout():location.assign(loginLink());
@@ -37,7 +37,7 @@
   h.classList.add('account-header');
   let toolbar=h.querySelector('.compact-toolbar');if(!toolbar){toolbar=document.createElement('div');toolbar.className='compact-toolbar';h.append(toolbar);const a=h.querySelector('.pms-navigation-actions');if(a)toolbar.append(a);}
   const controls=document.createElement('div');controls.id='shared-account';controls.setAttribute('data-no-translate','');toolbar.prepend(controls);
-  const logo=h.querySelector('.logo');if(logo){logo.setAttribute('data-no-translate','');logo.innerHTML='<span class="logo-word">PMS</span><small>EXPLORE</small>';}
+  const logo=h.querySelector('.logo');if(logo){logo.setAttribute('data-no-translate','');if(!logo.querySelector('.logo-mark'))logo.innerHTML='<img class="logo-mark" src="icons/logo.svg?v=1.25" width="42" height="52" alt="">';}
   let search=h.querySelector('.global-search-button');
   if(!search){search=document.createElement('button');search.type='button';search.className='global-search-button';search.setAttribute('data-no-translate','');search.textContent=({en:'Search this site',ms:'Cari dalam laman',zh:'全站搜索'})[lang()]||'Search this site';search.onclick=()=>location.assign('index.html?search=1');document.addEventListener('pms-language-change',()=>{search.textContent=({en:'Search this site',ms:'Cari dalam laman',zh:'全站搜索'})[lang()]||'Search this site';});}
   toolbar.prepend(search);

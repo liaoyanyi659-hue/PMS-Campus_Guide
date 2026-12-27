@@ -1,15 +1,91 @@
+/* Base layer: look.css, which is not in a layer, always wins over this file. */
+@layer base {
 /* v1.15.3: scoped colours preserve component states. */
-#directory.directory button {background:#fff;color:#303837;border:1px solid #e4ddd2;text-align:left}
-#directory.directory .place-title {color:#303837;min-width:0;overflow-wrap:anywhere}
-#directory.directory button small {color:#625e56}
-#directory.directory .place-index {background:#eee9df;color:#35413f;flex-shrink:0}
-#directory.directory button[aria-pressed="true"] {background:#eee4e5;border-color:#80565b;box-shadow:inset 0 0 0 1px #80565b}
-#directory.directory button[aria-pressed="true"] .place-index {background:#80565b;color:#fff}
-#directory.directory button[aria-pressed="true"] small {color:#625e56}
-#pins button.pin.place-pin {background:#35413f;color:#fff;border-color:#fff}
-#pins button.pin.place-pin.selected,#pins button.pin.place-pin[aria-pressed="true"] {background:#80565b;color:#fff;border-color:#fff;box-shadow:0 0 0 5px #80565b30,0 3px 15px #30383735}
-#pins button.pin.place-pin span {background:#fff;color:#303837}
-#about .about {background:#35413f}
-#about .about-copy {background:#35413f;color:#f8f6f1}
-#about .about-copy h2,#about .about-copy p,#about .about-copy .eyebrow {color:#f8f6f1}
-@media (hover:hover){#directory.directory button:hover{background:#f4f1eb;border-color:#a99c8c}#directory.directory button[aria-pressed="true"]:hover{background:#eee4e5;border-color:#80565b}}
+#directory.directory button {background:#fff;color:#1c2925;border:1px solid #d7e4d2;text-align:left}
+#directory.directory .place-title {color:#1c2925;min-width:0;overflow-wrap:anywhere}
+#directory.directory button small {color:#55635b}
+#directory.directory .place-index {background:#e3ede0;color:#17392f;flex-shrink:0}
+#directory.directory button[aria-pressed="true"] {background:#e7eee4;border-color:#a8452a;box-shadow:inset 0 0 0 1px #a8452a}
+#directory.directory button[aria-pressed="true"] .place-index {background:#a8452a;color:#fff}
+#directory.directory button[aria-pressed="true"] small {color:#55635b}
+#pins button.pin.place-pin {background:#17392f;color:#fff;border-color:#fff}
+#pins button.pin.place-pin.selected,#pins button.pin.place-pin[aria-pressed="true"] {background:#a8452a;color:#fff;border-color:#fff;box-shadow:0 0 0 5px #a8452a30,0 3px 15px #1c292535}
+#pins button.pin.place-pin span {background:#fff;color:#1c2925}
+#about .about {background:#17392f}
+#about .about-copy {background:#17392f;color:#f3f7f2}
+#about .about-copy h2,#about .about-copy p,#about .about-copy .eyebrow {color:#f3f7f2}
+@media (hover:hover){#directory.directory button:hover{background:#edf4eb;border-color:#a99c8c}#directory.directory button[aria-pressed="true"]:hover{background:#e7eee4;border-color:#a8452a}}
+
+/* v1.20: place finding first, today's opening times at a glance. */
+#outing-guide .outing-reminders h3 {color:#f3f7f2}
+#today-pms .today-schedule ul {list-style:none;margin:4px 0 6px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+#today-pms .today-schedule li button {width:100%;height:100%;background:#fff;color:#17392f;border:1px solid #d7e4d2;border-radius:12px;padding:9px 12px;margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+#today-pms .today-schedule li button small {font-weight:400;line-height:1.4;color:#55635b}
+#today-pms .today-schedule li {margin:0}
+#today-pms .today-date {color:#55635b}
+.pms-guide-header.account-header>nav button:not(.active) {color:#55635b}
+@media(max-width:850px){#today-pms .today-schedule .today-link {grid-column:1/-1;margin-top:0;padding-top:4px}#today-pms .today-schedule h3 {align-self:center}
+ #today-pms.plus-card {padding:16px;margin:16px auto}
+ #today-pms .today-schedule {row-gap:0;padding:12px}
+ #today-pms .today-schedule li button {padding:7px 10px}
+ #today-pms .today-schedule small,#today-pms .today-schedule p {margin:0}
+ #today-pms .today-panel:not(.today-schedule) .service-icon {display:none}
+ #today-pms .today-panel:not(.today-schedule) h3 {margin-top:0}
+ #today-pms .today-panel:not(.today-schedule) p {margin:0}}
+
+/* v1.21: guide sections fold to their titles; the text itself is unchanged. */
+.tip-fold > summary {list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;box-sizing:border-box;cursor:pointer}
+.tip-fold > summary::-webkit-details-marker {display:none}
+.tip-fold > summary::after {content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;border:solid #55635b;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tip-fold[open] > summary::after {margin-top:4px;transform:rotate(225deg)}
+.tip-fold > summary > :first-child {flex:1;min-width:0;margin:0}
+.tip-fold > summary .check-count {color:#55635b;font-size:13px;font-weight:400;white-space:nowrap}
+#guide .hostel-tips .tip-fold {border-bottom:1px solid #d7e4d2}
+#guide .hostel-tips .tip-fold:last-child {border-bottom:0}
+#guide .hostel-tips .tip-fold > summary {padding:10px 0}
+#guide .hostel-tips .tip-fold > p {margin:0 0 14px}
+#guide #hostel-living .hostel-tips {grid-template-columns:1fr}
+#guide .check-grid {gap:10px}
+#guide .check-group {background:#f8faf7;border:1px solid #d7e4d2;border-radius:12px}
+#guide .check-group > summary {padding:10px 16px;font-size:15px;font-weight:650;color:#546150}
+#guide .check-group fieldset {border:0;margin:0;padding:0 16px 6px;background:transparent}
+#guide .contact-card {grid-column:1/-1}
+#guide .contact-card.tip-fold {padding:0}
+#guide .contact-card.tip-fold > summary {padding:12px 20px}
+#guide .contact-card.tip-fold[open] {padding-bottom:18px}
+#guide .contact-card.tip-fold > :not(summary) {margin-left:20px;margin-right:20px}
+#guide .club-category > .reading-details > summary {color:#17392f}
+
+/* v1.22: easier to tap and read on a phone. */
+#guide .guide-nav-number,#guide .guide-chapter-heading > span {color:#6f5a45}
+body > footer,body > footer p {color:#55635b}
+main .hero .eyebrow {color:#1f5c49}
+#guide .faq-item {padding:0}
+#guide .faq-item > summary {padding:13px 10px 13px 0;min-height:44px;box-sizing:border-box}
+#guide .faq-item > :last-child:not(summary) {margin-bottom:16px}
+#guide .contact-card details > summary,.source-key > summary {padding:11px 0;min-height:44px;box-sizing:border-box}
+.source-key {padding-top:0;padding-bottom:0}
+#student-systems .hostel-tips a + p {margin-top:12px}
+footer a + a {margin-left:18px}
+@media(max-width:850px){
+ .updated-meta,.source-badge,.source-key > summary,.location-photo figcaption,.maphelp,#guide .soft-button,body > footer {font-size:12px}
+ .quick-places button,.map-tools .selectrow button,.life-shortcuts a {min-height:44px;box-sizing:border-box}
+ .life-shortcuts a {display:inline-flex;align-items:center}
+ body > footer a {display:inline-flex;align-items:center;min-height:44px}
+ /* iPhones zoom the whole page when a field with smaller text is tapped. */
+ main input:not([type=checkbox]):not([type=radio]):not([type=file]),main select,main textarea,dialog input:not([type=checkbox]):not([type=radio]):not([type=file]),dialog select,dialog textarea,body .fc-page textarea {font-size:16px}
+}
+/* The header scrolls away with the page, so a jump lands at the top of the screen. */
+html {scroll-padding-top:16px}
+#detail,#open-now,#campus-gate,.side,.sectiontitle,.outing-guide,.outing-area,.outing-feature,.guide-block,#guide .guide-chapter,#guide .guide-block,.tip-fold,.faq-item,.club-card {scroll-margin-top:0}
+.location-photo img.photo-scene {height:300px;max-height:none;object-fit:cover}
+.photo-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:1051px){#guide .guide-sidebar {top:20px}}
+@media(max-width:850px){
+ .location-photo img.photo-scene,.outing-photos img.photo-scene {height:200px;max-height:none;object-fit:cover}
+ .photo-pair .location-photo {margin-top:0}
+ .photo-pair img,.outing-photos img {height:200px;object-fit:cover;object-position:top}
+ .outing-photos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .outing-photos figure {margin:0}
+}
+}

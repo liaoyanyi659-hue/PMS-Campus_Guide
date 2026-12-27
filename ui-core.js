@@ -14,8 +14,11 @@
     const original=String(value??''),s=normal(original),row=aliases.get(s);
     if(lang==='zh'&&/[\u3400-\u9fff]/.test(original))return original;
     if(row)return original.replace(original.trim(),row[index(lang)]||row[0]);
-    if(lang==='zh')return s;
-    return s.replace(pattern,key=>aliases.get(key)[index(lang)]||aliases.get(key)[0]);
+    if(!s)return original;
+    // Keep the space at either end: "Location: " is followed by a separate element.
+    const start=/^\s/.test(original)?' ':'',end=/\s$/.test(original)?' ':'';
+    if(lang==='zh')return start+s+end;
+    return start+s.replace(pattern,key=>aliases.get(key)[index(lang)]||aliases.get(key)[0])+end;
   }
   const textCache=new WeakMap(),attributeCache=new WeakMap();
   const excluded='script,style,textarea,input,[data-no-translate],[data-user-content],#language-select,#forum-language,#campus-language,#pms-menu-language';

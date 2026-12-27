@@ -87,11 +87,16 @@
     "<summary>资料来源怎么看？</summary><p>校方资料：依据链接中的校方资料整理，最新安排请查看原页面。学长姐分享：同学的经验或建议，不代表校方规定。待确认：资料尚未补齐，不表示设施没有开放。</p>";
   $("#guide .intro").after(sourceHelp);
   // Keep the primary reminder visible; fold long supporting material.
-  function fold(el) {
+  function fold(el, label = "展开详细说明") {
     if (!el) return;
-    const children = Array.from(el.children);
-    const heading = children.find((n) => /^H[234]$/.test(n.tagName));
+    const heading = Array.from(el.children).find((n) =>
+      /^H[234]$/.test(n.tagName),
+    );
     if (!heading) return;
+    // Anything above the heading (e.g. an area number) stays where it is.
+    const children = Array.from(el.children).slice(
+      Array.from(el.children).indexOf(heading),
+    );
     const lead = children.find(
       (n) => n.tagName === "P" && !n.classList.contains("detail-source"),
     );
@@ -103,7 +108,7 @@
     const details = document.createElement("details");
     details.className = "reading-details";
     const summary = document.createElement("summary");
-    summary.textContent = "展开详细说明";
+    summary.textContent = label;
     details.append(summary);
     content.forEach((n) => details.append(n));
     el.append(details);
@@ -114,8 +119,31 @@
     "campus-network",
     "timetable-guide",
   ].forEach((id) => fold(document.getElementById(id)));
+  // Every tip keeps its title visible; the first (checking the room) starts open.
   all("#hostel-living .hostel-tips article").forEach((el, i) => {
-    if (i > 0) fold(el);
+    const tip = document.createElement("details"),
+      summary = document.createElement("summary");
+    tip.className = "tip-fold";
+    tip.open = i === 0;
+    summary.append(el.querySelector("h4"));
+    tip.append(summary, ...el.childNodes);
+    el.replaceWith(tip);
+  });
+  all("#guide .club-category").forEach((el) =>
+    fold(el, Array.from(el.querySelectorAll("h4"), text).join(" · ")),
+  );
+  ["outing-satelit", "outing-bandar"].forEach((id) => {
+    const area = document.getElementById(id);
+    fold(area, Array.from(area.querySelectorAll("h4"), text).join(" · "));
+    // Load the Google map only when the area is opened, never on the home page.
+    area.querySelector(".reading-details").addEventListener(
+      "toggle",
+      () => {
+        const map = area.querySelector("iframe[data-src]");
+        map.src = map.dataset.src;
+      },
+      { once: true },
+    );
   });
   // Consolidate repeated vehicle/parking instructions into the main guide.
   const transport = $("#outing-transport");
@@ -215,14 +243,20 @@
     place: i,
   })).filter(r => !window.PMS_CMS?.hidden(r.title) && !window.PMS_CMS?.hidden(places[r.place][0]));
   const selector =
-    "#guide .guide-block,#guide .club-card,#life .article,#life .outing-place,#life .outing-feature,#about .article,#about .guide-block";
+    "#guide .guide-block,#guide .tip-fold:not(.check-group),#guide .faq-item,#guide .club-card,#life .article,#life .outing-place,#life .outing-feature,#about .article,#about .guide-block";
   all(selector).forEach((el) => {
     if(el.hidden || el.closest('[hidden]')) return;
-    const heading = el.querySelector("h2,h3,h4");
+    const heading = el.querySelector("h2,h3,h4") || el.querySelector("summary");
     if (!heading) return;
+    // Folded tips and FAQs have their own entries, so results open the answer itself.
+    // Work on the text only: cloning the element would download its lazy photos.
+    const own = Array.from(
+      el.querySelectorAll(".tip-fold:not(.check-group),.faq-item"),
+      text,
+    ).reduce((all, part) => all.replace(part, ""), text(el));
     records.push({
       title: text(heading),
-      body: text(el),
+      body: own,
       page: el.closest(".page").id,
       target: ensureId(el),
     });
@@ -285,7 +319,7 @@
       .filter((x) => x.score)
       .sort((a, b) => b.score - a.score);
     $("#global-search-count").textContent = matches.length
-      ? `${tr("找到结果")}：${matches.length}${matches.length > 30 ? " · " + tr("显示前 30 项，请缩小关键词范围。") : ""}`
+      ? `${tr("找到结果")}${currentLanguage === "zh" ? "：" : ": "}${matches.length}${matches.length > 30 ? " · " + tr("显示前 30 项，请缩小关键词范围。") : ""}`
       : tr("没有找到相关内容，请换一个关键词。");
     matches.slice(0, 30).forEach(({ r, i }) => {
       const b = document.createElement("button");

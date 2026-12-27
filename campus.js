@@ -119,7 +119,7 @@
     confirmRetry: ["Retry these deliveries? Each delivery allows at most three attempts.", "Cuba penghantaran semula? Setiap penghantaran dihadkan kepada tiga percubaan.", "重试这些发送？每条最多尝试三次。"],
     confirmUnknown: ["The notification may already have arrived. Retry may send a duplicate. Continue?", "Notifikasi mungkin telah diterima. Percubaan semula mungkin menghantar pendua. Teruskan?", "通知可能已经送达，重试可能重复发送。是否继续？"],
     noRetry: ["Nothing eligible to retry (three-attempt limit).", "Tiada penghantaran layak dicuba semula (had tiga percubaan).", "没有可重试的发送（最多三次）。"],
-    read: ["Open link ↗", "Buka pautan ↗", "打开链接 ↗"],
+    read: ["Open link", "Buka pautan", "打开链接"],
     share: ["Share", "Kongsi", "分享"],
     deleted: ["Delete this entry?", "Padam maklumat ini?", "删除这条资讯？"],
     confirmSend: [
@@ -128,9 +128,9 @@
       "向订阅者发送这条通知？",
     ],
     notReady: [
-      "Notifications are not configured on the server yet.",
-      "Notifikasi belum disediakan pada pelayan.",
-      "服务器通知尚未配置。",
+      "Notifications are not available yet. New updates appear on this page.",
+      "Notifikasi belum tersedia. Info baharu dipaparkan di halaman ini.",
+      "通知功能还没开通，最新资讯会显示在这个页面。",
     ],
     unsupported: [
       "Notifications are unavailable here. On iPhone, use the Home Screen app.",
@@ -158,9 +158,9 @@
       "至少选择一种通知类别。",
     ],
     upgrade: [
-      "Campus services are not installed yet. Complete the backend upgrade.",
-      "Perkhidmatan kampus belum dipasang. Lengkapkan naik taraf backend.",
-      "校园服务尚未安装，请完成后台升级。",
+      "Campus updates are not available right now. Please try again later.",
+      "Info kampus tidak tersedia buat masa ini. Sila cuba lagi nanti.",
+      "校园资讯暂时无法使用，请稍后再试。",
     ],
     connection: [
       "Could not connect. Please try again.",
@@ -577,6 +577,9 @@
       $("#push-status").textContent = pushEnabled
         ? t("disabled")
         : t("notReady");
+      // Nothing to switch on yet: leave only the explanation.
+      document.querySelector(".notify-controls").hidden = !pushEnabled;
+      document.querySelector('[data-t="iphone"]').hidden = !pushEnabled;
       renderAdmin();
       if (pushEnabled) {
         if (
