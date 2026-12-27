@@ -30,6 +30,7 @@
       "Community account",
       "Language",
       "Admin dashboard",
+      "3D campus map",
     ],
     ms: [
       "Menu",
@@ -48,6 +49,7 @@
       "Akaun komuniti",
       "Bahasa",
       "Panel pentadbir",
+      "Peta kampus 3D",
     ],
     zh: [
       "菜单",
@@ -66,6 +68,7 @@
       "社区账号",
       "语言",
       "管理后台",
+      "3D 校园地图",
     ],
   };
   const existingLanguage = document.querySelector(
@@ -114,7 +117,7 @@
   dialog.id = "pms-navigation-menu";
   dialog.setAttribute("aria-labelledby", "pms-menu-title");
   dialog.setAttribute("data-no-translate", "");
-  dialog.innerHTML = `<div class="pms-menu-heading"><div><small>PMS EXPLORE</small><h2 id="pms-menu-title">${text(0)}</h2></div><button class="pms-menu-close" type="button" aria-label="${labels[lang][1]}" autofocus>×</button></div><nav class="pms-menu-links" aria-label="${labels[lang][0]}"><h3>${text(2)}</h3><a href="community.html">${text(3)}</a><a href="complaints.html">${text(4)}</a><a href="community.html?category=lost_found">${text(5)}</a><a href="campus.html">${text(6)}</a><h3>${text(7)}</h3>${["explore", "guide", "life", "about"].map((page, i) => `<a href="index.html#${page}" data-menu-page="${page}">${text(8 + i)}</a>`).join("")}<h3>${text(12)}</h3><a href="login.html" id="pms-menu-account">${text(13)}</a><a href="profile.html" id="pms-menu-profile" hidden>My profile</a><a href="admin.html" id="pms-menu-admin" hidden>${text(15)}</a></nav><label class="pms-menu-language">${text(14)}<select id="pms-menu-language"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="zh">中文</option></select></label>`;
+  dialog.innerHTML = `<div class="pms-menu-heading"><div><small>PMS EXPLORE</small><h2 id="pms-menu-title">${text(0)}</h2></div><button class="pms-menu-close" type="button" aria-label="${labels[lang][1]}" autofocus>×</button></div><nav class="pms-menu-links" aria-label="${labels[lang][0]}"><h3>${text(2)}</h3><a href="community.html">${text(3)}</a><a href="complaints.html">${text(4)}</a><a href="community.html?category=lost_found">${text(5)}</a><a href="campus.html">${text(6)}</a><h3>${text(7)}</h3>${["explore", "guide", "life", "about"].map((page, i) => `<a href="index.html#${page}" data-menu-page="${page}">${text(8 + i)}</a>${i ? "" : `<a href="https://liaoyanyi659-hue.github.io/map-pms-3d/" target="_blank" rel="noopener">${text(16)}</a>`}`).join("")}<h3>${text(12)}</h3><a href="login.html" id="pms-menu-account">${text(13)}</a><a href="profile.html" id="pms-menu-profile" hidden>My profile</a><a href="admin.html" id="pms-menu-admin" hidden>${text(15)}</a></nav><label class="pms-menu-language">${text(14)}<select id="pms-menu-language"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="zh">中文</option></select></label>`;
   document.body.append(dialog);
   const trigger = actions.querySelector("button"),
     selector = dialog.querySelector("select");

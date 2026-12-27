@@ -24,3 +24,8 @@ PMS Explore v1.23 — 新外观
   如果投稿、照片或通知无法使用，请管理员检查服务器设置（health 与 push_config）。
 
 安装：只有前端文件，不需要 SQL 或 PHP。改过的文件使用 ?v=1.23。
+
+3D 校园地图入口
+菜单里的“3D 校园地图”和校园地图上方的“3D”都会在新分页打开
+https://liaoyanyi659-hue.github.io/map-pms-3d/
+若以后换网址，请改 navigation.js 和 index.html 两处。

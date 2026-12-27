@@ -5,6 +5,7 @@ window.PMS_UI_COPY = [
 ["Anonymous posting is not available right now. Untick it to post with your nickname.", "Hantaran tanpa nama tidak tersedia buat masa ini. Nyahtanda pilihan itu untuk hantar dengan nama samaran anda.", "暂时无法匿名投稿。取消勾选匿名后仍可发布。"],
 ["Plan", "Pelan", "平面图"],
 ["Satellite", "Satelit", "卫星图"],
+["3D campus map", "Peta kampus 3D", "3D 校园地图"],
 ["Past year papers", "Kertas soalan tahun lepas", "历年考题 · Past Year Papers"],
 ["Campus scenery", "Pemandangan kampus", "校园风景"],
 ["Map style", "Gaya peta", "地图样式"],
