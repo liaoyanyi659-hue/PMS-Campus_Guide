@@ -1,4 +1,10 @@
 window.PMS_UI_COPY = [
+["Plan", "Pelan", "平面图"],
+["Satellite", "Satelit", "卫星图"],
+["Past year papers", "Kertas soalan tahun lepas", "历年考题 · Past Year Papers"],
+["Campus scenery", "Pemandangan kampus", "校园风景"],
+["Map style", "Gaya peta", "地图样式"],
+["Campus plan of PMS, drawn from the aerial image", "Pelan kampus PMS, dilukis daripada imej udara", "PMS 校园平面图，根据卫星图描绘"],
 ["Full hours & details", "Waktu penuh & butiran", "完整时间与详情"],
 ["Open full photo", "Buka foto penuh", "打开完整照片"],
 ["Submit for review", "Hantar untuk semakan", "提交审核"],
@@ -3310,9 +3316,9 @@ window.PMS_UI_COPY = [
     "分享校园见闻、美景、问题和日常心情。"
   ],
   [
-    "Visit the community ↗",
-    "Masuk komuniti kampus ↗",
-    "进入校园社区 ↗"
+    "Visit the community",
+    "Masuk komuniti kampus",
+    "进入校园社区"
   ],
   [
     "Campus forum",
@@ -3625,9 +3631,9 @@ window.PMS_UI_COPY = [
     "找课室、宿舍、营业时间和新生指南。"
   ],
   [
-    "Back to campus guide ↗",
-    "Kembali ke panduan kampus ↗",
-    "返回校园探索 ↗"
+    "Back to campus guide",
+    "Kembali ke panduan kampus",
+    "返回校园探索"
   ],
   [
     "PMS campus life, shared by students · Unofficial student forum",
@@ -4140,9 +4146,9 @@ window.PMS_UI_COPY = [
     "分享校园见闻、美景、问题和日常心情。"
   ],
   [
-    "Visit the community ↗",
-    "Masuk komuniti kampus ↗",
-    "进入校园社区 ↗"
+    "Visit the community",
+    "Masuk komuniti kampus",
+    "进入校园社区"
   ],
   [
     "Campus forum",

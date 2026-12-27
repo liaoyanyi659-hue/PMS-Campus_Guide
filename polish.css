@@ -1,13 +1,15 @@
+/* Base layer: look.css, which is not in a layer, always wins over this file. */
+@layer base {
 /* Shared campus workspace: midnight blue, clear white surfaces, teal actions. */
 body {
   font-size: 16px;
   line-height: 1.6;
-  background: #f3f7fa;
-  color: #17344e;
+  background: #f5f9f4;
+  color: #1c2925;
 }
 header {
-  border-bottom: 1px solid #d6e2ea;
-  box-shadow: 0 3px 18px #15334d08;
+  border-bottom: 1px solid #dce9d7;
+  box-shadow: 0 3px 18px #17392f08;
 }
 button,
 input,
@@ -51,8 +53,8 @@ p {
 .feed-tools,
 .stat,
 .record {
-  border-color: #d6e2ea;
-  box-shadow: 0 4px 16px #17344e04;
+  border-color: #dce9d7;
+  box-shadow: 0 4px 16px #1c292504;
 }
 .article,
 .card,
@@ -71,7 +73,7 @@ p {
 }
 .plus-card {
   background: white;
-  border: 1px solid #d6e2ea;
+  border: 1px solid #dce9d7;
   border-radius: 14px;
   padding: 22px;
   margin: 20px 0;
@@ -97,7 +99,7 @@ p {
   margin: 8px 0;
 }
 .plus-card a {
-  color: #087e83;
+  color: #1f5c49;
 }
 .plus-card label {
   display: block;
@@ -111,7 +113,7 @@ p {
   border: 1px solid #bbccd5;
   border-radius: 8px;
   background: white;
-  color: #17344e;
+  color: #1c2925;
 }
 .plus-card input[type="checkbox"] {
   width: auto;
@@ -121,9 +123,9 @@ p {
   overflow-wrap: anywhere;
 }
 .verification {
-  border-left: 3px solid #087e83;
+  border-left: 3px solid #1f5c49;
   padding: 10px 12px;
-  background: #edf7f7;
+  background: #f0f6ee;
   font-size: 0.875rem;
   margin: 16px 0;
 }
@@ -149,7 +151,7 @@ p {
   max-width: 1400px;
   margin: 24px auto;
   padding: 12px 20px;
-  color: #577087;
+  color: #55635b;
   font-size: 0.875rem;
 }
 .privacy-counts input {
@@ -157,7 +159,7 @@ p {
 }
 .security-key {
   display: block;
-  background: #eef5f8;
+  background: #f1f6f0;
   padding: 14px;
   overflow-wrap: anywhere;
   font: 1rem/1.5 monospace;
@@ -170,15 +172,15 @@ p {
 .plus-table th {
   text-align: left;
   padding: 12px;
-  border-bottom: 1px solid #d6e2ea;
+  border-bottom: 1px solid #dce9d7;
   overflow-wrap: anywhere;
 }
 .plus-table th {
   font-size: 0.875rem;
-  color: #62778b;
+  color: #55635b;
 }
 .demo-bar {
-  background: #15334d;
+  background: #17392f;
   color: white;
   padding: 10px 4vw;
   display: flex;
@@ -192,7 +194,7 @@ p {
 }
 .demo-bar button {
   background: #fff;
-  color: #15334d;
+  color: #17392f;
   padding: 5px 12px;
   min-height: 34px;
 }
@@ -222,7 +224,7 @@ p {
   }
   #workspace aside {
     background: white;
-    border: 1px solid #d6e2ea;
+    border: 1px solid #dce9d7;
     border-radius: 14px;
     padding: 18px;
   }
@@ -267,4 +269,5 @@ p {
   .intro h1 {
     font-size: 1.8rem;
   }
+}
 }

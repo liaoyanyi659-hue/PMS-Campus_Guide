@@ -16,29 +16,29 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2335413f'/%3E%3Cpath d='M8 23V9h9a5 5 0 010 10h-5' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2317392f'/%3E%3Cpath d='M8 23V9h9a5 5 0 010 10h-5' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="theme.css?v=1.17" />
-    <link rel="stylesheet" href="redesign.css?v=1.22" />
+    <link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="theme.css?v=1.23" />
+    <link rel="stylesheet" href="redesign.css?v=1.23" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icons/pms-192.png" />
-    <meta name="theme-color" content="#35413f" />
-    <link rel="stylesheet" href="polish.css?v=1.17" />
-    <link rel="stylesheet" href="navigation.css?v=1.21" />
-    <script src="ui-copy.js?v=1.22"></script>
-    <script src="ui-core.js?v=1.17"></script>
-    <link rel="stylesheet" href="ui-system.css?v=1.22" />
-    <link rel="stylesheet" href="mobile-layout.css?v=1.22" />
-  <link rel="stylesheet" href="accounts.css?v=1.22" />
-<link rel="stylesheet" href="restore-theme.css?v=1.22">
-<link rel="stylesheet" href="display-fix.css?v=1.22">
+    <meta name="theme-color" content="#17392f" />
+    <link rel="stylesheet" href="polish.css?v=1.23" />
+    <link rel="stylesheet" href="navigation.css?v=1.23" />
+    <script src="ui-copy.js?v=1.23"></script>
+    <script src="ui-core.js?v=1.23"></script>
+    <link rel="stylesheet" href="ui-system.css?v=1.23" />
+    <link rel="stylesheet" href="mobile-layout.css?v=1.23" />
+  <link rel="stylesheet" href="accounts.css?v=1.23" />
+<link rel="stylesheet" href="restore-theme.css?v=1.23">
+<link rel="stylesheet" href="display-fix.css?v=1.23"><link rel="stylesheet" href="look.css?v=1.23">
 </head>
   <body>
     <a class="skip-link" href="#main-content">跳到主要内容</a>
     <header>
       <div class="brand">
         <div class="logo">PMS<span>EXPLORE</span></div>
-        <div><b>PMS 校园探索</b><small>POLITEKNIK MUADZAM SHAH</small></div>
+        <div><b>PMS 校园探索</b><small>Politeknik Muadzam Shah</small></div>
       </div>
       <nav aria-label="主要导航">
         <button class="active" data-page="explore" aria-current="page">
@@ -139,6 +139,15 @@
             </div>
             <span id="search-count" role="status"></span>
           </div>
+        </div>
+        <div class="map-head">
+          <div class="map-title">
+            <h2>校园地图</h2>
+            <div class="map-view" role="group" aria-label="地图样式">
+              <button type="button" data-map-view="plan" aria-pressed="true">平面图</button
+              ><button type="button" data-map-view="satellite" aria-pressed="false">卫星图</button>
+            </div>
+          </div>
           <div class="selectrow" aria-label="地点分类">
             <button class="active" data-filter="all">全部地点</button
             ><button data-filter="教学区域">教学区域</button
@@ -151,14 +160,24 @@
         </div>
         <div class="maplayout">
           <div class="map">
-            <div class="maplabel">探索地图</div>
             <div class="mapviewport" id="mapviewport">
               <div class="canvas" id="canvas">
                 <img
                   class="campus-image"
+                  data-view="plan"
+                  src="campus-plan.svg?v=1.23"
+                  width="1071"
+                  height="1469"
+                  alt="PMS 校园平面图，根据卫星图描绘"
+                />
+                <img
+                  class="campus-image"
+                  data-view="satellite"
                   src="campus-map-clean.webp"
                   width="1071"
                   height="1469"
+                  loading="lazy"
+                  hidden
                   alt="PMS 校园卫星地图，已清理黄色路线箭头"
                 />
                 <div id="pins"></div>
@@ -768,7 +787,7 @@
           <span>校园社区 · PMS Community</span>
           <h2>校园生活，听听同学怎么说。</h2>
           <p>分享校园见闻、美景、问题和日常心情。</p>
-          <a href="community.html">进入校园社区 ↗</a>
+          <a href="community.html">进入校园社区</a>
         </div>
         <div class="outing-entry">
           <a href="#outing-guide">周末去哪？打开外出篇</a>
@@ -828,7 +847,7 @@
                   decoding="async"
               /></a>
               <figcaption>
-                Kompleks Sukan 体育综合设施外观 · 点击查看原图
+                Kompleks Sukan 体育综合设施外观
               </figcaption>
             </figure>
             <figure class="location-photo">
@@ -845,7 +864,7 @@
                   loading="lazy"
                   decoding="async"
               /></a>
-              <figcaption>田径场跑道与草地 · 点击查看原图</figcaption>
+              <figcaption>田径场跑道与草地</figcaption>
             </figure>
             <div class="hours">
               <span>每日开放时间</span><strong>08:00–19:00</strong>
@@ -922,7 +941,7 @@
           </div>
           <div class="outing-areas">
             <article id="outing-satelit" class="outing-area">
-              <span class="outing-number">01 / SATELIT</span>
+              <span class="outing-number" data-no-translate>Satelit</span>
               <h3>约朋友吃饭，顺便剪个头发</h3>
               <p>想吃快餐、买杯饮料或补日用品，可以从这一区开始。</p>
               <iframe
@@ -981,7 +1000,7 @@
               </div>
             </article>
             <article id="outing-bandar" class="outing-area">
-              <span class="outing-number">02 / BANDAR</span>
+              <span class="outing-number" data-no-translate>Bandar</span>
               <h3>补生活用品，星期六逛 Pasar</h3>
               <p>要补货、去银行或逛市集，可以安排来 Bandar。</p>
               <iframe
@@ -1345,7 +1364,7 @@
             >
           </article>
         </div>
-        <h2 class="sectiontitle">校园实景相册 · 校园风景</h2>
+        <h2 class="sectiontitle">校园风景</h2>
         <p class="source-note">
           湖边、花开，还有放学路上的晚霞。一起看看同学镜头里的
           PMS，点击照片可查看大图。
@@ -1525,21 +1544,21 @@
       ><a href="admin.html">Admin</a>
     </footer>
     <script src="life-data.js?v=1.22"></script>
-    <script src="enhancements.js?v=1.17"></script>
-    <script src="map-ui.js?v=1.17"></script>
+    <script src="enhancements.js?v=1.23"></script>
+    <script src="map-ui.js?v=1.23"></script>
     <script src="photo-sizes.js?v=1.22"></script>
-    <script src="app.js?v=1.22"></script>
+    <script src="app.js?v=1.23"></script>
     <script src="guide-tools.js?v=1.21"></script>
-    <script src="site-tools.js?v=1.21"></script>
+    <script src="site-tools.js?v=1.23"></script>
     <script src="language.js?v=1.17"></script>
-    <script src="usability.js?v=1.20"></script>
-    <script src="campus-entry.js?v=1.17"></script>
+    <script src="usability.js?v=1.23"></script>
+    <script src="campus-entry.js?v=1.23"></script>
     <script src="forum-config.js?v=1.17"></script>
     <script src="cms-public.js?v=1.22"></script>
-    <script src="complete.js?v=1.20"></script>
+    <script src="complete.js?v=1.23"></script>
     <script src="navigation.js?v=1.21"></script>
     <script src="ui-friendly.js?v=1.17"></script>
     <script src="mobile-layout.js?v=1.17"></script>
   <script src="accounts.js?v=1.17-review1"></script>
-<script src="header-classic.js?v=1.17"></script><script src="repair.js?v=1.17"></script></body>
+<script src="header-classic.js?v=1.23"></script><script src="repair.js?v=1.17"></script></body>
 </html>

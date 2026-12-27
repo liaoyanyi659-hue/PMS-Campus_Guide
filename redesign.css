@@ -1,17 +1,19 @@
+/* Base layer: look.css, which is not in a layer, always wins over this file. */
+@layer base {
 /* PMS Explore · unified interface */
 :root {
-  --ink: #292929;
-  --blue: #292929;
-  --green: #292929;
-  --mint: #f3f0ee;
-  --muted: #666464;
-  --line: #f3f0ee;
+  --ink: #1c2925;
+  --blue: #1c2925;
+  --green: #1c2925;
+  --mint: #eff3ee;
+  --muted: #55635b;
+  --line: #eff3ee;
   --orange: #f4c66c;
   --surface: #fff;
-  --shadow: 0 8px 30px #29292910;
+  --shadow: 0 8px 30px #1c292510;
 }
 body {
-  background: #faf9f7;
+  background: #f8faf7;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
@@ -56,8 +58,8 @@ header {
   padding: 13px max(4%, calc((100vw - 1252px) / 2));
   gap: 18px;
   background: #ffffffed;
-  border-bottom: 1px solid #f3f0ee;
-  box-shadow: 0 2px 18px #29292904;
+  border-bottom: 1px solid #eff3ee;
+  box-shadow: 0 2px 18px #1c292504;
 }
 .logo {
   background: var(--blue);
@@ -83,8 +85,8 @@ header {
   margin-top: 3px;
 }
 header > nav {
-  background: #f3f0ee;
-  border: 1px solid #f3f0ee;
+  background: #eff3ee;
+  border: 1px solid #eff3ee;
   padding: 5px;
   border-radius: 16px;
   gap: 3px;
@@ -99,7 +101,7 @@ header > nav button {
 header > nav button.active {
   background: white;
   color: var(--blue);
-  box-shadow: 0 2px 8px #29292914;
+  box-shadow: 0 2px 8px #1c292514;
 }
 .nav-icon {
   width: 19px;
@@ -114,7 +116,7 @@ header > nav button.active {
   border-radius: 12px;
 }
 .language-control select {
-  background: #faf9f7;
+  background: #f8faf7;
   border-color: transparent;
   border-radius: 12px;
   min-height: 44px;
@@ -128,10 +130,10 @@ header > nav button.active {
   padding: 40px 38px;
   min-height: 216px;
   border-radius: 25px;
-  background: #f3f0ee;
+  background: #eff3ee;
   overflow: hidden;
   align-items: center;
-  border: 1px solid #f3f0ee;
+  border: 1px solid #eff3ee;
 }
 .page > .intro:after {
   content: "";
@@ -139,8 +141,8 @@ header > nav button.active {
   z-index: -1;
   inset: 0 0 0 45%;
   background:
-    linear-gradient(90deg, #f3f0ee, transparent 68%),
-    linear-gradient(0deg, #f3f0ee22, #f3f0ee22),
+    linear-gradient(90deg, #eff3ee, transparent 68%),
+    linear-gradient(0deg, #eff3ee22, #eff3ee22),
     url("photos/small/campus-lake-day.webp") center/cover;
   opacity: 0.65;
 }
@@ -156,7 +158,7 @@ header > nav button.active {
 .intro p {
   font-size: 16px;
   max-width: 620px;
-  color: #666464;
+  color: #55635b;
 }
 .eyebrow {
   font-size: 11px;
@@ -167,37 +169,37 @@ header > nav button.active {
   display: none;
 }
 #explore > .intro {
-  background: #292929;
-  border-color: #292929;
+  background: #1c2925;
+  border-color: #1c2925;
   min-height: 250px;
   color: white;
 }
 #explore > .intro:after {
   inset: 0 0 0 25%;
   background:
-    linear-gradient(90deg, #292929 5%, #292929b3 40%, #29292912),
+    linear-gradient(90deg, #1c2925 5%, #1c2925b3 40%, #1c292512),
     url("photos/small/campus-lake-day.webp") center 52% / cover;
   opacity: 1;
 }
 #explore > .intro p {
-  color: #f3f0ee;
+  color: #eff3ee;
 }
 #explore > .intro .eyebrow {
-  color: #e3dddd;
+  color: #dee4dc;
 }
 #guide > .intro:after {
   background-image:
-    linear-gradient(90deg, #f3f0ee, transparent 75%),
+    linear-gradient(90deg, #eff3ee, transparent 75%),
     url("photos/small/campus-evening-lane.webp");
 }
 #life > .intro:after {
   background-image:
-    linear-gradient(90deg, #f3f0ee, transparent 75%),
+    linear-gradient(90deg, #eff3ee, transparent 75%),
     url("photos/small/campus-blossoms.webp");
 }
 #about > .intro:after {
   background-image:
-    linear-gradient(90deg, #f3f0ee, transparent 75%),
+    linear-gradient(90deg, #eff3ee, transparent 75%),
     url("photos/small/campus-reflections.webp");
 }
 .map-tools {
@@ -208,7 +210,7 @@ header > nav button.active {
   border-radius: 20px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4px 20px #29292904;
+  box-shadow: 0 4px 20px #1c292504;
 }
 .map-tools .searchbar {
   order: -1;
@@ -220,15 +222,15 @@ header > nav button.active {
   letter-spacing: 0.3px;
 }
 .searchbar input {
-  background: #faf9f7;
-  border-color: #e3dddd;
+  background: #f8faf7;
+  border-color: #dee4dc;
   border-radius: 12px;
   min-height: 48px;
 }
 .searchbar button {
   border-radius: 12px;
-  background: #faf9f7;
-  border-color: #f3f0ee;
+  background: #f8faf7;
+  border-color: #eff3ee;
   font-size: 13px;
 }
 .searchbar #search-count {
@@ -242,8 +244,8 @@ header > nav button.active {
   font-size: 12px;
 }
 .quick-places button {
-  border: 1px solid #f3f0ee;
-  background: #faf9f7;
+  border: 1px solid #eff3ee;
+  background: #f8faf7;
   font-size: 13px;
   min-height: 36px;
   padding: 5px 13px;
@@ -252,11 +254,11 @@ header > nav button.active {
 .map-tools .selectrow {
   margin: 0;
   padding-top: 15px;
-  border-top: 1px solid #f3f0ee;
+  border-top: 1px solid #eff3ee;
 }
 .selectrow button {
   border-color: transparent;
-  background: #faf9f7;
+  background: #f8faf7;
   border-radius: 10px;
   padding: 8px 17px;
   font-size: 13px;
@@ -274,7 +276,7 @@ header > nav button.active {
 }
 .maplayout {
   border-radius: 22px;
-  border-color: #e3dddd;
+  border-color: #dee4dc;
   box-shadow: var(--shadow);
   grid-template-columns: minmax(0, 1fr) 360px;
 }
@@ -310,7 +312,7 @@ header > nav button.active {
 .zoom {
   border-radius: 15px;
   padding: 5px;
-  box-shadow: 0 4px 24px #2929292b;
+  box-shadow: 0 4px 24px #1c29252b;
 }
 .zoom button {
   border-radius: 11px;
@@ -320,14 +322,14 @@ header > nav button.active {
   max-width: calc(100% - 180px);
 }
 .today-panel {
-  background: #f3f0ee;
-  border-color: #e3dddd;
+  background: #eff3ee;
+  border-color: #dee4dc;
   border-radius: 14px;
 }
 .note,
 .highlight {
   border-radius: 0 12px 12px 0;
-  background: #fff7e9;
+  background: #f2f7f1;
 }
 .location-photo img {
   border-radius: 13px;
@@ -351,7 +353,7 @@ header > nav button.active {
   top: 4px;
   bottom: 4px;
   width: 4px;
-  background: #666464;
+  background: #55635b;
   border-radius: 5px;
 }
 .source-note {
@@ -367,14 +369,14 @@ header > nav button.active {
   border-radius: 15px;
   min-height: 88px;
   background: white;
-  box-shadow: 0 3px 14px #29292903;
+  box-shadow: 0 3px 14px #1c292503;
   transition:
     transform 0.18s,
     border-color 0.18s,
     box-shadow 0.18s;
 }
 .directory .place-index {
-  background: #f3f0ee;
+  background: #eff3ee;
   border-radius: 12px;
   color: var(--green);
   width: 40px;
@@ -382,9 +384,9 @@ header > nav button.active {
   font-size: 14px;
 }
 .directory button[aria-pressed="true"] {
-  background: #f3f0ee;
+  background: #eff3ee;
   color: var(--ink);
-  border-color: #aaa4a4;
+  border-color: #a4aea0;
 }
 .directory button[aria-pressed="true"] .place-index {
   background: var(--blue);
@@ -395,7 +397,7 @@ header > nav button.active {
   font-size: 12px;
 }
 .directory button[aria-pressed="true"] small {
-  color: #666464;
+  color: #55635b;
 }
 .resourcebar {
   gap: 14px;
@@ -406,7 +408,7 @@ header > nav button.active {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: white;
-  box-shadow: 0 4px 18px #29292904;
+  box-shadow: 0 4px 18px #1c292504;
   font-size: 17px;
   color: var(--ink);
 }
@@ -427,7 +429,7 @@ header > nav button.active {
 .article,
 .outing-area,
 .outing-feature {
-  box-shadow: 0 5px 24px #29292905;
+  box-shadow: 0 5px 24px #1c292505;
   border-color: var(--line);
   border-radius: 19px;
 }
@@ -445,7 +447,7 @@ header > nav button.active {
 }
 .article .hours {
   border-radius: 12px;
-  background: #f3f0ee;
+  background: #eff3ee;
   padding: 16px;
 }
 .article .hours strong {
@@ -460,15 +462,15 @@ header > nav button.active {
   padding: 4px 8px;
   font-size: 11px;
   font-weight: 600;
-  background: #f3f0ee;
+  background: #eff3ee;
 }
 .updated-meta {
-  font-size: 11px !important;
-  color: #666464 !important;
+  font-size: 11px;
+  color: #55635b !important;
 }
 .source-key {
   padding: 12px 16px;
-  background: #f3f0ee;
+  background: #eff3ee;
   border-radius: 12px;
   font-size: 12px;
 }
@@ -484,8 +486,8 @@ header > nav button.active {
 }
 #guide .guide-sidebar {
   padding: 18px;
-  background: #f3f0ee;
-  border: 1px solid #f3f0ee;
+  background: #eff3ee;
+  border: 1px solid #eff3ee;
   border-radius: 18px;
   top: 110px;
 }
@@ -502,10 +504,10 @@ header > nav button.active {
 }
 #guide .guide-nav-number {
   font-size: 11px;
-  background: #f3f0ee;
+  background: #eff3ee;
   border-radius: 6px;
   padding: 3px 6px;
-  color: #666464;
+  color: #55635b;
 }
 #guide .guide-contents a:hover {
   background: white;
@@ -515,13 +517,13 @@ header > nav button.active {
   padding: 15px;
   border-radius: 12px;
   border: 0;
-  box-shadow: 0 3px 15px #29292904;
+  box-shadow: 0 3px 15px #1c292504;
 }
 #guide .offline-entry strong {
   font-size: 14px;
 }
 #guide .offline-entry p {
-  font-size: 12px !important;
+  font-size: 12px;
 }
 #guide .offline-entry button {
   font-size: 12px;
@@ -536,8 +538,8 @@ header > nav button.active {
   gap: 12px;
 }
 #guide .guide-chapter-heading > span {
-  background: #f3f0ee;
-  color: #666464;
+  background: #eff3ee;
+  color: #55635b;
   border-radius: 12px;
   height: 42px;
   flex-basis: 42px;
@@ -550,7 +552,7 @@ header > nav button.active {
   padding: 28px 30px;
   border-radius: 18px;
   margin-bottom: 16px;
-  box-shadow: 0 4px 22px #29292904;
+  box-shadow: 0 4px 22px #1c292504;
 }
 #guide .guide-block > h3 {
   font-size: 21px;
@@ -563,8 +565,8 @@ header > nav button.active {
   line-height: 1.9;
 }
 #guide .articles .article {
-  background: #f3f0ee;
-  border-color: #f3f0ee;
+  background: #eff3ee;
+  border-color: #eff3ee;
   box-shadow: none;
   border-radius: 14px;
   padding: 20px;
@@ -576,22 +578,22 @@ header > nav button.active {
   font-size: 14px;
 }
 #guide .articles .big {
-  color: #666464;
+  color: #55635b;
 }
 #guide #orientation-clothes,
 #guide #club-joining {
-  background: #f3f0ee;
-  border-left: 3px solid #666464;
+  background: #eff3ee;
+  border-left: 3px solid #55635b;
 }
 #guide .check-grid fieldset {
-  background: #faf9f7;
-  border-color: #f3f0ee;
+  background: #f8faf7;
+  border-color: #eff3ee;
   padding: 15px 20px;
 }
 #guide .check-grid legend {
   font-size: 14px;
   font-weight: 650;
-  color: #666464;
+  color: #55635b;
 }
 #guide .check-item {
   font-size: 15px;
@@ -605,8 +607,8 @@ header > nav button.active {
 }
 #guide #student-systems .hostel-tips article,
 #guide .contact-card {
-  background: #faf9f7;
-  border-color: #f3f0ee;
+  background: #f8faf7;
+  border-color: #eff3ee;
   border-radius: 14px;
 }
 #guide .contact-card h3 {
@@ -615,8 +617,8 @@ header > nav button.active {
 #guide .club-card {
   padding: 24px;
   border-radius: 17px;
-  border-top: 3px solid #aaa4a4;
-  box-shadow: 0 5px 20px #29292904;
+  border-top: 3px solid #a4aea0;
+  box-shadow: 0 5px 20px #1c292504;
 }
 #guide .club-card-top h4 {
   font-size: 23px;
@@ -627,7 +629,7 @@ header > nav button.active {
 }
 #guide .club-badge {
   font-size: 11px;
-  background: #f3f0ee;
+  background: #eff3ee;
 }
 #guide .club-experience {
   margin-top: auto;
@@ -638,7 +640,7 @@ header > nav button.active {
 }
 #guide .club-category > h3 {
   font-size: 16px;
-  color: #666464;
+  color: #55635b;
   letter-spacing: 0.3px;
   margin-bottom: 15px;
 }
@@ -650,7 +652,7 @@ header > nav button.active {
   font-size: 15px;
 }
 #guide .updated-meta {
-  border-top-color: #f3f0ee;
+  border-top-color: #eff3ee;
 }
 .timetable-table-wrap {
   scrollbar-width: thin;
@@ -670,9 +672,9 @@ header > nav button.active {
   position: relative;
   padding: 19px 52px 19px 23px;
   border-radius: 16px;
-  background: #292929;
+  background: #1c2925;
   font-size: 16px;
-  box-shadow: 0 6px 22px #29292910;
+  box-shadow: 0 6px 22px #1c292510;
 }
 .outing-entry a:after {
   content: "↗";
@@ -692,7 +694,7 @@ header > nav button.active {
   border-radius: 15px;
   padding: 21px 20px 18px;
   background: white;
-  box-shadow: 0 3px 16px #29292903;
+  box-shadow: 0 3px 16px #1c292503;
 }
 .opening-card:before {
   content: "";
@@ -702,15 +704,15 @@ header > nav button.active {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #aaa4a4;
+  background: #a4aea0;
 }
 .opening-card.open:before {
-  background: #666464;
-  box-shadow: 0 0 0 4px #f3f0ee;
+  background: #55635b;
+  box-shadow: 0 0 0 4px #eff3ee;
 }
 .opening-card.closed:before {
   background: #b28b53;
-  box-shadow: 0 0 0 4px #faf0e2;
+  box-shadow: 0 0 0 4px #ecf3e9;
 }
 .opening-card.open,
 .opening-card.closed {
@@ -733,7 +735,7 @@ header > nav button.active {
 }
 .outing-guide {
   padding-top: 28px;
-  border-top: 1px solid #e3dddd;
+  border-top: 1px solid #dee4dc;
 }
 .outing-heading h2 {
   font-size: 34px;
@@ -758,12 +760,12 @@ header > nav button.active {
   font-size: 17px;
 }
 .outing-tip {
-  background: #f3f0ee;
+  background: #eff3ee;
   border-radius: 13px;
   font-size: 14px;
 }
 .outing-reminders {
-  background: #292929;
+  background: #1c2925;
   border-radius: 19px;
   padding: 25px 30px;
 }
@@ -786,7 +788,7 @@ header > nav button.active {
   border-radius: 23px;
   overflow: hidden;
   box-shadow: var(--shadow);
-  background: #292929;
+  background: #1c2925;
 }
 .about .about-photo {
   min-height: 360px;
@@ -802,16 +804,16 @@ header > nav button.active {
   letter-spacing: -0.6px;
 }
 .about-copy p {
-  color: #e3dddd;
+  color: #dee4dc;
   font-size: 15px;
 }
 .about-copy .eyebrow {
-  color: #aaa4a4;
+  color: #a4aea0;
 }
 #about > .guide-block {
-  background: #f3f0ee;
+  background: #eff3ee;
   border-radius: 18px;
-  border-color: #f3f0ee;
+  border-color: #eff3ee;
 }
 #about .articles .article {
   display: flex;
@@ -830,7 +832,7 @@ header > nav button.active {
   background: white;
   border: 1px solid var(--line);
   border-radius: 18px;
-  box-shadow: 0 4px 20px #29292906;
+  box-shadow: 0 4px 20px #1c292506;
 }
 .scenery-gallery img {
   border-radius: 12px;
@@ -842,33 +844,33 @@ header > nav button.active {
 }
 .gallery-viewer {
   border-radius: 20px;
-  background: #292929;
+  background: #1c2925;
 }
 .gallery-caption {
   font-size: 14px;
 }
 .global-search-dialog {
   padding: 28px;
-  border: 1px solid #f3f0ee;
+  border: 1px solid #eff3ee;
   border-radius: 22px;
-  background: #faf9f7;
+  background: #f8faf7;
 }
 .global-search-dialog input {
   border-radius: 13px;
   background: white;
-  border-color: #e3dddd;
+  border-color: #dee4dc;
   min-height: 52px;
 }
 .global-search-result {
   padding: 16px;
   margin-bottom: 8px;
   background: white;
-  border: 1px solid #f3f0ee;
+  border: 1px solid #eff3ee;
   border-radius: 13px;
 }
 .global-search-result:hover {
-  background: #f3f0ee;
-  border-color: #aaa4a4;
+  background: #eff3ee;
+  border-color: #a4aea0;
 }
 .global-search-result strong {
   font-size: 16px;
@@ -883,7 +885,7 @@ header > nav button.active {
   font-size: 23px;
 }
 .global-search-dialog::backdrop {
-  background: #29292988;
+  background: #1c292588;
   backdrop-filter: blur(5px);
 }
 .back-to-top {
@@ -891,37 +893,37 @@ header > nav button.active {
   font-size: 12px;
   background: white;
   color: var(--blue);
-  border-color: #e3dddd;
-  box-shadow: 0 5px 24px #29292920;
+  border-color: #dee4dc;
+  box-shadow: 0 5px 24px #1c292520;
 }
 .copy-button {
-  border-radius: 8px !important;
-  font-size: 12px !important;
+  border-radius: 8px;
+  font-size: 12px;
 }
 footer {
   border-top: 1px solid var(--line);
   padding-top: 25px;
-  color: #666464;
+  color: #55635b;
   font-size: 12px;
   margin-top: 52px;
 }
 @media (hover: hover) {
   .directory button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 7px 20px #2929290c;
-    border-color: #aaa4a4;
+    box-shadow: 0 7px 20px #1c29250c;
+    border-color: #a4aea0;
   }
   .resourcebar a:hover,
   .quick-places button:hover,
   .life-shortcuts a:hover {
-    background: #f3f0ee;
-    border-color: #aaa4a4;
+    background: #eff3ee;
+    border-color: #a4aea0;
   }
   .global-search-button:hover {
-    background: #f3f0ee;
+    background: #eff3ee;
   }
   header > nav button:hover:not(.active) {
-    background: #f3f0ee;
+    background: #eff3ee;
   }
   .scenery-gallery a img {
     transition: filter 0.2s;
@@ -1028,8 +1030,8 @@ footer {
   .global-search-button {
     grid-column: 1/-1;
     grid-row: 2;
-    background: #faf9f7;
-    border: 1px solid #f3f0ee;
+    background: #f8faf7;
+    border: 1px solid #eff3ee;
     border-radius: 10px;
     min-height: 34px;
     font-size: 12px;
@@ -1042,7 +1044,7 @@ footer {
     font-size: 20px;
     line-height: 20px;
     font-weight: 400;
-    color: #666464;
+    color: #55635b;
   }
   header > nav {
     position: fixed;
@@ -1056,9 +1058,9 @@ footer {
     padding: 5px;
     gap: 3px;
     background: #fffffff5;
-    border: 1px solid #f3f0ee;
+    border: 1px solid #eff3ee;
     border-radius: 20px;
-    box-shadow: 0 8px 30px #29292926;
+    box-shadow: 0 8px 30px #1c292526;
     backdrop-filter: blur(16px);
   }
   header > nav button {
@@ -1075,8 +1077,8 @@ footer {
     white-space: normal;
   }
   header > nav button.active {
-    background: #f3f0ee;
-    color: #292929;
+    background: #eff3ee;
+    color: #1c2925;
     box-shadow: none;
   }
   header > nav .nav-icon {
@@ -1123,7 +1125,7 @@ footer {
     inset: 0;
     opacity: 0.7;
     background-image:
-      linear-gradient(90deg, #292929f5, #29292988),
+      linear-gradient(90deg, #1c2925f5, #1c292588),
       url("photos/small/campus-lake-day.webp");
   }
   #explore > .intro h1 {
@@ -1336,7 +1338,7 @@ footer {
     font-size: 13px;
   }
   #guide .offline-entry p {
-    font-size: 11px !important;
+    font-size: 11px;
   }
   #guide .offline-entry button {
     max-width: 128px;
@@ -1632,7 +1634,7 @@ footer {
   display: block;
 }
 .opening-card.open > strong {
-  color: #292929;
+  color: #1c2925;
 }
 .opening-card.closed > strong {
   color: #856329;
@@ -1640,83 +1642,83 @@ footer {
 
 /* Politeknik-inspired red, charcoal and warm-white palette. */
 :root {
-  --ink: #242424;
-  --blue: #292929;
-  --green: #79565b;
-  --mint: #f1ece7;
-  --muted: #686363;
-  --line: #e6e1de;
-  --orange: #80565b;
-  --shadow: 0 8px 30px #2424240c;
-  --brand: #80565b;
-  --brand-soft: #f1ece7;
+  --ink: #1c2925;
+  --blue: #1c2925;
+  --green: #a8452a;
+  --mint: #eaf1e7;
+  --muted: #626c5f;
+  --line: #e0e6de;
+  --orange: #a8452a;
+  --shadow: 0 8px 30px #1c29250c;
+  --brand: #a8452a;
+  --brand-soft: #eaf1e7;
 }
 body {
-  background: #faf9f7;
+  background: #f8faf7;
 }
 header {
   background: #fffffff5;
-  border-bottom-color: #e8e2df;
+  border-bottom-color: #e1e8df;
 }
 .logo {
   background: var(--brand);
   color: white;
 }
 .brand b {
-  color: #242424;
+  color: #1c2925;
 }
 .language-control select {
-  background: #f5f3f1;
+  background: #f2f5f1;
 }
 header > nav {
-  background: #f5f3f1;
-  border-color: #eae5e2;
+  background: #f2f5f1;
+  border-color: #e4eae2;
 }
 header > nav button.active {
   background: var(--brand);
   color: white;
-  box-shadow: 0 3px 10px #80565b20;
+  box-shadow: 0 3px 10px #a8452a20;
 }
 .global-search-button {
   background: white;
-  color: #454141;
+  color: #41483e;
 }
 .global-search-button:hover {
-  background: #f1ece7;
-  border-color: #d8cfc5;
+  background: #eaf1e7;
+  border-color: #cad8c5;
 }
 .page > .intro {
-  background: #f3f0ee;
-  border-color: #e7e0dc;
+  background: #eff3ee;
+  border-color: #dfe7dc;
 }
 .page > .intro:after {
   opacity: 0.85;
 }
 .page > .intro .eyebrow {
-  color: #79565b;
+  color: #a8452a;
 }
 .intro p {
-  color: #625c59;
+  color: #596655;
 }
 #explore > .intro {
-  background: #292929;
-  border-color: #292929;
+  background: #1c2925;
+  border-color: #1c2925;
 }
 #explore > .intro:after {
   opacity: 1;
   background-image:
-    linear-gradient(90deg, #292929 0%, #292929a6 45%, #29292908 85%),
+    linear-gradient(90deg, #1c2925 0%, #1c2925a6 45%, #1c292508 85%),
     url("photos/small/campus-lake-day.webp");
 }
 #explore > .intro .eyebrow {
-  color: #e8ddd0;
+  color: #d7e6d2;
 }
 #explore > .intro p {
-  color: #f5f1ee;
+  color: #f0f5ee;
 }
 .selectrow button {
-  background: #f5f3f1;
-  color: #625c59;
+  background: #f2f5f1;
+  color: #596655;
 }
 .selectrow button.active {
   background: var(--brand);
@@ -1724,18 +1726,18 @@ header > nav button.active {
   color: white;
 }
 .quick-places button {
-  background: #faf9f7;
-  border-color: #e8e1dd;
+  background: #f8faf7;
+  border-color: #e0e8dd;
 }
 .tag {
-  color: #79565b;
-  background: #f1ece7;
+  color: #a8452a;
+  background: #eaf1e7;
 }
 .sectiontitle:before {
   background: var(--brand);
 }
 .pin {
-  background: #292929;
+  background: #1c2925;
   color: white;
 }
 .pin.selected {
@@ -1743,30 +1745,30 @@ header > nav button.active {
   color: white;
   border-color: white;
   box-shadow:
-    0 0 0 5px #80565b38,
-    0 3px 15px #24242440;
+    0 0 0 5px #a8452a38,
+    0 3px 15px #1c292540;
 }
 .pin.selected:after {
   border-top-color: var(--brand);
 }
 .pin-guides circle {
-  fill: #292929;
+  fill: #1c2925;
 }
 .directory .place-index {
-  background: #f3f0ee;
-  color: #57504e;
+  background: #eff3ee;
+  color: #4f5a4b;
 }
 .directory button[aria-pressed="true"] {
-  background: #f1ece7;
+  background: #eaf1e7;
   border-color: #c8b9af;
-  color: #242424;
+  color: #1c2925;
 }
 .directory button[aria-pressed="true"] .place-index {
   background: var(--brand);
   color: white;
 }
 .directory button[aria-pressed="true"] small {
-  color: #71675e;
+  color: #61745b;
 }
 .resourcebar a:after {
   color: var(--brand);
@@ -1775,39 +1777,39 @@ header > nav button.active {
 .soft-button,
 .searchbar button,
 .report-actions button {
-  background: #f1ece7;
-  border-color: #d8cfc5;
-  color: #79565b;
+  background: #eaf1e7;
+  border-color: #cad8c5;
+  color: #a8452a;
 }
 .today-panel {
-  background: #f7f5f2;
-  border-color: #e8e1da;
+  background: #f3f7f2;
+  border-color: #dee8da;
 }
 .today-panel strong {
-  color: #373333;
+  color: #333931;
 }
 #guide .guide-sidebar {
-  background: #f3f0ed;
-  border-color: #e7e0da;
+  background: #eef3ed;
+  border-color: #dde7da;
 }
 #guide .guide-nav-number,
 #guide .guide-chapter-heading > span {
-  background: #f1ece7;
-  color: #79565b;
+  background: #eaf1e7;
+  color: #a8452a;
 }
 #guide .guide-block {
   background: white;
 }
 #guide .articles .article {
-  background: #f7f5f2;
-  border-color: #e8e2dc;
+  background: #f3f7f2;
+  border-color: #dfe8dc;
 }
 #guide .articles .big {
-  color: #79565b;
+  color: #a8452a;
 }
 #guide #orientation-clothes,
 #guide #club-joining {
-  background: #f8f5f0;
+  background: #f2f7f1;
   border-left-color: var(--brand);
 }
 #guide #student-systems a,
@@ -1819,35 +1821,35 @@ header > nav button.active {
   border-top-color: #bfb1a2;
 }
 #guide .club-badge {
-  background: #f1ece7;
-  color: #79565b;
+  background: #eaf1e7;
+  color: #a8452a;
 }
 #guide .club-experience > span {
-  color: #79565b;
+  color: #a8452a;
 }
 #guide .club-category > h3 {
-  color: #6a6060;
+  color: #616e5c;
 }
 #guide .check-grid legend {
-  color: #5e5353;
+  color: #546150;
 }
 #guide .check-item input {
   accent-color: var(--brand);
 }
 #guide #check-progress {
-  color: #79565b;
-  background: #f1ece7;
+  color: #a8452a;
+  background: #eaf1e7;
 }
 #guide .timetable-key thead {
-  background: #f7f2f0;
+  background: #f2f7f0;
 }
 .source-badge {
-  background: #f5f1ee;
+  background: #f0f5ee;
   color: #71615a;
 }
 .source-badge.official {
-  background: #f1ece7;
-  color: #79565b;
+  background: #eaf1e7;
+  color: #a8452a;
 }
 .source-badge.notice {
   background: #fff3dc;
@@ -1856,30 +1858,30 @@ header > nav button.active {
 .outing-entry a {
   background: var(--brand);
   color: white;
-  box-shadow: 0 5px 20px #80565b14;
+  box-shadow: 0 5px 20px #a8452a14;
 }
 .outing-reminders {
-  background: #292929;
+  background: #1c2925;
   color: white;
 }
 .outing-tip {
-  background: #f7f3ee;
+  background: #f1f6ef;
 }
 .outing-jumps a {
-  background: #f1ece7;
-  color: #79565b;
+  background: #eaf1e7;
+  color: #a8452a;
 }
 .outing-prices dd {
-  color: #79565b;
+  color: #a8452a;
 }
 .life-shortcuts a {
-  color: #5f5656;
+  color: #576253;
 }
 .article .hours {
-  background: #f7f3ef;
+  background: #f1f6f0;
 }
 .article .hours strong {
-  color: #37302e;
+  color: #30382d;
 }
 .opening-card.open:before {
   background: #24815c;
@@ -1889,52 +1891,52 @@ header > nav button.active {
   color: #236d4d;
 }
 .opening-card.closed:before {
-  background: #898383;
-  box-shadow: 0 0 0 4px #f1efed;
+  background: #828e7e;
+  box-shadow: 0 0 0 4px #eef1ed;
 }
 .opening-card.closed > strong {
-  color: #696363;
+  color: #626d5f;
 }
 .opening-card:not(.open):not(.closed):before {
   background: #a7844c;
 }
 .about {
-  background: #292929;
+  background: #1c2925;
 }
 .about-copy .eyebrow {
-  color: #e8ddd0;
+  color: #d7e6d2;
 }
 .about-copy p {
-  color: #e5dfda;
+  color: #dde5da;
 }
 .gallery-viewer {
-  background: #242424;
+  background: #1c2925;
 }
 .global-search-result small {
-  color: #79565b;
+  color: #a8452a;
 }
 .global-search-result:hover {
-  background: #f8f5f0;
+  background: #f2f7f1;
   border-color: #c8b9af;
 }
 .global-search-dialog::backdrop {
-  background: #24242488;
+  background: #1c292588;
 }
 .global-search-dialog {
-  background: #faf9f7;
+  background: #f8faf7;
 }
 .gallery-viewer::backdrop {
-  background: #161414eb;
+  background: #141713eb;
 }
 .back-to-top {
-  color: #5b4e4f;
-  border-color: #e7dedd;
+  color: #505e4b;
+  border-color: #dfe7dd;
 }
 .copy-toast:not(:empty) {
-  background: #292929;
+  background: #1c2925;
 }
 footer {
-  color: #756c67;
+  color: #697963;
 }
 @media (hover: hover) {
   .directory button:hover {
@@ -1944,29 +1946,29 @@ footer {
   .resourcebar a:hover,
   .quick-places button:hover,
   .life-shortcuts a:hover {
-    background: #f8f5f0;
-    border-color: #d8cfc5;
+    background: #f2f7f1;
+    border-color: #cad8c5;
   }
   header > nav button:hover:not(.active) {
-    background: #f1ece7;
-    color: #79565b;
+    background: #eaf1e7;
+    color: #a8452a;
   }
 }
 @media (max-width: 850px) {
   header > nav {
     background: #fffffff5;
-    border-color: #e8e0dc;
+    border-color: #dfe8dc;
   }
   header > nav button.active {
     background: var(--brand);
     color: white;
   }
   .global-search-button {
-    background: #f6f3f0;
-    border-color: #e9e2dc;
+    background: #f2f6f0;
+    border-color: #dfe9dc;
   }
   .global-search-button:after {
-    color: #796d68;
+    color: #6a7c64;
   }
   .page > .intro:after {
     opacity: 0.34;
@@ -1974,7 +1976,7 @@ footer {
   #explore > .intro:after {
     opacity: 1;
     background-image:
-      linear-gradient(90deg, #292929eb, #29292985),
+      linear-gradient(90deg, #1c2925eb, #1c292585),
       url("photos/small/campus-lake-day.webp");
   }
   #guide .guide-sidebar {
@@ -1987,72 +1989,72 @@ footer {
 
 /* Quiet campus palette: warm stone, charcoal, restrained mulberry accents. */
 :root {
-  --ink: #303837;
-  --blue: #35413f;
+  --ink: #1c2925;
+  --blue: #17392f;
   --green: #6f555b;
-  --mint: #f1ece5;
-  --muted: #746f68;
-  --line: #e4dfd7;
-  --brand: #80565b;
-  --brand-soft: #f1ece5;
-  --orange: #80565b;
+  --mint: #e8f0e6;
+  --muted: #697864;
+  --line: #dae4d7;
+  --brand: #a8452a;
+  --brand-soft: #e8f0e6;
+  --orange: #a8452a;
 }
 body {
-  background: #f8f6f1;
+  background: #f3f7f2;
 }
 header {
   background: #fffffff5;
-  border-bottom-color: #e9e4dc;
+  border-bottom-color: #dfe9dc;
 }
 .logo {
-  background: #35413f;
+  background: #17392f;
   color: #fff;
 }
 .brand b {
-  color: #303837;
+  color: #1c2925;
 }
 .brand small {
-  color: #7c7870;
+  color: #71806c;
 }
 header > nav {
-  background: #f1efea;
-  border-color: #e8e3db;
+  background: #ecf1ea;
+  border-color: #dee8db;
 }
 header > nav button.active {
-  background: #35413f;
+  background: #17392f;
   color: #fff;
-  box-shadow: 0 3px 10px #35413f12;
+  box-shadow: 0 3px 10px #17392f12;
 }
 .language-control select {
-  background: #f4f1ec;
+  background: #eef4ec;
 }
 .global-search-button {
-  background: #f8f6f1;
-  color: #625e56;
+  background: #f3f7f2;
+  color: #55635b;
 }
 .global-search-button:hover {
-  background: #eee9e1;
-  border-color: #d5ccbf;
+  background: #e4eee1;
+  border-color: #c5d5bf;
 }
 .page > .intro,
 #explore > .intro {
-  background: #eee9e1;
-  border-color: #e2dbd0;
-  color: #303837;
+  background: #e4eee1;
+  border-color: #d5e2d0;
+  color: #1c2925;
 }
 .page > .intro .eyebrow,
 #explore > .intro .eyebrow {
-  color: #80565b;
+  color: #a8452a;
 }
 .page > .intro p,
 #explore > .intro p {
-  color: #625f57;
+  color: #586554;
 }
 #explore > .intro:after {
   opacity: 1;
   inset: 0 0 0 25%;
   background-image:
-    linear-gradient(90deg, #eee9e1 0%, #eee9e1ba 35%, #eee9e108 85%),
+    linear-gradient(90deg, #e4eee1 0%, #e4eee1ba 35%, #e4eee108 85%),
     url("photos/small/campus-lake-day.webp");
 }
 .page > .intro:after {
@@ -2060,81 +2062,81 @@ header > nav button.active {
 }
 #guide > .intro:after {
   background-image:
-    linear-gradient(90deg, #eee9e1, transparent 80%),
+    linear-gradient(90deg, #e4eee1, transparent 80%),
     url("photos/small/campus-evening-lane.webp");
 }
 #life > .intro:after {
   background-image:
-    linear-gradient(90deg, #eee9e1, transparent 80%),
+    linear-gradient(90deg, #e4eee1, transparent 80%),
     url("photos/small/campus-blossoms.webp");
 }
 #about > .intro:after {
   background-image:
-    linear-gradient(90deg, #eee9e1, transparent 80%),
+    linear-gradient(90deg, #e4eee1, transparent 80%),
     url("photos/small/campus-reflections.webp");
 }
 .selectrow button {
-  background: #f4f1ec;
-  color: #6b645b;
+  background: #eef4ec;
+  color: #5e6e58;
 }
 .selectrow button.active {
-  background: #35413f;
-  border-color: #35413f;
+  background: #17392f;
+  border-color: #17392f;
   color: #fff;
 }
 .quick-places button {
-  background: #faf8f4;
-  border-color: #e6dfd5;
+  background: #f6f9f5;
+  border-color: #d9e6d5;
 }
 .tag {
-  background: #eee9e1;
-  color: #6b6259;
+  background: #e4eee1;
+  color: #5c6e56;
 }
 .sectiontitle:before {
   background: #b5a38d;
 }
 .directory .place-index {
-  background: #f1ede6;
+  background: #e9f1e6;
   color: #75685c;
 }
 .directory button[aria-pressed="true"] {
-  background: #f1ece5;
+  background: #e8f0e6;
   border-color: #bba992;
 }
 .directory button[aria-pressed="true"] .place-index {
-  background: #35413f;
+  background: #17392f;
   color: white;
 }
 .directory button[aria-pressed="true"] small {
   color: #75685c;
 }
 .pin {
-  background: #35413f;
+  background: #17392f;
 }
 .pin.selected {
-  background: #80565b;
+  background: #a8452a;
   box-shadow:
-    0 0 0 5px #80565b30,
-    0 3px 15px #30383735;
+    0 0 0 5px #a8452a30,
+    0 3px 15px #1c292535;
 }
 .side a.external,
 .soft-button,
 .searchbar button,
 .report-actions button {
-  background: #f1ece5;
-  border-color: #d9cfc1;
+  background: #e8f0e6;
+  border-color: #c7d8c2;
   color: #625349;
 }
 .resourcebar a:after {
   color: #927865;
 }
 #guide .guide-sidebar {
-  background: #efebe4;
-  border-color: #e3dacd;
+  background: #e7efe4;
+  border-color: #d3e2ce;
 }
 #guide .guide-nav-number,
 #guide .guide-chapter-heading > span {
-  background: #e9e1d5;
+  background: #dbe8d6;
   color: #78634e;
 }
 #guide .guide-contents a:hover {
@@ -2142,56 +2144,56 @@ header > nav button.active {
 }
 #guide #orientation-clothes,
 #guide #club-joining {
-  background: #f7f2e9;
+  background: #eef4ec;
   border-left-color: #b39b7c;
 }
 #guide #student-systems a,
 #guide .guide-action {
-  background: #35413f;
+  background: #17392f;
   color: #fff;
 }
 #guide .club-card {
   border-top-color: #c6b8a5;
 }
 #guide .club-badge {
-  background: #f0e9df;
+  background: #e4eee1;
   color: #776048;
 }
 #guide .club-experience > span {
-  color: #80565b;
+  color: #a8452a;
 }
 #guide #check-progress {
-  background: #f0e9df;
+  background: #e4eee1;
   color: #776048;
 }
 #guide .check-item input {
-  accent-color: #35413f;
+  accent-color: #17392f;
 }
 .source-badge.official {
-  background: #eaece8;
+  background: #e9ede7;
   color: #59685d;
 }
 .outing-entry a {
-  background: #eae3d8;
-  color: #504940;
+  background: #dde9d9;
+  color: #43523e;
   border: 1px solid #d9cdbc;
   box-shadow: none;
 }
 .outing-entry a:after {
-  color: #80565b;
+  color: #a8452a;
 }
 .outing-reminders {
-  background: #35413f;
+  background: #17392f;
 }
 .outing-jumps a {
-  background: #f1ece5;
+  background: #e8f0e6;
   color: #6d5e51;
 }
 .outing-prices dd {
-  color: #80565b;
+  color: #a8452a;
 }
 .about {
-  background: #35413f;
+  background: #17392f;
 }
 .about-copy .eyebrow {
   color: #dfcfb9;
@@ -2200,29 +2202,29 @@ header > nav button.active {
   color: #e3e7df;
 }
 .global-search-result small {
-  color: #80565b;
+  color: #a8452a;
 }
 .global-search-result:hover {
-  background: #f7f3ec;
+  background: #f0f5ee;
   border-color: #cfbfae;
 }
 .global-search-dialog {
-  background: #faf8f3;
+  background: #f5f9f4;
 }
 .back-to-top {
   background: #fff;
-  color: #61584e;
-  border-color: #dfd5c8;
+  color: #52634c;
+  border-color: #cedec9;
 }
 @media (hover: hover) {
   header > nav button:hover:not(.active) {
-    background: #e8e1d7;
+    background: #dce7d8;
     color: #62574a;
   }
   .resourcebar a:hover,
   .quick-places button:hover,
   .life-shortcuts a:hover {
-    background: #f7f2e9;
+    background: #eef4ec;
     border-color: #ccbaa3;
   }
   .directory button:hover {
@@ -2231,12 +2233,12 @@ header > nav button.active {
 }
 @media (max-width: 850px) {
   header > nav button.active {
-    background: #35413f;
+    background: #17392f;
     color: white;
   }
   .global-search-button {
-    background: #f5f1eb;
-    border-color: #e5ddd1;
+    background: #eef4ec;
+    border-color: #d6e4d2;
   }
   #guide .guide-sidebar {
     background: transparent;
@@ -2245,7 +2247,7 @@ header > nav button.active {
     inset: 0;
     opacity: 1;
     background-image:
-      linear-gradient(90deg, #eee9e1f2, #eee9e1c7 60%, #eee9e173),
+      linear-gradient(90deg, #e4eee1f2, #e4eee1c7 60%, #e4eee173),
       url("photos/small/campus-lake-day.webp");
   }
 }
@@ -2253,13 +2255,13 @@ header > nav button.active {
 .community-entry {
   margin: 0 4% 22px;
   padding: 26px 28px;
-  background: #eee8de;
-  border: 1px solid #ded3c3;
+  background: #e2eddf;
+  border: 1px solid #caddc4;
   border-radius: 18px;
 }
 .community-entry > span {
   font-size: 12px;
-  color: #80565b;
+  color: #a8452a;
   letter-spacing: 1px;
 }
 .community-entry h2 {
@@ -2274,7 +2276,7 @@ header > nav button.active {
   margin-top: 10px;
   padding: 10px 18px;
   border-radius: 10px;
-  background: #35413f;
+  background: #17392f;
   color: white;
   text-decoration: none;
   font-weight: 650;
@@ -2293,7 +2295,7 @@ header > nav button.active {
 .campus-entry {
   margin: 24px 0;
   padding: 25px;
-  border: 1px solid #cbdde1;
+  border: 1px solid #d1e0cc;
   border-radius: 18px;
   background: #eef6f5;
   display: grid;
@@ -2313,7 +2315,7 @@ header > nav button.active {
   display: block;
   padding: 10px 14px;
   background: #fff;
-  border: 1px solid #cbdde1;
+  border: 1px solid #d1e0cc;
   border-radius: 10px;
   color: #087d80;
   text-decoration: none;
@@ -2339,11 +2341,12 @@ header > nav button.active {
 }
 
 /* v1.11: local transport, repair and food cards */
-.local-life-card { min-width:0; padding:20px; background:var(--surface,#fff); border:1px solid var(--line,#e2ddd3); border-radius:18px; }
+.local-life-card { min-width:0; padding:20px; background:var(--surface,#fff); border:1px solid var(--line,#d7e2d3); border-radius:18px; }
 .local-life-card h4 { margin:0 0 12px; line-height:1.45; }
 .local-life-card p { margin:10px 0; line-height:1.65; overflow-wrap:anywhere; }
-.local-life-card p:last-of-type { font-size:12px; color:var(--muted,#706c64); }
+.local-life-card p:last-of-type { font-size:12px; color:var(--muted,#657460); }
 .local-life-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
-.local-life-actions a { display:inline-flex; align-items:center; min-height:44px; padding:10px 12px; border:1px solid var(--line,#e2ddd3); border-radius:11px; background:#f5f2eb; color:#35433f; text-decoration:none; font-size:13px; overflow-wrap:anywhere; }
+.local-life-actions a { display:inline-flex; align-items:center; min-height:44px; padding:10px 12px; border:1px solid var(--line,#d7e2d3); border-radius:11px; background:#eef4ec; color:#35433f; text-decoration:none; font-size:13px; overflow-wrap:anywhere; }
 .local-life-actions a:focus-visible { outline:3px solid #2d7b80; outline-offset:3px; }
 @media(max-width:600px) { .local-life-actions a { flex:1 1 140px; justify-content:center; } }
+}

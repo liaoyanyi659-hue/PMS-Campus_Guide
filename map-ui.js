@@ -1,14 +1,35 @@
+// The map shows the built part of the campus. Place positions stay in percent of the full aerial image.
+const mapCrop = { x: 171, y: 0, w: 900, h: 1290, fullW: 1071, fullH: 1469 };
+function mapPoint(p) {
+  return {
+    x: ((p[2] / 100) * mapCrop.fullW - mapCrop.x) / mapCrop.w,
+    y: ((p[3] / 100) * mapCrop.fullH - mapCrop.y) / mapCrop.h,
+  };
+}
+document.querySelectorAll("[data-map-view]").forEach((b) => {
+  b.onclick = () => {
+    document.querySelectorAll("[data-map-view]").forEach((x) =>
+      x.setAttribute("aria-pressed", String(x === b)),
+    );
+    document.querySelectorAll("#canvas .campus-image").forEach((img) => {
+      img.hidden = img.dataset.view !== b.dataset.mapView;
+    });
+  };
+});
 // Keep every place visible; leader lines retain the original map location.
 function layoutPlacePins(items, width, height) {
-  const gap = 44;
-  const pins = items.map(({ p, i }) => ({
-    p,
-    i,
-    anchorX: (p[2] * width) / 100,
-    anchorY: (p[3] * height) / 100,
-    x: (p[2] * width) / 100,
-    y: (p[3] * height) / 100 - 20,
-  }));
+  const gap = 40;
+  const pins = items.map(({ p, i }) => {
+    const at = mapPoint(p);
+    return {
+      p,
+      i,
+      anchorX: at.x * width,
+      anchorY: at.y * height,
+      x: at.x * width,
+      y: at.y * height,
+    };
+  });
   for (let pass = 0; pass < 180; pass++) {
     let moved = false;
     for (let a = 0; a < pins.length; a++)
@@ -42,7 +63,7 @@ function layoutPlacePins(items, width, height) {
 function renderMapPins(visible) {
   const canvas = document.getElementById("canvas"),
     width = canvas.clientWidth || 600,
-    height = canvas.clientHeight || (width * 1469) / 1071;
+    height = canvas.clientHeight || (width * mapCrop.h) / mapCrop.w;
   const pins = layoutPlacePins(
     visible.filter(({ p }) => p[2] !== null),
     width,
@@ -59,7 +80,7 @@ function renderMapPins(visible) {
     pins
       .map(
         ({ p, i, x, y }) =>
-          `<button class="pin place-pin ${i === selected ? "selected" : ""}" style="left:${x}px;top:${y}px" aria-label="查看${p[0]}" aria-pressed="${i === selected}" data-id="${i}">${i + 1}<span>${p[0]}</span></button>`,
+          `<button class="pin place-pin ${i === selected ? "selected" : ""}${y < 80 ? " label-below" : ""}${x < 95 ? " label-right" : x > width - 95 ? " label-left" : ""}" style="left:${x}px;top:${y}px" aria-label="查看${p[0]}" aria-pressed="${i === selected}" data-id="${i}">${i + 1}<span>${p[0]}</span></button>`,
       )
       .join("");
 }

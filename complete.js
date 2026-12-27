@@ -109,7 +109,12 @@
   let updates = [],
     updateError = false;
   function drawToday() {
-    const date = klClock().date;
+    const day = new Intl.DateTimeFormat({ en: "en-GB", ms: "ms-MY", zh: "zh-CN" }[lang()] || "en-GB", {
+      timeZone: "Asia/Kuala_Lumpur",
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    }).format(new Date());
     const minutes = (v) => Number(v.slice(0, 2)) * 60 + Number(v.slice(3));
     const listed = places
       .filter((p) => matchesPlace(p, ""))
@@ -138,7 +143,7 @@
     const button = (p, detail) =>
       `<li><button class="soft-button" data-today-place="${esc(p[0])}"><span>${name(p)}</span><small>${detail}</small></button></li>`;
     const shown = open.slice(0, 6);
-    today.innerHTML = `<div class="today-heading"><h2>${L("Today at PMS", "Hari Ini di PMS", "今天的 PMS")}</h2><small class="today-date">${esc(date)} · MYT</small></div><div class="plus-grid"><div class="today-panel today-schedule"><span class="service-icon" aria-hidden="true">◷</span><h3>${L("Open by timetable", "Dibuka mengikut jadual", "按时间表开放")} · ${open.length}</h3>${
+    today.innerHTML = `<div class="today-heading"><h2>${L("Today at PMS", "Hari Ini di PMS", "今天的 PMS")}</h2><small class="today-date">${esc(day)}</small></div><div class="plus-grid"><div class="today-panel today-schedule"><h3>${L("Open by timetable", "Dibuka mengikut jadual", "按时间表开放")} <span class="count">${open.length}</span></h3>${
       open.length || unknown.length
         ? "<ul>" +
           shown
@@ -158,7 +163,7 @@
             .join("") +
           "</ul>"
         : `<p>${L("Nothing is scheduled to be open right now.", "Tiada tempat dijadualkan buka sekarang.", "按时间表，目前没有开放的地点。")}</p>`
-    }<a class="today-link" href="#open-now">${open.length > shown.length ? L(`${open.length - shown.length} more open · all hours`, `${open.length - shown.length} lagi dibuka · semua waktu`, `还有 ${open.length - shown.length} 个开放 · 查看全部时间`) : L("See all opening hours", "Lihat semua waktu", "查看全部开放时间")} <span aria-hidden="true">→</span></a><small>${L("Timetables are not live availability.", "Jadual bukan status masa nyata.", "时间表不等于实时营业状态。")}</small></div><div class="today-panel"><span class="service-icon" aria-hidden="true">▤</span><h3>${L("Today’s updates & events", "Info & aktiviti hari ini", "今日资讯与活动")}</h3>${
+    }<a class="today-link" href="#open-now">${open.length > shown.length ? L(`See all opening hours (${open.length - shown.length} more open)`, `Lihat semua waktu (${open.length - shown.length} lagi dibuka)`, `查看全部开放时间（还有 ${open.length - shown.length} 个开放）`) : L("See all opening hours", "Lihat semua waktu", "查看全部开放时间")}</a><small>${L("Timetables are not live availability.", "Jadual bukan status masa nyata.", "时间表不等于实时营业状态。")}</small></div><div class="today-panel"><h3>${L("Today’s updates & events", "Info & aktiviti hari ini", "今日资讯与活动")}</h3>${
       updateError
         ? `<p>${L("Updates unavailable. Open Campus Updates to retry.", "Info tidak dapat dimuatkan. Cuba di Info Kampus.", "资讯暂时无法读取，请到校园资讯页面重试。")}</p>`
         : updates.length
@@ -170,7 +175,7 @@
               )
               .join("")
           : `<p>${L("No active entries today.", "Tiada maklumat aktif hari ini.", "今日暂无有效资讯。")}</p>`
-    }<a class="today-link" href="campus.html">${L("All campus updates", "Semua info kampus", "全部校园资讯")} <span aria-hidden="true">→</span></a></div><div class="today-panel"><span class="service-icon" aria-hidden="true">⌕</span><h3>${L("Lost & Found", "Lost & Found", "失物招领")}</h3><p>${L("Lost something or found an item? Check the community board.", "Barang hilang atau dijumpai? Semak papan komuniti.", "遗失或捡到物品？到社区查看。")}</p><a class="today-link" href="community.html?category=lost_found">${L("Open Lost & Found", "Buka Lost & Found", "打开失物招领")} <span aria-hidden="true">→</span></a></div></div>`;
+    }<a class="today-link" href="campus.html">${L("All campus updates", "Semua info kampus", "全部校园资讯")}</a></div><div class="today-panel"><h3>${L("Lost & Found", "Lost & Found", "失物招领")}</h3><p>${L("Lost something or found an item? Check the community board.", "Barang hilang atau dijumpai? Semak papan komuniti.", "遗失或捡到物品？到社区查看。")}</p><a class="today-link" href="community.html?category=lost_found">${L("Open Lost & Found", "Buka Lost & Found", "打开失物招领")}</a></div></div>`;
   }
   today.onclick = (e) => {
     const b = e.target.closest("[data-today-place]");

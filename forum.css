@@ -1,10 +1,12 @@
+/* Base layer: look.css, which is not in a layer, always wins over this file. */
+@layer base {
 :root {
-  --ink: #303837;
-  --muted: #746f68;
-  --line: #e5dfd6;
-  --paper: #f8f6f1;
-  --accent: #80565b;
-  --nav: #35413f;
+  --ink: #1c2925;
+  --muted: #697864;
+  --line: #dae5d6;
+  --paper: #f3f7f2;
+  --accent: #a8452a;
+  --nav: #17392f;
 }
 * {
   box-sizing: border-box;
@@ -158,9 +160,9 @@ main {
 .hero {
   margin: 30px 0 22px;
   padding: 35px;
-  border: 1px solid #e2d9cc;
+  border: 1px solid #d2e1cd;
   border-radius: 22px;
-  background: #eee8de;
+  background: #e2eddf;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -194,13 +196,13 @@ main {
 }
 .connection {
   font-size: 13px;
-  background: #efeee8;
+  background: #eaefe8;
   padding: 10px 15px;
   border-radius: 10px;
   margin-bottom: 22px;
 }
 .connection.error {
-  background: #fff1e6;
+  background: #f1f6ef;
   color: #815528;
 }
 .layout {
@@ -231,11 +233,11 @@ main {
   min-height: 37px;
   padding: 6px 11px;
   border-color: transparent;
-  background: #f6f3ef;
+  background: #f1f6ef;
 }
 .categories button.selected,
 .auth-tabs .selected {
-  background: #e9e1d5;
+  background: #dbe8d6;
   color: #705b45;
   border-color: #d1c1ac;
 }
@@ -248,8 +250,8 @@ input,
 textarea,
 select {
   width: 100%;
-  border: 1px solid #d9d1c7;
-  background: #fdfcf9;
+  border: 1px solid #cbd9c7;
+  background: #fafcfa;
   border-radius: 10px;
   padding: 11px 12px;
   min-width: 0;
@@ -285,7 +287,7 @@ textarea {
   border-radius: 18px;
   padding: 24px;
   margin-bottom: 16px;
-  box-shadow: 0 5px 20px #30383705;
+  box-shadow: 0 5px 20px #1c292505;
 }
 .post-meta {
   display: flex;
@@ -301,7 +303,7 @@ textarea {
   border-radius: 50%;
   display: inline-grid;
   place-items: center;
-  background: #eae5dc;
+  background: #e0eadc;
   color: #77634d;
   font-size: 13px;
   font-weight: 700;
@@ -312,17 +314,17 @@ textarea {
 .badge {
   display: inline-block;
   padding: 3px 8px;
-  background: #f1ece5;
+  background: #e8f0e6;
   color: #78604a;
   border-radius: 6px;
   font-size: 11px;
 }
 .pinned {
-  background: #f2e5e7;
+  background: #e9f1e6;
   color: var(--accent);
 }
 .post-title {
-  color: #303837;
+  color: #1c2925;
   display: block;
   font-size: 21px;
   font-weight: 700;
@@ -338,7 +340,7 @@ textarea {
 .post-text {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  color: #5d615b;
+  color: #5b6557;
   font-size: 15px;
 }
 .post-text.preview {
@@ -361,7 +363,7 @@ textarea {
   height: 155px;
   object-fit: cover;
   border-radius: 12px;
-  background: #eee9e1;
+  background: #e4eee1;
 }
 .photos.single img {
   height: auto;
@@ -374,7 +376,7 @@ textarea {
 .post-actions {
   display: flex;
   gap: 8px;
-  border-top: 1px solid #efeae3;
+  border-top: 1px solid #e6efe3;
   padding-top: 12px;
   margin-top: 16px;
   flex-wrap: wrap;
@@ -383,19 +385,19 @@ textarea {
   font-size: 12px;
   padding: 5px 10px;
   min-height: 37px;
-  background: #faf8f4;
-  color: #35413f;
+  background: #f6f9f5;
+  color: #17392f;
   border: 1px solid #d6cdbc;
   min-height: 44px;
 }
 .post-actions button:hover:not(:disabled) {
-  background: #ebe6dc;
+  background: #e0eadc;
   color: #263330;
 }
 .post-actions button.liked {
-  background: #efe3e5;
+  background: #e6efe3;
   color: var(--accent);
-  border-color: #ddc3c8;
+  border-color: #cadcc4;
 }
 .post-actions .report {
   margin-left: auto;
@@ -460,13 +462,13 @@ footer {
 dialog {
   width: min(520px, calc(100% - 24px));
   max-height: 88dvh;
-  border: 1px solid #ddd3c5;
+  border: 1px solid #cbdcc6;
   border-radius: 20px;
   padding: 25px;
-  background: #fffefa;
+  background: #fbfffa;
   color: var(--ink);
   overflow: auto;
-  box-shadow: 0 20px 90px #202b3433;
+  box-shadow: 0 20px 90px #25342033;
 }
 dialog::backdrop {
   background: #2833319c;
@@ -490,7 +492,7 @@ dialog::backdrop {
   font-size: 25px;
   padding: 2px 12px;
   border: 0;
-  background: #f2eee7;
+  background: #eaf2e7;
 }
 .auth-tabs {
   display: flex;
@@ -582,7 +584,7 @@ label select {
   bottom: 25px;
   left: 50%;
   transform: translateX(-50%);
-  background: #35413f;
+  background: #17392f;
   color: white;
   border-radius: 12px;
   padding: 12px 20px;
@@ -721,10 +723,10 @@ label select {
   max-width: 170px;
   min-height: 44px;
   padding: 10px;
-  border: 1px solid #ded8cf;
+  border: 1px solid #d3decf;
   border-radius: 12px;
-  background: #f6f3ee;
-  color: #35413f;
+  background: #f0f6ee;
+  color: #17392f;
   font: inherit;
 }
 .post-meta time {
@@ -761,7 +763,7 @@ label select {
 }
 
 #lost-fields {
-  border: 1px solid #cbdde1;
+  border: 1px solid #d1e0cc;
   border-radius: 12px;
   padding: 14px;
   margin: 12px 0;
@@ -776,4 +778,5 @@ label select {
 }
 #lost-fields[hidden] {
   display: none;
+}
 }

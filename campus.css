@@ -1,16 +1,18 @@
+/* Base layer: look.css, which is not in a layer, always wins over this file. */
+@layer base {
 :root {
   color-scheme: light;
-  --ink: #15334d;
+  --ink: #17392f;
   --teal: #087d80;
-  --line: #d9e6e9;
-  --pale: #edf5f5;
+  --line: #dde9d9;
+  --pale: #eff5ed;
 }
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  background: #f8fbfc;
+  background: #f9fbf9;
   color: var(--ink);
   font:
     16px/1.65 system-ui,
@@ -251,7 +253,7 @@ dialog {
   width: calc(100% - 32px);
 }
 dialog::backdrop {
-  background: #15334d99;
+  background: #17392f99;
 }
 .skip {
   position: absolute;
@@ -302,4 +304,5 @@ dialog::backdrop {
   .notify-controls button {
     width: 100%;
   }
+}
 }

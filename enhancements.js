@@ -257,7 +257,7 @@ function todaySchedule(name, now = new Date()) {
 }
 function todayMarkup(name) {
   const t = todaySchedule(name);
-  return `<div class="today-panel" data-today="${name}"><h3>今天 · ${["周日", "周一", "周二", "周三", "周四", "周五", "周六"][t.clock.day]}</h3><strong>${t.status}</strong><p>${t.slots.map((s) => `${s.a}–${s.b}${s.label ? " · " + s.label : ""}`).join("<br>") || "暂无开放时段"}</p><small>${t.note}</small><small>马来西亚时间 · ${t.clock.date}</small></div>`;
+  return `<div class="today-panel" data-today="${name}"><h3>今天 · ${["周日", "周一", "周二", "周三", "周四", "周五", "周六"][t.clock.day]}</h3><strong>${t.status}</strong><p>${t.slots.map((s) => `${s.a}–${s.b}${s.label ? " · " + s.label : ""}`).join("<br>") || "暂无开放时段"}</p><small${/^(按所提供的常规|今天的开放安排)/.test(t.note) ? ' class="common-note"' : ""}>${t.note}</small><small class="as-of">马来西亚时间 · ${t.clock.date}</small></div>`;
 }
 function placeExtras(p) {
   return `${["Bizz Mall", "食堂"].includes(p[0]) || (p[1] === "教学区域" && p[0] !== "图书馆") ? "" : todayMarkup(p[0])}${p[0] === "学生宿舍区" ? '<div class="detail">' + kamsisOfficeMarkup() + feloMarkup() + "</div>" : ""}${window.PMS_BUILDINGS.markup(p[0]) || `<div class="wayfinding"><h3>入口与楼层</h3><p>${locationHints[p[0]] || "地图标示设施所在区域；具体入口与楼层待补充，请参照现场指示。"}</p></div>`}`;

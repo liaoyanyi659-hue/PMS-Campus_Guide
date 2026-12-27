@@ -319,7 +319,7 @@
       .filter((x) => x.score)
       .sort((a, b) => b.score - a.score);
     $("#global-search-count").textContent = matches.length
-      ? `${tr("找到结果")}：${matches.length}${matches.length > 30 ? " · " + tr("显示前 30 项，请缩小关键词范围。") : ""}`
+      ? `${tr("找到结果")}${currentLanguage === "zh" ? "：" : ": "}${matches.length}${matches.length > 30 ? " · " + tr("显示前 30 项，请缩小关键词范围。") : ""}`
       : tr("没有找到相关内容，请换一个关键词。");
     matches.slice(0, 30).forEach(({ r, i }) => {
       const b = document.createElement("button");

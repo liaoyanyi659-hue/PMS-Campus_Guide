@@ -40,7 +40,7 @@
     } catch {}
     const d = dict[l] || dict.en;
     root.setAttribute("data-no-translate", "");
-    root.innerHTML = `<div class="service-heading"><h2>${d.title}</h2><p>${d.body}</p></div><div class="campus-entry-actions"><a class="service-tile" href="campus.html"><span class="service-icon" aria-hidden="true">▤</span><span>${d.open}</span><span class="service-arrow" aria-hidden="true">→</span></a><a class="service-tile" href="complaints.html"><span class="service-icon" aria-hidden="true">⚒</span><span>${d.aduan}<small>${d.hint}</small></span><span class="service-arrow" aria-hidden="true">→</span></a><a class="service-tile" href="community.html?category=lost_found"><span class="service-icon" aria-hidden="true">⌕</span><span>${d.lost}</span><span class="service-arrow" aria-hidden="true">→</span></a></div>`;
+    root.innerHTML = `<div class="service-heading"><h2>${d.title}</h2><p>${d.body}</p></div><div class="campus-entry-actions"><a class="service-tile" href="campus.html"><span>${d.open}</span></a><a class="service-tile" href="complaints.html"><span>${d.aduan}<small>${d.hint}</small></span></a><a class="service-tile" href="community.html?category=lost_found"><span>${d.lost}</span></a></div>`;
   }
   render();
   root
