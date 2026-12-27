@@ -20,7 +20,13 @@
         return "en";
       }
     },
-    text = (v) => v?.[language()] || (language() === "zh" ? v?.en || v?.ms : v?.en) || "";
+    text = (v) => v?.[language()] || (language() === "zh" ? v?.en || v?.ms : v?.en) || "",
+    // The first guide import had the hostels the wrong way round. An entry that still says so shows the right blocks.
+    hostels = (s) =>
+      s
+        .replace("男生宿舍：Block 1–5。女生宿舍：Block A–E。", "男生宿舍：Block A–E。女生宿舍：Block 1–5。")
+        .replace("Male hostels: Blocks 1–5. Female hostels: Blocks A–E.", "Male hostels: Blocks A–E. Female hostels: Blocks 1–5.")
+        .replace("Asrama lelaki: Blok 1–5. Asrama perempuan: Blok A–E.", "Asrama lelaki: Blok A–E. Asrama perempuan: Blok 1–5.");
   let data = { records: [], hidden_places: [] };
   const managed = new Map(),
     hidden = new Set();
@@ -223,12 +229,12 @@
       p[2] = v.x;
       p[3] = v.y;
       p[4] = esc(text(v.title));
-      p[5] = esc(text(v.body));
+      p[5] = esc(hostels(text(v.body)));
       const old = originalLife.get(r.record_key),
         entry = {
           ...(old || { name: r.record_key, sections: [] }),
           ms: esc(text(v.title)),
-          desc: esc(text(v.body)),
+          desc: esc(hostels(text(v.body))),
         };
       if (v.schedule !== null)
         entry.hours = v.schedule.map((day, i) => [
@@ -303,7 +309,7 @@
       if (!target) continue;
       const native=nativePages[r.record_key];
       // Default imported text is a summary of the original section, not a replacement template.
-      if(native && !p.media_id && ['en','ms','zh'].every(l=>p.title?.[l]===native.title?.[l]) && [native.legacy?.en,native.legacy?.ms,native.legacy?.zh,native.current?.en,native.current?.ms,native.current?.zh].filter(Boolean).includes(text(p.body)))continue;
+      if(native && !p.media_id && ['en','ms','zh'].every(l=>p.title?.[l]===native.title?.[l]) && [native.legacy?.en,native.legacy?.ms,native.legacy?.zh,native.current?.en,native.current?.ms,native.current?.zh,native.corrected?.en,native.corrected?.ms,native.corrected?.zh].filter(Boolean).includes(text(p.body)))continue;
       const block = document.createElement("article");
       block.className = "article cms-content-block";
       block.dataset.cmsBlock = String(r.id);
@@ -312,7 +318,7 @@
       h.textContent = text(p.title);
       const body = document.createElement("p");
       body.className = "cms-paragraph";
-      body.textContent = text(p.body);
+      body.textContent = hostels(text(p.body));
       block.append(h, body);
       if (p.media_id) {
         const wrapper = document.createElement("div");
@@ -365,5 +371,5 @@
   }
   retry.onclick=load;
   const nativeController=new AbortController(),nativeTimer=setTimeout(()=>nativeController.abort(),5000);
-  fetch('cms-native.json?v=1.17',{credentials:'omit',signal:nativeController.signal}).then(r=>r.json()).then(r=>nativePages=r).catch(()=>{}).finally(()=>{clearTimeout(nativeTimer);load();});
+  fetch('cms-native.json?v=1.26',{credentials:'omit',signal:nativeController.signal}).then(r=>r.json()).then(r=>nativePages=r).catch(()=>{}).finally(()=>{clearTimeout(nativeTimer);load();});
 })();

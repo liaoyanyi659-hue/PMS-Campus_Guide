@@ -1559,9 +1559,9 @@ const translations = {
     en: "Hostel blocks · Kamsis",
     ms: "Blok asrama · Kamsis",
   },
-  "男生宿舍：Block 1–5。女生宿舍：Block A–E。": {
-    en: "Male hostels: Blocks 1–5. Female hostels: Blocks A–E.",
-    ms: "Asrama lelaki: Blok 1–5. Asrama perempuan: Blok A–E.",
+  "男生宿舍：Block A–E。女生宿舍：Block 1–5。": {
+    en: "Male hostels: Blocks A–E. Female hostels: Blocks 1–5.",
+    ms: "Asrama lelaki: Blok A–E. Asrama perempuan: Blok 1–5.",
   },
   "报到时先确认自己的 Block 和房号，再跟着现场标示找宿舍。地图目前标示宿舍区域，尚未逐栋定位。":
     {
@@ -1888,9 +1888,9 @@ const translations = {
     en: "Each socket point has one outlet; rooms have a large double-door wardrobe.",
     ms: "Setiap tempat soket mempunyai satu outlet; bilik dilengkapi almari besar dua pintu.",
   },
-  男生宿舍饮水机: {
-    en: "Water dispensers in the male hostels",
-    ms: "Dispenser air di asrama lelaki",
+  宿舍饮水机: {
+    en: "Water dispensers in the hostels",
+    ms: "Dispenser air di asrama",
   },
   "Block 1／Block 2 区域与 Block 3／Block 4 区域各有一台饮水机。": {
     en: "There is one water dispenser in the Block 1 / Block 2 area and one in the Block 3 / Block 4 area.",

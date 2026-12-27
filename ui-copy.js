@@ -2526,9 +2526,9 @@ window.PMS_UI_COPY = [
     "宿舍分区 · Kamsis"
   ],
   [
-    "Male hostels: Blocks 1–5. Female hostels: Blocks A–E.",
-    "Asrama lelaki: Blok 1–5. Asrama perempuan: Blok A–E.",
-    "男生宿舍：Block 1–5。女生宿舍：Block A–E。"
+    "Male hostels: Blocks A–E. Female hostels: Blocks 1–5.",
+    "Asrama lelaki: Blok A–E. Asrama perempuan: Blok 1–5.",
+    "男生宿舍：Block A–E。女生宿舍：Block 1–5。"
   ],
   [
     "Confirm your block and room number at registration, then follow the signs. The map currently marks the hostel area, not individual blocks.",
@@ -3026,9 +3026,9 @@ window.PMS_UI_COPY = [
     "每个插座位置只有一个插口；房间设有双开门大衣橱。"
   ],
   [
-    "Water dispensers in the male hostels",
-    "Dispenser air di asrama lelaki",
-    "男生宿舍饮水机"
+    "Water dispensers in the hostels",
+    "Dispenser air di asrama",
+    "宿舍饮水机"
   ],
   [
     "There is one water dispenser in the Block 1 / Block 2 area and one in the Block 3 / Block 4 area.",

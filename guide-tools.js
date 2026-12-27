@@ -151,7 +151,7 @@ const questions = [
   ],
   [
     "男生和女生宿舍怎样分？",
-    "男生宿舍：Block 1–5。女生宿舍：Block A–E。",
+    "男生宿舍：Block A–E。女生宿舍：Block 1–5。",
     "学生宿舍区",
   ],
   [
