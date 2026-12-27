@@ -1345,8 +1345,8 @@ window.PMS_UI_COPY = [
     "洗衣设施就在宿舍内，具体机器请到所在宿舍查看。"
   ],
   [
-    "Beside Bizz Mall, behind female hostel .",
-    "Di sebelah Bizz Mall, di belakang asrama perempuan .",
+    "Beside Bizz Mall, behind the female hostels.",
+    "Di sebelah Bizz Mall, di belakang asrama perempuan.",
     "Bizz Mall 旁边、女生宿舍后方。"
   ],
   [
@@ -1420,8 +1420,8 @@ window.PMS_UI_COPY = [
     "先确认机器类型、付款方式与设备状态，避免因故障而需要手洗。"
   ],
   [
-    "Beside Bizz Mall, behind female hostel . The map points to Bizz Mall; find the laundry beside it.",
-    "Di sebelah Bizz Mall, belakang asrama perempuan . Peta merujuk kawasan Bizz Mall; cari dobi di sebelahnya.",
+    "Beside Bizz Mall, behind the female hostels. The map points to Bizz Mall; find the laundry beside it.",
+    "Di sebelah Bizz Mall, belakang asrama perempuan. Peta merujuk kawasan Bizz Mall; cari dobi di sebelahnya.",
     "位于 Bizz Mall 旁边、女生宿舍后方。地图关联 Bizz Mall 区域，抵达后请到旁边的洗衣设施。"
   ],
   [
@@ -1445,9 +1445,9 @@ window.PMS_UI_COPY = [
     "校园小型购物区域之一，Pusat Parcel 包裹中心位于这里。"
   ],
   [
-    "Laundry beside it, behind female hostel : washing RM5/37 minutes, drying RM4/40 minutes.",
-    "Dobi di sebelahnya, belakang asrama perempuan : basuh RM5/37 minit, kering RM4/40 minit.",
-    "旁边有洗衣服务，位于 女生宿舍后方：洗衣 RM5／37 分钟，烘衣 RM4／40 分钟。"
+    "Laundry beside it, behind the female hostels: washing RM5/37 minutes, drying RM4/40 minutes.",
+    "Dobi di sebelahnya, belakang asrama perempuan: basuh RM5/37 minit, kering RM4/40 minit.",
+    "旁边有洗衣服务，位于女生宿舍后方：洗衣 RM5／37 分钟，烘衣 RM4／40 分钟。"
   ],
   [
     "Information feedback",
@@ -1755,8 +1755,8 @@ window.PMS_UI_COPY = [
     "宿舍洗衣和 Bizz Mall 洗衣有什么不同？"
   ],
   [
-    "Hostel machines are inside the hostels. Bizz Mall laundry is beside the mall, behind female hostel . Fees and payment methods differ.",
-    "Mesin asrama berada dalam asrama. Dobi Bizz Mall berada di sebelah mall, belakang asrama perempuan . Bayaran dan kaedah pembayaran berbeza.",
+    "Hostel machines are inside the hostels. Bizz Mall laundry is beside the mall, behind the female hostels. Fees and payment methods differ.",
+    "Mesin asrama berada dalam asrama. Dobi Bizz Mall berada di sebelah mall, belakang asrama perempuan. Bayaran dan kaedah pembayaran berbeza.",
     "宿舍洗衣设施就在宿舍内；Bizz Mall 的洗衣设施在商场旁、女生宿舍后方。两处收费和支付方式不同。"
   ],
   [
@@ -1998,6 +1998,11 @@ window.PMS_UI_COPY = [
     "Nearby",
     "Berdekatan",
     "附近"
+  ],
+  [
+    "Found 1 place",
+    "Ditemui 1 tempat",
+    "找到 1 个地点"
   ],
   [
     "Found",

@@ -65,7 +65,7 @@
     return u.href;
   }
   function photo(src, caption) {
-    return `<figure class="location-photo" data-no-translate><a href="${esc(src)}" target="_blank" rel="noopener noreferrer"><img src="${esc(src)}" alt="${esc(caption)}" loading="lazy"></a><figcaption>${esc(caption)}</figcaption></figure>`;
+    return `<figure class="location-photo" data-no-translate><a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${PMS_PHOTO(src, caption)}</a><figcaption>${esc(caption)}</figcaption></figure>`;
   }
   photoMarkup = function (name) {
     const p = managed.get(name);

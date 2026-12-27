@@ -31,7 +31,7 @@ body>header.account-header{display:grid!important;grid-template-columns:minmax(1
 .account-card button[type=submit]{padding:12px 22px}
 #access-form>button[type=submit]{width:100%;margin-top:12px}
 .auth-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:5px;background:#f3efe8;border-radius:14px}
-.auth-tabs button{flex:1;min-width:105px;background:transparent!important;color:#746d63!important;border:0!important;padding:10px;font-size:13px}
+.auth-tabs button{flex:1;min-width:105px;background:transparent!important;color:#6a6359!important;border:0!important;padding:10px;font-size:13px}
 .auth-tabs button.selected{background:#35413f!important;color:white!important;box-shadow:0 3px 8px #35413f20}
 .account-info{background:#eef2ed;color:#52614b;border-radius:12px;padding:14px;font-size:14px}
 #account-notice:empty{display:none}
@@ -46,23 +46,23 @@ body>header.account-header{display:grid!important;grid-template-columns:minmax(1
 .profile-feed{margin-top:32px}
 .profile-post{padding:24px;background:#fff;border:1px solid #e4ddd2;border-radius:18px;margin:16px 0}
 .profile-post h3{margin:10px 0}.profile-post p{white-space:pre-wrap;overflow-wrap:anywhere;max-height:140px;overflow:auto}
-.profile-post-meta{font-size:13px;color:#746d63}
+.profile-post-meta{font-size:13px;color:#6a6359}
 /* Administration: aligned sidebar, readable statistics, compact record panels. */
 #workspace{max-width:1320px;width:92%;margin:32px auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:26px;align-items:start}
 #workspace>aside{padding:20px 14px;background:#fff;border:1px solid #e4ddd2;box-shadow:0 4px 20px #35413f05;border-radius:20px;position:sticky;top:20px}
 #workspace #admin-name{padding:0 12px;color:#087e83;overflow-wrap:anywhere;font-size:13px}
 #tabs{display:grid;gap:5px}
-#tabs button{padding:11px 14px;background:transparent;border:0;text-align:left;color:#746d63;font-size:14px;border-radius:11px}
+#tabs button{padding:11px 14px;background:transparent;border:0;text-align:left;color:#6a6359;font-size:14px;border-radius:11px}
 #tabs button.active{background:#35413f;color:white}
 #workspace aside>.muted{font-size:12px;line-height:1.6;padding:0 12px}
 #workspace .navlink{display:block;margin:14px 0;padding:12px;background:#eef2ed;color:#397c7b;border:0;border-radius:11px;font-size:13px;text-decoration:none}
 #workspace .section-head{padding:6px 0 18px;margin:0;align-items:center}
 #workspace .section-head h1{font-size:30px;margin:4px 0}
-#workspace .section-head .eyebrow{font-size:10px;color:#746d63}
+#workspace .section-head .eyebrow{font-size:10px;color:#6a6359}
 #workspace .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px}
 #workspace .stat{padding:22px;border:1px solid #e4ddd2;border-radius:18px;display:flex;flex-direction:column;justify-content:space-between;min-height:130px;box-shadow:none;background:#fff}
 #workspace .stat:first-child{background:#35413f;color:white;border-color:#35413f}
-#workspace .stat span{font-size:13px;line-height:1.5;color:#746d63}
+#workspace .stat span{font-size:13px;line-height:1.5;color:#6a6359}
 #workspace .stat:first-child span{color:#e4ddd2}
 #workspace .stat strong{font-size:36px;line-height:1.2;color:#35413f;margin-top:12px}
 #workspace .stat:first-child strong{color:white}
@@ -72,7 +72,7 @@ body>header.account-header{display:grid!important;grid-template-columns:minmax(1
 .club-filters button{padding:9px 14px}.club-filters button:not(.selected){background:#fff;color:#35413f;border-color:#e4ddd2}
 .club-request{background:white;padding:24px;border:1px solid #e4ddd2;border-radius:18px;margin:16px 0;overflow-wrap:anywhere}
 .club-request h2{margin:0;font-size:21px}.club-request p{white-space:pre-wrap}
-.club-request .club-details{color:#746d63;font-size:13px}.club-request textarea{width:100%;display:block;margin:8px 0 16px}
+.club-request .club-details{color:#6a6359;font-size:13px}.club-request textarea{width:100%;display:block;margin:8px 0 16px}
 .club-request .actions{display:flex;gap:8px;flex-wrap:wrap}.club-request button{padding:10px 16px}
 .club-pages{display:flex;gap:12px;margin:18px 0}
 @media(max-width:850px){
@@ -84,7 +84,7 @@ body>header.account-header{display:grid!important;grid-template-columns:minmax(1
  #shared-auth,.account-header .pms-forum-direct,.account-header .profile-link{padding:9px 12px;font-size:13px;min-height:40px}
  .account-header .global-search-button{grid-row:3}
  .pms-guide-header.account-header>nav{position:fixed;grid-row:auto;bottom:calc(10px + env(safe-area-inset-bottom));left:4%;right:4%;width:92%;z-index:80;background:#fff;border:1px solid #e4ddd2;padding:6px;border-radius:20px;display:flex}
- .pms-guide-header.account-header>nav button{flex:1;min-width:0;font-size:11px;padding:9px 3px;background:white;color:#746d63;border:0}
+ .pms-guide-header.account-header>nav button{flex:1;min-width:0;font-size:11px;padding:9px 3px;background:white;color:#6a6359;border:0}
  .pms-guide-header.account-header>nav button.active{background:#35413f;color:white}
  .account-shell{grid-template-columns:1fr;margin-top:24px;gap:20px}.account-intro{position:static;min-height:0;padding:28px}.account-intro h1{font-size:30px}.intro-mark{display:none}
  .account-card{padding:22px}.profile-grid{grid-template-columns:1fr}.profile-heading{flex-wrap:wrap}

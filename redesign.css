@@ -141,7 +141,7 @@ header > nav button.active {
   background:
     linear-gradient(90deg, #f3f0ee, transparent 68%),
     linear-gradient(0deg, #f3f0ee22, #f3f0ee22),
-    url("photos/campus-lake-day.jpeg") center/cover;
+    url("photos/small/campus-lake-day.webp") center/cover;
   opacity: 0.65;
 }
 .page > .intro > div {
@@ -176,7 +176,7 @@ header > nav button.active {
   inset: 0 0 0 25%;
   background:
     linear-gradient(90deg, #292929 5%, #292929b3 40%, #29292912),
-    url("photos/campus-lake-day.jpeg") center 52% / cover;
+    url("photos/small/campus-lake-day.webp") center 52% / cover;
   opacity: 1;
 }
 #explore > .intro p {
@@ -188,17 +188,17 @@ header > nav button.active {
 #guide > .intro:after {
   background-image:
     linear-gradient(90deg, #f3f0ee, transparent 75%),
-    url("photos/campus-evening-lane.jpeg");
+    url("photos/small/campus-evening-lane.webp");
 }
 #life > .intro:after {
   background-image:
     linear-gradient(90deg, #f3f0ee, transparent 75%),
-    url("photos/campus-blossoms.jpeg");
+    url("photos/small/campus-blossoms.webp");
 }
 #about > .intro:after {
   background-image:
     linear-gradient(90deg, #f3f0ee, transparent 75%),
-    url("photos/campus-reflections.jpeg");
+    url("photos/small/campus-reflections.webp");
 }
 .map-tools {
   margin: 0 4% 20px;
@@ -1124,7 +1124,7 @@ footer {
     opacity: 0.7;
     background-image:
       linear-gradient(90deg, #292929f5, #29292988),
-      url("photos/campus-lake-day.jpeg");
+      url("photos/small/campus-lake-day.webp");
   }
   #explore > .intro h1 {
     max-width: 420px;
@@ -1706,7 +1706,7 @@ header > nav button.active {
   opacity: 1;
   background-image:
     linear-gradient(90deg, #292929 0%, #292929a6 45%, #29292908 85%),
-    url("photos/campus-lake-day.jpeg");
+    url("photos/small/campus-lake-day.webp");
 }
 #explore > .intro .eyebrow {
   color: #e8ddd0;
@@ -1975,7 +1975,7 @@ footer {
     opacity: 1;
     background-image:
       linear-gradient(90deg, #292929eb, #29292985),
-      url("photos/campus-lake-day.jpeg");
+      url("photos/small/campus-lake-day.webp");
   }
   #guide .guide-sidebar {
     background: transparent;
@@ -2053,7 +2053,7 @@ header > nav button.active {
   inset: 0 0 0 25%;
   background-image:
     linear-gradient(90deg, #eee9e1 0%, #eee9e1ba 35%, #eee9e108 85%),
-    url("photos/campus-lake-day.jpeg");
+    url("photos/small/campus-lake-day.webp");
 }
 .page > .intro:after {
   background-color: transparent;
@@ -2061,17 +2061,17 @@ header > nav button.active {
 #guide > .intro:after {
   background-image:
     linear-gradient(90deg, #eee9e1, transparent 80%),
-    url("photos/campus-evening-lane.jpeg");
+    url("photos/small/campus-evening-lane.webp");
 }
 #life > .intro:after {
   background-image:
     linear-gradient(90deg, #eee9e1, transparent 80%),
-    url("photos/campus-blossoms.jpeg");
+    url("photos/small/campus-blossoms.webp");
 }
 #about > .intro:after {
   background-image:
     linear-gradient(90deg, #eee9e1, transparent 80%),
-    url("photos/campus-reflections.jpeg");
+    url("photos/small/campus-reflections.webp");
 }
 .selectrow button {
   background: #f4f1ec;
@@ -2246,7 +2246,7 @@ header > nav button.active {
     opacity: 1;
     background-image:
       linear-gradient(90deg, #eee9e1f2, #eee9e1c7 60%, #eee9e173),
-      url("photos/campus-lake-day.jpeg");
+      url("photos/small/campus-lake-day.webp");
   }
 }
 

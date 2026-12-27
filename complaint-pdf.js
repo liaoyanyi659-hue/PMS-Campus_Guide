@@ -9,6 +9,15 @@
     if(!assets)assets=Promise.all([fetch('vendor/NotoSansSC.ttf',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('font');return r.arrayBuffer();}),fetch('vendor/NotoSansSC.ttf.json',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('font');return r.json();})]).catch(e=>{assets=null;throw e;});
     return assets;
   }
+  // The library is 0.5 MB, so it loads with the first document, not with the page.
+  function loadLibrary(){
+    if(window.PDFLib)return Promise.resolve(window.PDFLib);
+    return new Promise((resolve,reject)=>{
+      const s=document.createElement('script');s.src='vendor/pdf-lib.min.js?v=1';
+      s.onload=()=>resolve(window.PDFLib);s.onerror=()=>{s.remove();reject(Error('pdf library'));};
+      document.head.append(s);
+    });
+  }
   // Narrow fontkit-compatible adapter for this pinned static font. Metrics and cmap
   // are generated from the exact TTF during packaging. Full font (not a subset) is
   // embedded so users can enter additional supported characters in offline editors.
@@ -41,7 +50,7 @@
   }
   async function generate(record,photos,kind){
     if(!['receipt','report'].includes(kind))throw Error('Invalid document kind');
-    const L=window.PDFLib,[fontBytes,metrics]=await loadAssets(),doc=await L.PDFDocument.create();
+    const [L,[fontBytes,metrics]]=await Promise.all([loadLibrary(),loadAssets()]),doc=await L.PDFDocument.create();
     doc.registerFontkit(adapter(metrics));
     const font=await doc.embedFont(fontBytes,{subset:false,customName:'PMSNotoSansSC'}),labelFont=font,bold=font,form=doc.getForm();
     form.acroForm.dict.set(L.PDFName.of('DR'),doc.context.obj({Font:{[font.name]:font.ref}}));

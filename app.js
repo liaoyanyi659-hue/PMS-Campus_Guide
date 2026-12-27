@@ -304,12 +304,12 @@ const poolNotices = [
   ["photos/pool-rules.jpeg", "游泳池条规及一般开放时间（原告示）"],
 ];
 function poolPhotoMarkup() {
-  return poolNotices
+  return `<div class="photo-pair">${poolNotices
     .map(
       ([src, caption]) =>
-        `<figure class="location-photo"><a href="${src}" target="_blank" rel="noopener noreferrer" aria-label="查看${caption}（新窗口）"><img src="${src}" alt="${caption}" loading="lazy" decoding="async"></a><figcaption>${caption} · 点击查看原图</figcaption></figure>`,
+        `<figure class="location-photo"><a href="${src}" target="_blank" rel="noopener noreferrer" aria-label="查看${caption}（新窗口）">${PMS_PHOTO(src, caption)}</a><figcaption>${caption} · 点击查看原图</figcaption></figure>`,
     )
-    .join("");
+    .join("")}</div>`;
 }
 function photoMarkup(name) {
   const additions = {
@@ -320,11 +320,11 @@ function photoMarkup(name) {
   if (additions[name]) {
     const [src, captions] = additions[name];
     const caption = captions[window.PMS_UI?.language === "ms" ? 1 : window.PMS_UI?.language === "zh" ? 2 : 0];
-    return `<figure class="location-photo" data-no-translate><a href="${src}" target="_blank" rel="noopener noreferrer"><img src="${src}" alt="${caption}" loading="lazy" decoding="async"></a><figcaption>${caption}</figcaption></figure>`;
+    return `<figure class="location-photo" data-no-translate><a href="${src}" target="_blank" rel="noopener noreferrer">${PMS_PHOTO(src, caption)}</a><figcaption>${caption}</figcaption></figure>`;
   }
   const photo = locationPhotos[name];
   return photo
-    ? `<figure class="location-photo"><a href="${photo[0]}" target="_blank" rel="noopener noreferrer" aria-label="查看${name}完整照片（新窗口）"><img src="${photo[0]}" alt="${photo[1]}" loading="lazy" decoding="async"></a><figcaption>${photo[1]} · 点击查看原图${locationHints[name] ? `<span class="photo-location-hint">${locationHints[name]}</span>` : ""}</figcaption></figure>`
+    ? `<figure class="location-photo"><a href="${photo[0]}" target="_blank" rel="noopener noreferrer" aria-label="查看${name}完整照片（新窗口）">${PMS_PHOTO(photo[0], photo[1])}</a><figcaption>${photo[1]} · 点击查看原图${locationHints[name] ? `<span class="photo-location-hint">${locationHints[name]}</span>` : ""}</figcaption></figure>`
     : "";
 }
 const operating = "https://tbm2.my.canva.site/pmsoperating";
