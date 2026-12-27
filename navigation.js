@@ -88,6 +88,28 @@
   if (document.getElementById("language-select"))
     header.classList.add("pms-guide-header");
   header.append(actions);
+  // The home page has its own tabs; other pages get matching links on small screens.
+  const pageIcons = [
+    '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/>',
+    '<path d="M12 5C8 2 4 3 3 4v15c3-2 6-1 9 1 3-2 6-3 9-1V4c-3-2-6-1-9 1Zm0 0v15"/>',
+    '<path d="M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM17 9h2a3 3 0 0 1 0 6h-2M7 3v2M12 3v2"/>',
+    '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/>',
+  ];
+  let bottomNav = null;
+  if (!header.querySelector("nav button[data-page]")) {
+    bottomNav = document.createElement("nav");
+    bottomNav.className = "pms-bottom-nav";
+    bottomNav.setAttribute("data-no-translate", "");
+    bottomNav.setAttribute("aria-label", labels[lang][7]);
+    bottomNav.innerHTML = ["explore", "guide", "life", "about"]
+      .map(
+        (page, i) =>
+          `<a href="index.html#${page}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${pageIcons[i]}</svg>${text(8 + i)}</a>`,
+      )
+      .join("");
+    document.body.append(bottomNav);
+    document.body.classList.add("has-bottom-nav");
+  }
   const dialog = document.createElement("dialog");
   dialog.id = "pms-navigation-menu";
   dialog.setAttribute("aria-labelledby", "pms-menu-title");
@@ -170,12 +192,13 @@
   function applyLanguage(value) {
     if (!labels[value]) return;
     lang = value;
-    [dialog, actions].forEach((root) =>
-      root.querySelectorAll("[data-nav-label]").forEach((el) => {
+    [dialog, actions, bottomNav].forEach((root) =>
+      root?.querySelectorAll("[data-nav-label]").forEach((el) => {
         el.textContent = labels[lang][Number(el.dataset.navLabel)];
       }),
     );
     trigger.setAttribute("aria-label", labels[lang][0]);
+    bottomNav?.setAttribute("aria-label", labels[lang][7]);
     dialog.querySelector("nav").setAttribute("aria-label", labels[lang][0]);
     dialog
       .querySelector(".pms-menu-close")

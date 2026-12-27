@@ -30,3 +30,27 @@
  #today-pms .today-panel:not(.today-schedule) .service-icon {display:none}
  #today-pms .today-panel:not(.today-schedule) h3 {margin-top:0}
  #today-pms .today-panel:not(.today-schedule) p {margin:0}}
+
+/* v1.21: guide sections fold to their titles; the text itself is unchanged. */
+.tip-fold > summary {list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;box-sizing:border-box;cursor:pointer}
+.tip-fold > summary::-webkit-details-marker {display:none}
+.tip-fold > summary::after {content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;border:solid #625e56;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tip-fold[open] > summary::after {margin-top:4px;transform:rotate(225deg)}
+.tip-fold > summary > :first-child {flex:1;min-width:0;margin:0}
+.tip-fold > summary .check-count {color:#625e56;font-size:13px;font-weight:400;white-space:nowrap}
+.tip-fold,.faq-item,.club-card {scroll-margin-top:150px}
+#guide .hostel-tips .tip-fold {border-bottom:1px solid #e4ddd2}
+#guide .hostel-tips .tip-fold:last-child {border-bottom:0}
+#guide .hostel-tips .tip-fold > summary {padding:10px 0}
+#guide .hostel-tips .tip-fold > p {margin:0 0 14px}
+#guide #hostel-living .hostel-tips {grid-template-columns:1fr}
+#guide .check-grid {gap:10px}
+#guide .check-group {background:#faf9f7;border:1px solid #e4ddd2;border-radius:12px}
+#guide .check-group > summary {padding:10px 16px;font-size:15px;font-weight:650;color:#5e5353}
+#guide .check-group fieldset {border:0;margin:0;padding:0 16px 6px;background:transparent}
+#guide .contact-card {grid-column:1/-1}
+#guide .contact-card.tip-fold {padding:0}
+#guide .contact-card.tip-fold > summary {padding:12px 20px}
+#guide .contact-card.tip-fold[open] {padding-bottom:18px}
+#guide .contact-card.tip-fold > :not(summary) {margin-left:20px;margin-right:20px}
+#guide .club-category > .reading-details > summary {color:#35413f}

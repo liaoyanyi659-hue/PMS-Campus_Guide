@@ -119,9 +119,19 @@
     "campus-network",
     "timetable-guide",
   ].forEach((id) => fold(document.getElementById(id)));
+  // Every tip keeps its title visible; the first (checking the room) starts open.
   all("#hostel-living .hostel-tips article").forEach((el, i) => {
-    if (i > 0) fold(el);
+    const tip = document.createElement("details"),
+      summary = document.createElement("summary");
+    tip.className = "tip-fold";
+    tip.open = i === 0;
+    summary.append(el.querySelector("h4"));
+    tip.append(summary, ...el.childNodes);
+    el.replaceWith(tip);
   });
+  all("#guide .club-category").forEach((el) =>
+    fold(el, Array.from(el.querySelectorAll("h4"), text).join(" · ")),
+  );
   ["outing-satelit", "outing-bandar"].forEach((id) => {
     const area = document.getElementById(id);
     fold(area, Array.from(area.querySelectorAll("h4"), text).join(" · "));
@@ -233,14 +243,20 @@
     place: i,
   })).filter(r => !window.PMS_CMS?.hidden(r.title) && !window.PMS_CMS?.hidden(places[r.place][0]));
   const selector =
-    "#guide .guide-block,#guide .club-card,#life .article,#life .outing-place,#life .outing-feature,#about .article,#about .guide-block";
+    "#guide .guide-block,#guide .tip-fold:not(.check-group),#guide .faq-item,#guide .club-card,#life .article,#life .outing-place,#life .outing-feature,#about .article,#about .guide-block";
   all(selector).forEach((el) => {
     if(el.hidden || el.closest('[hidden]')) return;
-    const heading = el.querySelector("h2,h3,h4");
+    const heading = el.querySelector("h2,h3,h4") || el.querySelector("summary");
     if (!heading) return;
+    // Folded tips and FAQs have their own entries, so results open the answer itself.
+    // Work on the text only: cloning the element would download its lazy photos.
+    const own = Array.from(
+      el.querySelectorAll(".tip-fold:not(.check-group),.faq-item"),
+      text,
+    ).reduce((all, part) => all.replace(part, ""), text(el));
     records.push({
       title: text(heading),
-      body: text(el),
+      body: own,
       page: el.closest(".page").id,
       target: ensureId(el),
     });

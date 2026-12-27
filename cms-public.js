@@ -319,7 +319,8 @@
         wrapper.innerHTML = photo(imgURL(p.media_id), text(p.title));
         block.append(wrapper);
       }
-      const interactive=target.querySelector('a,input,button,details,select,textarea,[data-read-target]');
+      // .tip-fold only folds plain text, so it must not block an administrator's replacement.
+      const interactive=target.querySelector('a,input,button,details:not(.tip-fold),select,textarea,[data-read-target]');
       if (p.replace && !interactive && leafSlots.has(p.slot) && !backups.has(p.slot)) {
         backups.set(p.slot, [...target.childNodes]);
         target.replaceChildren(block);
