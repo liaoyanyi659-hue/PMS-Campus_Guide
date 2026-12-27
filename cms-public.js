@@ -26,7 +26,11 @@
       s
         .replace("男生宿舍：Block 1–5。女生宿舍：Block A–E。", "男生宿舍：Block A–E。女生宿舍：Block 1–5。")
         .replace("Male hostels: Blocks 1–5. Female hostels: Blocks A–E.", "Male hostels: Blocks A–E. Female hostels: Blocks 1–5.")
-        .replace("Asrama lelaki: Blok 1–5. Asrama perempuan: Blok A–E.", "Asrama lelaki: Blok A–E. Asrama perempuan: Blok 1–5.");
+        .replace("Asrama lelaki: Blok 1–5. Asrama perempuan: Blok A–E.", "Asrama lelaki: Blok A–E. Asrama perempuan: Blok 1–5.")
+        .replace("in the Block 1 / Block 2 area and one in the Block 3 / Block 4 area", "in the Block A / Block B area and one in the Block C / Block D area")
+        .replace("di kawasan Blok 1 / Blok 2 dan satu di kawasan Blok 3 / Blok 4", "di kawasan Blok A / Blok B dan satu di kawasan Blok C / Blok D")
+        .replace("Water dispensers in the hostels", "Water dispensers in the male hostels")
+        .replace("Dispenser air di asrama Terdapat", "Dispenser air di asrama lelaki Terdapat");
   let data = { records: [], hidden_places: [] };
   const managed = new Map(),
     hidden = new Set();
@@ -309,7 +313,7 @@
       if (!target) continue;
       const native=nativePages[r.record_key];
       // Default imported text is a summary of the original section, not a replacement template.
-      if(native && !p.media_id && ['en','ms','zh'].every(l=>p.title?.[l]===native.title?.[l]) && [native.legacy?.en,native.legacy?.ms,native.legacy?.zh,native.current?.en,native.current?.ms,native.current?.zh,native.corrected?.en,native.corrected?.ms,native.corrected?.zh].filter(Boolean).includes(text(p.body)))continue;
+      if(native && !p.media_id && ['en','ms','zh'].every(l=>p.title?.[l]===native.title?.[l]) && [native.legacy?.en,native.legacy?.ms,native.legacy?.zh,native.current?.en,native.current?.ms,native.current?.zh,native.corrected?.en,native.corrected?.ms,native.corrected?.zh].filter(Boolean).some(t=>t===text(p.body)||t===hostels(text(p.body))))continue;
       const block = document.createElement("article");
       block.className = "article cms-content-block";
       block.dataset.cmsBlock = String(r.id);
@@ -371,5 +375,5 @@
   }
   retry.onclick=load;
   const nativeController=new AbortController(),nativeTimer=setTimeout(()=>nativeController.abort(),5000);
-  fetch('cms-native.json?v=1.26',{credentials:'omit',signal:nativeController.signal}).then(r=>r.json()).then(r=>nativePages=r).catch(()=>{}).finally(()=>{clearTimeout(nativeTimer);load();});
+  fetch('cms-native.json?v=1.27',{credentials:'omit',signal:nativeController.signal}).then(r=>r.json()).then(r=>nativePages=r).catch(()=>{}).finally(()=>{clearTimeout(nativeTimer);load();});
 })();

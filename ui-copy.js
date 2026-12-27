@@ -3026,14 +3026,14 @@ window.PMS_UI_COPY = [
     "每个插座位置只有一个插口；房间设有双开门大衣橱。"
   ],
   [
-    "Water dispensers in the hostels",
-    "Dispenser air di asrama",
-    "宿舍饮水机"
+    "Water dispensers in the male hostels",
+    "Dispenser air di asrama lelaki",
+    "男生宿舍饮水机"
   ],
   [
-    "There is one water dispenser in the Block 1 / Block 2 area and one in the Block 3 / Block 4 area.",
-    "Terdapat satu dispenser air di kawasan Blok 1 / Blok 2 dan satu di kawasan Blok 3 / Blok 4.",
-    "Block 1／Block 2 区域与 Block 3／Block 4 区域各有一台饮水机。"
+    "There is one water dispenser in the Block A / Block B area and one in the Block C / Block D area.",
+    "Terdapat satu dispenser air di kawasan Blok A / Blok B dan satu di kawasan Blok C / Blok D.",
+    "Block A／Block B 区域与 Block C／Block D 区域各有一台饮水机。"
   ],
   [
     "Floors & drying areas",
