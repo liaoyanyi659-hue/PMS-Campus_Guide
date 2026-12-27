@@ -111,6 +111,13 @@ function hoursMarkup(e) {
     "</dl>"
   );
 }
+// Cards with a known timetable lead with today's status; the rest opens on demand.
+function detailsMarkup(e) {
+  const body = hoursMarkup(e) + sectionsMarkup(e);
+  return e.hours.some(([, time]) => /\d{2}:\d{2}/.test(time))
+    ? `<details class="reading-details"><summary>完整时间与详情</summary>${body}</details>`
+    : body;
+}
 function sectionsMarkup(e) {
   return e.sections.map(([title, body]) => `<h3>${title}</h3>${body}`).join("");
 }

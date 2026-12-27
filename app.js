@@ -456,9 +456,9 @@ setZoom(1);
 document.getElementById("daily-services").innerHTML = lifeEntries
   .map(
     (e) =>
-      `<article class="article"><span class="tag">餐饮 · 购物 · 洗衣</span><h2>${e.name}</h2>${photoMarkup(e.name)}<p>${e.ms}</p><p>${e.desc}</p>${e.name === "Bizz Mall" ? "" : (e.name === "食堂" ? "" : todayMarkup(e.name)) + hoursMarkup(e)}${sectionsMarkup(e)}</article>`,
+      `<article class="article"><span class="tag">餐饮 · 购物 · 洗衣</span><h2>${e.name}</h2>${photoMarkup(e.name)}<p>${e.ms}</p><p>${e.desc}</p>${e.name === "Bizz Mall" ? sectionsMarkup(e) : todayMarkup(e.name) + detailsMarkup(e)}</article>`,
   )
   .join("");
 
 document.getElementById("pool-guide").innerHTML =
-  `<span class="tag">运动与休闲</span><h2>游泳池 · Kolam Renang PMS</h2>${photoMarkup(poolEntry.name)}<p>位于 JPH 旁，按日期及使用人群分时开放。</p>${todayMarkup(poolEntry.name)}${hoursMarkup(poolEntry)}${sectionsMarkup(poolEntry)}<p class="detail-source">来源：泳池现场告示照片 · 2026年10月2日整理。</p>${poolPhotoMarkup()}`;
+  `<span class="tag">运动与休闲</span><h2>游泳池 · Kolam Renang PMS</h2>${photoMarkup(poolEntry.name)}<p>位于 JPH 旁，按日期及使用人群分时开放。</p>${todayMarkup(poolEntry.name)}${detailsMarkup(poolEntry)}<p class="detail-source">来源：泳池现场告示照片 · 2026年10月2日整理。</p>${poolPhotoMarkup()}`;

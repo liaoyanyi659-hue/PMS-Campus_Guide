@@ -104,30 +104,61 @@
   today.id = "today-pms";
   today.className = "plus-card";
   today.setAttribute("data-ui-copy", "");
-  $("#explore .intro")?.after(today);
+  // Finding a place is the main task here, so search and quick access come first.
+  $("#explore .map-tools")?.after(today);
   let updates = [],
     updateError = false;
   function drawToday() {
     const date = klClock().date;
-    const open = places.filter(
-      (p) => matchesPlace(p, "") && todaySchedule(p[0]).state === "open",
+    const minutes = (v) => Number(v.slice(0, 2)) * 60 + Number(v.slice(3));
+    const listed = places
+      .filter((p) => matchesPlace(p, ""))
+      .map((p) => ({ p, t: todaySchedule(p[0]) }));
+    // Sessions with a label are limited to a group (e.g. pool), so they go last.
+    const open = listed
+      .filter(({ t }) => t.state === "open")
+      .map(({ p, t }) => ({
+        p,
+        slot: t.slots.find(
+          (v) => t.clock.minutes >= minutes(v.a) && t.clock.minutes < minutes(v.b),
+        ),
+      }))
+      .sort(
+        (x, y) =>
+          !!x.slot?.label - !!y.slot?.label ||
+          minutes(x.slot?.b || "23:59") - minutes(y.slot?.b || "23:59"),
+      );
+    // Departments and offices never had a timetable; only count places that do.
+    const unknown = listed.filter(
+      ({ p, t }) =>
+        t.state === "unknown" &&
+        lifeByName.get(p[0])?.hours?.some((h) => /\d{2}:\d{2}/.test(h[1])),
     );
-    const unknown = places.filter(
-      (p) => matchesPlace(p, "") && todaySchedule(p[0]).state === "unknown",
-    ).length;
-    today.innerHTML = `<div class="today-heading"><h2>${L("Today at PMS", "Hari Ini di PMS", "Hari Ini di PMS")}</h2><small class="today-date">${esc(date)} · MYT</small></div><div class="plus-grid"><div class="today-panel today-schedule"><span class="service-icon" aria-hidden="true">◷</span><h3>${L("Open by timetable", "Dibuka mengikut jadual", "按时间表开放")}</h3><div class="today-stats"><div><strong>${open.length}</strong><span>${L("places", "tempat", "个地点")}</span></div><div><strong>${unknown}</strong><span>${L("unconfirmed", "belum disahkan", "时间待确认")}</span></div></div>${
-      open.length
+    const name = (p) => esc(window.PMS_CMS?.title(p[0]) || tr(p[0]));
+    const button = (p, detail) =>
+      `<li><button class="soft-button" data-today-place="${esc(p[0])}"><span>${name(p)}</span><small>${detail}</small></button></li>`;
+    const shown = open.slice(0, 6);
+    today.innerHTML = `<div class="today-heading"><h2>${L("Today at PMS", "Hari Ini di PMS", "今天的 PMS")}</h2><small class="today-date">${esc(date)} · MYT</small></div><div class="plus-grid"><div class="today-panel today-schedule"><span class="service-icon" aria-hidden="true">◷</span><h3>${L("Open by timetable", "Dibuka mengikut jadual", "按时间表开放")} · ${open.length}</h3>${
+      open.length || unknown.length
         ? "<ul>" +
-          open
-            .slice(0, 5)
-            .map(
-              (p) =>
-                `<li><button class="soft-button" data-today-place="${esc(p[0])}">${esc(tr(p[0]))}</button></li>`,
+          shown
+            .map(({ p, slot }) =>
+              button(
+                p,
+                slot
+                  ? `${L("until", "hingga", "至")} ${slot.b}${slot.label ? " · " + tr(slot.label) : ""}`
+                  : "",
+              ),
+            )
+            .join("") +
+          unknown
+            .map(({ p }) =>
+              button(p, L("Hours unconfirmed today", "Waktu hari ini belum disahkan", "今日时间待确认")),
             )
             .join("") +
           "</ul>"
-        : `<p>${L("No open places confirmed.", "Tiada tempat dibuka yang disahkan.", "暂无已确认的开放地点。")}</p>`
-    }<small>${L("Timetables are not live availability.", "Jadual bukan status masa nyata.", "时间表不等于实时营业状态。")}</small></div><div class="today-panel"><span class="service-icon" aria-hidden="true">▤</span><h3>${L("Today’s updates & events", "Info & aktiviti hari ini", "今日资讯与活动")}</h3>${
+        : `<p>${L("Nothing is scheduled to be open right now.", "Tiada tempat dijadualkan buka sekarang.", "按时间表，目前没有开放的地点。")}</p>`
+    }<a class="today-link" href="#open-now">${open.length > shown.length ? L(`${open.length - shown.length} more open · all hours`, `${open.length - shown.length} lagi dibuka · semua waktu`, `还有 ${open.length - shown.length} 个开放 · 查看全部时间`) : L("See all opening hours", "Lihat semua waktu", "查看全部开放时间")} <span aria-hidden="true">→</span></a><small>${L("Timetables are not live availability.", "Jadual bukan status masa nyata.", "时间表不等于实时营业状态。")}</small></div><div class="today-panel"><span class="service-icon" aria-hidden="true">▤</span><h3>${L("Today’s updates & events", "Info & aktiviti hari ini", "今日资讯与活动")}</h3>${
       updateError
         ? `<p>${L("Updates unavailable. Open Campus Updates to retry.", "Info tidak dapat dimuatkan. Cuba di Info Kampus.", "资讯暂时无法读取，请到校园资讯页面重试。")}</p>`
         : updates.length

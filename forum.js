@@ -131,7 +131,7 @@
         result = JSON.parse(raw);
       } catch (_) {
         throw new Error(
-          "后台没有返回正确资料，请检查 campus-api 文件是否安装完成。",
+          "论坛服务暂时异常，请稍后重试。",
         );
       }
       if (!res.ok || !result.ok) {
@@ -146,7 +146,7 @@
     } catch (e) {
       if (e.name === "AbortError") throw new Error("连接超时，请稍后重试。");
       if (e instanceof TypeError)
-        throw new Error("暂时连不到论坛，请检查网络、后台地址或跨域配置。");
+        throw new Error("暂时连不到论坛，请检查网络后重试。");
       throw e;
     } finally {
       clearTimeout(timer);
@@ -233,7 +233,7 @@
       connection(e.message, true);
       if (!append)
         $("#feed").innerHTML =
-          '<div class="empty"><h3>暂时无法读取帖子</h3><p>如果是第一次安装，请先完成 Hostinger 后台配置。</p><button data-action="refresh">重新连接</button></div>';
+          '<div class="empty"><h3>暂时无法读取帖子</h3><p>请稍后再试，也可以先浏览校园指南。</p><button data-action="refresh">重新连接</button></div>';
       throw e;
     }
   }

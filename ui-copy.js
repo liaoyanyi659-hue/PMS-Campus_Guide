@@ -1,4 +1,5 @@
 window.PMS_UI_COPY = [
+["Full hours & details", "Waktu penuh & butiran", "完整时间与详情"],
 ["Open full photo", "Buka foto penuh", "打开完整照片"],
 ["Submit for review", "Hantar untuk semakan", "提交审核"],
 ["Save and resubmit", "Simpan dan hantar semula", "保存并重新提交审核"],
@@ -3819,9 +3820,9 @@ window.PMS_UI_COPY = [
     "退出登录"
   ],
   [
-    "Invalid server response. Check the campus-api installation.",
-    "Respons pelayan tidak sah. Semak pemasangan campus-api.",
-    "后台没有返回正确资料，请检查 campus-api 文件是否安装完成。"
+    "The forum is having trouble right now. Please try again later.",
+    "Forum menghadapi masalah sekarang. Sila cuba sebentar lagi.",
+    "论坛服务暂时异常，请稍后重试。"
   ],
   [
     "Action failed. Please try again.",
@@ -3834,9 +3835,9 @@ window.PMS_UI_COPY = [
     "连接超时，请稍后重试。"
   ],
   [
-    "Cannot connect. Check your network, API address or cross-origin settings.",
-    "Tidak dapat menyambung. Semak rangkaian, alamat API atau tetapan rentas asal.",
-    "暂时连不到论坛，请检查网络、后台地址或跨域配置。"
+    "Can't reach the forum right now. Check your connection and try again.",
+    "Forum tidak dapat dihubungi sekarang. Semak sambungan anda dan cuba lagi.",
+    "暂时连不到论坛，请检查网络后重试。"
   ],
   [
     "Join the campus community",
@@ -3934,9 +3935,9 @@ window.PMS_UI_COPY = [
     "暂时无法读取帖子"
   ],
   [
-    "For a new installation, complete the Hostinger backend setup first.",
-    "Untuk pemasangan baharu, lengkapkan tetapan pelayan Hostinger dahulu.",
-    "如果是第一次安装，请先完成 Hostinger 后台配置。"
+    "Please try again later. You can still browse the campus guide.",
+    "Sila cuba sebentar lagi. Panduan kampus masih boleh dibaca.",
+    "请稍后再试，也可以先浏览校园指南。"
   ],
   [
     "Reconnect",

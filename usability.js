@@ -50,7 +50,7 @@
                   .join("") +
                 "</div>"
               : ""
-          }${name === "游泳池" ? "<p>" + t.note + "</p>" : ""}<small>资料更新：${dateFor(name)}</small></article>`;
+          }<small>资料更新：${dateFor(name)}</small></article>`;
         })
         .join("") +
       '</div><p class="detail-source">马来西亚时间 · ' +

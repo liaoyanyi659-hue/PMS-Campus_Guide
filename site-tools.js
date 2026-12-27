@@ -87,11 +87,16 @@
     "<summary>资料来源怎么看？</summary><p>校方资料：依据链接中的校方资料整理，最新安排请查看原页面。学长姐分享：同学的经验或建议，不代表校方规定。待确认：资料尚未补齐，不表示设施没有开放。</p>";
   $("#guide .intro").after(sourceHelp);
   // Keep the primary reminder visible; fold long supporting material.
-  function fold(el) {
+  function fold(el, label = "展开详细说明") {
     if (!el) return;
-    const children = Array.from(el.children);
-    const heading = children.find((n) => /^H[234]$/.test(n.tagName));
+    const heading = Array.from(el.children).find((n) =>
+      /^H[234]$/.test(n.tagName),
+    );
     if (!heading) return;
+    // Anything above the heading (e.g. an area number) stays where it is.
+    const children = Array.from(el.children).slice(
+      Array.from(el.children).indexOf(heading),
+    );
     const lead = children.find(
       (n) => n.tagName === "P" && !n.classList.contains("detail-source"),
     );
@@ -103,7 +108,7 @@
     const details = document.createElement("details");
     details.className = "reading-details";
     const summary = document.createElement("summary");
-    summary.textContent = "展开详细说明";
+    summary.textContent = label;
     details.append(summary);
     content.forEach((n) => details.append(n));
     el.append(details);
@@ -116,6 +121,19 @@
   ].forEach((id) => fold(document.getElementById(id)));
   all("#hostel-living .hostel-tips article").forEach((el, i) => {
     if (i > 0) fold(el);
+  });
+  ["outing-satelit", "outing-bandar"].forEach((id) => {
+    const area = document.getElementById(id);
+    fold(area, Array.from(area.querySelectorAll("h4"), text).join(" · "));
+    // Load the Google map only when the area is opened, never on the home page.
+    area.querySelector(".reading-details").addEventListener(
+      "toggle",
+      () => {
+        const map = area.querySelector("iframe[data-src]");
+        map.src = map.dataset.src;
+      },
+      { once: true },
+    );
   });
   // Consolidate repeated vehicle/parking instructions into the main guide.
   const transport = $("#outing-transport");

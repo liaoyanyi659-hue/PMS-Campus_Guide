@@ -255,7 +255,7 @@
           const m = managed.get(e.name),
             v = lifeByName.get(e.name) || e;
           const title=m ? text(m.title) : e.name;
-          return `<article class="article"><span class="tag">餐饮 · 购物 · 洗衣</span><h2>${esc(title)}</h2>${photoMarkup(e.name)}${v.ms===esc(title)?'':`<p>${v.ms}</p>`}<p>${v.desc}</p>${todayMarkup(e.name)}${hoursMarkup(v)}${sectionsMarkup(v)}</article>`;
+          return `<article class="article"><span class="tag">餐饮 · 购物 · 洗衣</span><h2>${esc(title)}</h2>${photoMarkup(e.name)}${v.ms===esc(title)?'':`<p>${v.ms}</p>`}<p>${v.desc}</p>${todayMarkup(e.name)}${detailsMarkup(v)}</article>`;
         })
         .join("");
     const laundry=document.getElementById('laundry-services');
@@ -265,7 +265,7 @@
     if (pool) pool.hidden = hidden.has(poolEntry.name);
     if (pool && p) {
       const v = lifeByName.get(poolEntry.name);
-      pool.innerHTML = `<h2>${esc(text(p.title))}</h2>${photoMarkup(poolEntry.name)}<p>${esc(text(p.body))}</p>${todayMarkup(poolEntry.name)}${hoursMarkup(v)}${sectionsMarkup(v)}${poolPhotoMarkup()}`;
+      pool.innerHTML = `<h2>${esc(text(p.title))}</h2>${photoMarkup(poolEntry.name)}<p>${esc(text(p.body))}</p>${todayMarkup(poolEntry.name)}${detailsMarkup(v)}${poolPhotoMarkup()}`;
     }
     for (const key of ["report-place"]) {
       const select = document.getElementById(key);
