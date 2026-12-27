@@ -242,6 +242,29 @@
       admin = state.user?.role === "admin";
     return `<article class="comment"><div class="post-meta"><strong><span data-no-translate>${esc(c.nickname)}</span></strong><span><time data-date="${esc(c.created_at)}">${esc(date(c.created_at))}</time></span></div><p><span data-no-translate>${esc(c.body)}</span></p><div class="comment-actions">${own || admin ? `<button class="quiet" data-action="delete-comment" data-id="${Number(c.id)}">删除</button>` : ""}<button class="quiet" data-action="report-comment" data-id="${Number(c.id)}">举报</button></div></article>`;
   }
+  // Unsent text stays in this browser tab, so closing a window or logging in does not lose it.
+  const draftKey = "pms-forum-draft";
+  function drafts() {
+    try {
+      return JSON.parse(sessionStorage.getItem(draftKey)) || {};
+    } catch (_) {
+      return {};
+    }
+  }
+  function saveDraft(changes) {
+    const next = { ...drafts(), ...changes };
+    if (state.user) next.user = Number(state.user.id);
+    try {
+      sessionStorage.setItem(draftKey, JSON.stringify(next));
+    } catch (_) {}
+  }
+  function checkDraftOwner() {
+    const saved = drafts();
+    if (state.user && saved.user && saved.user !== Number(state.user.id)) {
+      sessionStorage.removeItem(draftKey);
+      state.composing = null;
+    }
+  }
   let postRequest = 0;
   async function openPost(id, appendComments = false) {
     const request = ++postRequest;
@@ -250,10 +273,18 @@
       $("#post-detail").textContent = "正在读取…";
       $("#comments").textContent = "";
       $("#comments-more").hidden = true;
+      $("#comment-form").hidden = true;
       openDialog("#post-dialog");
     }
     const after = appendComments ? state.current.lastComment : 0;
-    const r = await api("post", { params: { id, after } });
+    let r;
+    try {
+      r = await api("post", { params: { id, after } });
+    } catch (e) {
+      if (request === postRequest && !appendComments)
+        $("#post-detail").textContent = e.message;
+      throw e;
+    }
     if (request !== postRequest) return;
     state.current = { ...r.post, lastComment: after };
     if (state.posts.has(Number(id))) state.posts.set(Number(id), r.post);
@@ -277,6 +308,8 @@
       state.current.lastComment = Number(r.comments.at(-1).id);
     $("#comments-more").hidden = !r.comments_more;
     $("#comment-form").hidden = r.post.status !== "published";
+    if (!appendComments)
+      $("#comment-text").value = drafts().comments?.[Number(id)] || "";
   }
   function clearPreviews() {
     state.previews.forEach(URL.revokeObjectURL);
@@ -286,10 +319,26 @@
   function compose(edit = null) {
     if (!needUser()) return;
     state.editing = edit;
-    $("#compose-form").reset();
-    $("#compose-form").elements.is_anonymous.checked = !!edit?.is_anonymous;
-    $("#compose-form").elements.is_anonymous.disabled = !!edit;
-    clearPreviews();
+    const form = $("#compose-form");
+    // A new post that was closed without sending is still in the form, photos included.
+    const unsent = !edit && state.composing === "new";
+    if (!unsent) {
+      form.reset();
+      clearPreviews();
+      if (!edit)
+        for (const [name, value] of Object.entries(drafts().post || {})) {
+          const field = form.elements[name];
+          if (!field) continue;
+          if (field.type === "checkbox") field.checked = !!value;
+          else field.value = value;
+        }
+    }
+    state.composing = edit ? "edit" : "new";
+    if (edit) form.elements.is_anonymous.checked = !!edit.is_anonymous;
+    form.elements.is_anonymous.disabled = !!edit;
+    $("#photos").disabled = state.imagesReady === false;
+    if (unsent && $("#photos").files.length)
+      $("#photos").dispatchEvent(new Event("change"));
     $("#compose-title").textContent = edit ? "编辑帖子" : "分享校园日常";
     $("#publish-button").textContent = reviewText(edit?'Save and resubmit':'Submit for review');
     $("#photo-input-wrap").hidden = !!edit;
@@ -304,6 +353,10 @@
     }
     syncLost();
     openDialog("#compose-dialog");
+    form.querySelector(".form-error").textContent =
+      !edit && state.imagesReady === false
+        ? "照片暂时无法上传，可以先发布文字。"
+        : "";
   }
   function syncLost() {
     const f = $("#compose-form");
@@ -317,6 +370,30 @@
     if (on && !f.elements.lf_date.value) f.elements.lf_date.value = today;
   }
   $("#compose-form").elements.category.addEventListener("change", syncLost);
+  $("#compose-form").addEventListener("input", (e) => {
+    if (state.editing) return;
+    const f = e.currentTarget.elements;
+    saveDraft({
+      post: {
+        category: f.category.value,
+        title: f.title.value,
+        body: f.body.value,
+        is_anonymous: f.is_anonymous.checked,
+        lf_kind: f.lf_kind.value,
+        lf_location: f.lf_location.value,
+        lf_date: f.lf_date.value,
+      },
+    });
+  });
+  function saveComment(text) {
+    if (!state.current) return;
+    saveDraft({
+      comments: { ...drafts().comments, [Number(state.current.id)]: text },
+    });
+  }
+  $("#comment-text").addEventListener("input", (e) =>
+    saveComment(e.target.value),
+  );
   async function compress(file) {
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type))
       throw new Error("只支持 JPG、PNG、WebP 照片。");
@@ -372,6 +449,7 @@
       const r = await api(state.authMode, { method: "POST", data });
       setToken(r.token);
       state.user = r.user;
+      checkDraftOwner();
       updateAccount();
       $("#auth-dialog").close();
       $("#auth-form").reset();
@@ -386,15 +464,15 @@
     submit(e.currentTarget, async () => {
       const form = e.currentTarget;
       const health=await api('health');
-      if(health.forum_review!==true)throw Error(reviewText('Forum review upgrade is required. Ask the administrator to install migration 10.'));
+      if(health.forum_review!==true)throw Error("暂时无法投稿，请稍后再试。你写的内容会保留。");
       const wasEditing=!!state.editing;
       let id;
       if (form.elements.category.value === "lost_found") {
-        if (!health.campus_services) throw new Error("请先完成校园服务后台升级。");
+        if (!health.campus_services) throw new Error("失物招领暂时无法投稿，请稍后再试。你写的内容会保留。");
       }
       if (!state.editing && form.elements.is_anonymous.checked) {
         if (health.anonymous_posts !== true)
-          throw new Error("匿名投稿功能尚未在服务器启用，请先完成后端升级。");
+          throw new Error("暂时无法匿名投稿。取消勾选匿名后仍可发布。");
       }
       if (state.editing) {
         const data = Object.fromEntries(new FormData(form));
@@ -410,6 +488,9 @@
           data.append("photos[]", await compress(file), "photo-" + i + ".jpg");
         const r = await api("create_post", { method: "POST", data });
         id = r.id;
+        saveDraft({ post: null });
+        form.reset();
+        state.composing = null;
       }
       $("#compose-dialog").close();
       clearPreviews();
@@ -439,6 +520,10 @@
   });
   $("#comment-form").addEventListener("submit", (e) => {
     e.preventDefault();
+    if (!state.user && state.current) {
+      saveComment($("#comment-text").value);
+      saveDraft({ returnTo: Number(state.current.id) });
+    }
     if (!needUser()) return;
     submit(e.currentTarget, async () => {
       if (!state.current) throw new Error("请重新打开帖子。");
@@ -447,6 +532,7 @@
         data: { post_id: state.current.id, body: $("#comment-text").value },
       });
       $("#comment-text").value = "";
+      saveComment("");
       await openPost(state.current.id);
       renderFeed();
     });
@@ -593,6 +679,8 @@
         } finally {
           setToken("");
           state.user = null;
+          state.composing = null;
+          sessionStorage.removeItem(draftKey);
           updateAccount();
           document.querySelectorAll("dialog[open]").forEach((d) => d.close());
           await loadFeed();
@@ -695,8 +783,7 @@
     updateAccount();
     try {
       const health = await api("health", { publicRequest: true });
-      if (!health.images_ready)
-        toast("文字功能可用；照片上传需要开启 GD 扩展。");
+      state.imagesReady = !!health.images_ready;
       if (state.token) {
         try {
           const r = await api("me");
@@ -709,8 +796,13 @@
         }
       }
       await loadFeed();
+      checkDraftOwner();
       const target = new URL(location.href).searchParams.get("post");
-      if (target && /^\d+$/.test(target)) await openPost(Number(target));
+      const back = state.user && drafts().returnTo;
+      if (back) saveDraft({ returnTo: null });
+      const post = target && /^\d+$/.test(target) ? Number(target) : back;
+      // A removed post must not make the whole forum look unavailable.
+      if (post) await openPost(post).catch(() => {});
     } catch (e) {
       connection(e.message, true);
       $("#feed").innerHTML =

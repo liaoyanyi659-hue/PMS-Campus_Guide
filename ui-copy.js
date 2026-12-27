@@ -1,4 +1,8 @@
 window.PMS_UI_COPY = [
+["Photos can’t be uploaded right now. You can still post text.", "Foto tidak dapat dimuat naik buat masa ini. Anda masih boleh hantar teks.", "照片暂时无法上传，可以先发布文字。"],
+["Posting is not available right now. Please try again later. Your text is kept.", "Hantaran tidak tersedia buat masa ini. Sila cuba lagi nanti. Teks anda disimpan.", "暂时无法投稿，请稍后再试。你写的内容会保留。"],
+["Lost & Found posts are not available right now. Please try again later. Your text is kept.", "Hantaran Lost & Found tidak tersedia buat masa ini. Sila cuba lagi nanti. Teks anda disimpan.", "失物招领暂时无法投稿，请稍后再试。你写的内容会保留。"],
+["Anonymous posting is not available right now. Untick it to post with your nickname.", "Hantaran tanpa nama tidak tersedia buat masa ini. Nyahtanda pilihan itu untuk hantar dengan nama samaran anda.", "暂时无法匿名投稿。取消勾选匿名后仍可发布。"],
 ["Plan", "Pelan", "平面图"],
 ["Satellite", "Satelit", "卫星图"],
 ["Past year papers", "Kertas soalan tahun lepas", "历年考题 · Past Year Papers"],

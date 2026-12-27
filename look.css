@@ -104,6 +104,11 @@ textarea {
   color: var(--ink);
   box-shadow: none;
 }
+:where(input:not([type="button"], [type="submit"])),
+select,
+textarea {
+  font-weight: 400;
+}
 input::placeholder,
 textarea::placeholder {
   color: #66756b;

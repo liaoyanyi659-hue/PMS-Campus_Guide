@@ -24,7 +24,7 @@
  }
  const destination=()=>{const v=new URL(location.href).searchParams.get('next');return ['index.html','community.html','campus.html','admin.html','profile.html','complaints.html'].includes(v)?v:'profile.html';};
  function loginLink(){const name=location.pathname.split('/').pop();return 'login.html?next='+encodeURIComponent(['index.html','community.html','campus.html','admin.html','profile.html','complaints.html'].includes(name)?name:'profile.html');}
- async function logout(){const b=$('#shared-auth');if(b)b.disabled=true;try{await api('logout',{});}catch(e){if(token()){alert(e.message);if(b)b.disabled=false;return;}}sessionStorage.removeItem('pms-forum-token');location.assign('login.html');}
+ async function logout(){const b=$('#shared-auth');if(b)b.disabled=true;try{await api('logout',{});}catch(e){if(token()){alert(e.message);if(b)b.disabled=false;return;}}sessionStorage.removeItem('pms-forum-token');sessionStorage.removeItem('pms-forum-draft');location.assign('login.html');}
  function renderAccount(){
   const controls=$('#shared-account');if(controls)controls.innerHTML=(user?`<a class="profile-link" href="profile.html">${esc(t('profile'))}</a>`:'')+`<button type="button" id="shared-auth">${esc(t(user?'logout':'login'))}</button>`;
   const auth=$('#shared-auth');if(auth)auth.onclick=()=>user?logout():location.assign(loginLink());
