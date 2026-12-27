@@ -186,29 +186,25 @@ body > header.account-header .brand {
   gap: 12px;
 }
 body > header.account-header .logo {
-  flex: 0 0 62px;
-  width: 62px;
-  min-width: 62px;
-  height: 50px;
+  flex: 0 0 42px;
+  width: 42px;
+  min-width: 42px;
+  height: 52px;
   padding: 0;
-  gap: 4px;
-  border-radius: 4px;
-  background: var(--palm);
+  border-radius: 0;
+  background: none;
   box-shadow: none;
 }
-body > header.account-header .logo .logo-word {
-  font: 400 23px/1 var(--title);
-  letter-spacing: 0.02em;
-  color: #fff;
+body > header.account-header .logo-mark {
+  display: block;
+  width: 42px;
+  height: 52px;
+  border-radius: 0;
 }
 body > header.account-header .brand b,
-body > header.account-header .brand-name {
-  font: 600 17px/1.3 var(--text);
-  letter-spacing: 0;
-  color: var(--ink);
-}
+body > header.account-header .brand-name,
 body > header.account-header .brand > span:last-child {
-  font: 600 16px/1.3 var(--text);
+  font: 400 20px/1.2 var(--title);
   letter-spacing: 0;
   color: var(--ink);
 }
@@ -218,7 +214,7 @@ body > header.account-header .brand > span:last-child small {
   color: var(--soft);
 }
 body > header.account-header .brand .institution-name {
-  margin: 4px 0 0;
+  margin: 3px 0 0;
   font: 400 12.5px/1.3 var(--text);
   letter-spacing: 0;
   color: var(--soft);
@@ -282,10 +278,6 @@ body > header.account-header .pms-menu-trigger {
   body > header.account-header {
     grid-template-columns: minmax(0, 1fr) auto;
   }
-  body > header.account-header .brand b,
-  body > header.account-header .brand-name {
-    font-size: 15px;
-  }
   body > header.account-header > .language-control,
   body > header.account-header > select {
     width: 96px;
@@ -307,7 +299,14 @@ body > header.account-header .pms-menu-trigger {
   }
   @media (max-width: 379px) {
     body > header.account-header select {
-      max-width: 104px;
+      max-width: 132px;
+      padding-left: 6px;
+      font-size: 14px;
+    }
+    body > header.account-header .brand b,
+    body > header.account-header .brand-name,
+    body > header.account-header .brand > span:last-child {
+      font-size: 17px;
     }
     body > header.account-header .brand .institution-name {
       font-size: 12px;
@@ -317,9 +316,13 @@ body > header.account-header .pms-menu-trigger {
     body > header.account-header .brand {
       gap: 8px;
     }
-    body > header.account-header .brand b,
-    body > header.account-header .brand-name {
-      font-size: 14px;
+    /* The narrowest phones keep the site name and drop the college line. */
+    body > header.account-header .brand .institution-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
   }
 }
