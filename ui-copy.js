@@ -5672,7 +5672,7 @@ window.PMS_UI_COPY = [
   ["The Islamic Centre in blossom season", "Pusat Islam ketika musim bunga", "花开时的伊斯兰中心"],
   ["Hostels by the lake", "Asrama di tepi tasik", "湖边的宿舍"],
   ["The campus lake by day", "Tasik kampus pada waktu siang", "白天的校园湖"],
-  ["At the Lantai Seni event", "Di acara Lantai Seni", "Lantai Seni 活动现场"],
+  ["Lantai Seni event (ended)", "Acara Lantai Seni (telah berakhir)", "Lantai Seni 活动（已结束）"],
   ["More campus photos", "Lagi foto kampus", "更多校园照片"],
   ["Find your parcel", "Semak bungkusan", "包裹查询"],
   ["Look up your name, order and basket number, then collect at Bizz Mall", "Cari nama, nombor pesanan dan nombor bakul, kemudian ambil di Bizz Mall", "找到名字、订单编号和篮子号，再去 Bizz Mall 领取"],
