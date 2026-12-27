@@ -1888,13 +1888,13 @@ const translations = {
     en: "Each socket point has one outlet; rooms have a large double-door wardrobe.",
     ms: "Setiap tempat soket mempunyai satu outlet; bilik dilengkapi almari besar dua pintu.",
   },
-  宿舍饮水机: {
-    en: "Water dispensers in the hostels",
-    ms: "Dispenser air di asrama",
+  男生宿舍饮水机: {
+    en: "Water dispensers in the male hostels",
+    ms: "Dispenser air di asrama lelaki",
   },
-  "Block 1／Block 2 区域与 Block 3／Block 4 区域各有一台饮水机。": {
-    en: "There is one water dispenser in the Block 1 / Block 2 area and one in the Block 3 / Block 4 area.",
-    ms: "Terdapat satu dispenser air di kawasan Blok 1 / Blok 2 dan satu di kawasan Blok 3 / Blok 4.",
+  "Block A／Block B 区域与 Block C／Block D 区域各有一台饮水机。": {
+    en: "There is one water dispenser in the Block A / Block B area and one in the Block C / Block D area.",
+    ms: "Terdapat satu dispenser air di kawasan Blok A / Blok B dan satu di kawasan Blok C / Blok D.",
   },
   楼层与晾衣区: { en: "Floors & drying areas", ms: "Aras & tempat jemuran" },
   "宿舍楼层为 G 楼至 4 楼。G 楼的晾衣区在左右两侧的中间位置；1–4 楼的晾衣区在门口就能看到。":
