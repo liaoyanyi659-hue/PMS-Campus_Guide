@@ -284,14 +284,6 @@ setInterval(
   60000,
 );
 
-document.querySelectorAll("[data-quick]").forEach(
-  (b) =>
-    (b.onclick = () => {
-      $("clear-search").click();
-      selectPlace(places.findIndex((p) => p[0] === b.dataset.quick));
-      $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
-    }),
-);
 document
   .querySelector(".campus-image")
   .addEventListener("load", () => render());

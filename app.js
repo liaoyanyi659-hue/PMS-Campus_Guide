@@ -443,8 +443,19 @@ document.querySelectorAll("[data-page]").forEach(
     }),
 );
 function setZoom(n) {
+  const viewport = document.getElementById("mapviewport"),
+    canvas = document.getElementById("canvas"),
+    // Zoom around the middle of what is showing.
+    x = (viewport.scrollLeft + viewport.clientWidth / 2) / canvas.clientWidth,
+    y = (viewport.scrollTop + viewport.clientHeight / 2) / canvas.clientHeight;
   zoom = Math.min(2.5, Math.max(1, n));
-  document.getElementById("canvas").style.width = `${zoom * 100}%`;
+  canvas.style.width = `${zoom * 100}%`;
+  if (x && y)
+    viewport.scrollTo({
+      left: x * canvas.clientWidth - viewport.clientWidth / 2,
+      top: y * canvas.clientHeight - viewport.clientHeight / 2,
+      behavior: "instant",
+    });
   document.getElementById("minus").disabled = zoom === 1;
   document.getElementById("plus").disabled = zoom === 2.5;
   render();
