@@ -1,9 +1,10 @@
 const $ = (id) => document.getElementById(id);
 $("place-search").addEventListener("input", (e) => {
   searchQuery = e.target.value;
+  if (searchQuery.trim()) $("all-places").open = true;
   render();
 });
-$("clear-search").onclick = () => {
+$("clear-search").onclick = (e) => {
   searchQuery = "";
   filter = "all";
   $("place-search").value = "";
@@ -13,7 +14,8 @@ $("clear-search").onclick = () => {
     b.setAttribute("aria-pressed", String(active));
   });
   render();
-  $("place-search").focus();
+  // Other buttons also call this; only a real tap should bring up the keyboard.
+  if (e.isTrusted) $("place-search").focus();
 };
 const checklistGroups = [
   [

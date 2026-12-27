@@ -268,7 +268,7 @@ const parcelEntry = {
   sections: [],
 };
 lifeByName.set(parcelEntry.name, parcelEntry);
-let selected = 0,
+let selected = places.findIndex((p) => p[0] === "食堂"),
   filter = "all",
   zoom = 1,
   searchQuery = "";
@@ -330,14 +330,18 @@ function photoMarkup(name) {
 const operating = "https://tbm2.my.canva.site/pmsoperating";
 const parcel =
   "https://datastudio.google.com/reporting/deb24628-453a-47b0-ab08-ba9ecd11f483/page/cwv3C";
+// Nothing is chosen when the page opens; the place card then stays out of the way on a phone.
+let placeChosen = false;
 function selectPlace(i) {
   selected = i;
+  placeChosen = true;
   render();
   const p = places[i];
   if (p[2] !== null) {
     const viewport = document.getElementById("mapviewport"),
       canvas = document.getElementById("canvas");
-    viewport.scrollTo({
+    // Do not scroll sideways or down when the whole map is already in view.
+    if (zoom > 1) viewport.scrollTo({
       left: canvas.clientWidth * mapPoint(p).x - viewport.clientWidth / 2,
       top: canvas.clientHeight * mapPoint(p).y - viewport.clientHeight / 2,
       behavior: "smooth",
@@ -353,6 +357,11 @@ function render() {
     );
   document.getElementById("search-count").textContent =
     `找到 ${visible.length} 个地点`;
+  const narrowed = filter !== "all" || !!searchQuery.trim();
+  if (visible.length && !visible.some((x) => x.i === selected)) selected = visible[0].i;
+  document
+    .getElementById("detail")
+    .classList.toggle("is-default", !placeChosen && !narrowed);
   renderMapPins(visible);
   document.getElementById("directory").innerHTML = visible
     .map(
@@ -367,10 +376,6 @@ function render() {
     document.getElementById("detail").innerHTML =
       "<h2>没有匹配的地点</h2><p>请修改关键词或清除筛选。</p>";
     return;
-  }
-  if (!visible.some((x) => x.i === selected)) {
-    selected = visible[0].i;
-    return render();
   }
   const p = places[selected],
     sports = selected === 3 || selected === 5,
@@ -452,6 +457,9 @@ document.getElementById("reset").onclick = () => {
 };
 render();
 setZoom(1);
+// The names on the map have their own three languages, and their width depends on the font.
+document.addEventListener("pms-language-change", () => render());
+document.fonts?.ready.then(() => render());
 
 document.getElementById("daily-services").innerHTML = lifeEntries
   .map(

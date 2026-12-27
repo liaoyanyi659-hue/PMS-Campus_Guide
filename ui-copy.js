@@ -2076,9 +2076,9 @@ window.PMS_UI_COPY = [
     "包裹查询 · Pusat Parcel"
   ],
   [
-    "New to PMS? Let’s get to know campus!",
-    "Baru masuk PMS? Jom kenali kampus!",
-    "刚来 PMS？带你认一认校园！"
+    "New to PMS? Let’s get to know campus",
+    "Baru masuk PMS? Jom kenali kampus",
+    "刚来 PMS？带你认一认校园"
   ],
   [
     "Find your classroom, grab a bite or collect a parcel—all your campus essentials here.",
@@ -5659,7 +5659,22 @@ window.PMS_UI_COPY = [
     "A translation is not available yet.",
     "Terjemahan belum tersedia.",
     "A translation is not available yet."
-  ]
+  ],
+  ["The whole campus is in 3D. Take a walk first, then check which paths keep you dry.", "Seluruh kampus ada dalam 3D. Jalan-jalan dahulu, kemudian lihat laluan yang berbumbung.", "整座校园都做成了 3D。先走一遍，再看哪条路有遮雨。"],
+  ["Open the 3D campus", "Masuk kampus 3D", "进入 3D 校园"],
+  ["See the map", "Lihat peta", "看平面图"],
+  ["PMS campus in the early morning, from the 3D map", "Kampus PMS pada awal pagi, daripada peta 3D", "清晨的 PMS 校园，3D 地图画面"],
+  ["Library, printing, laundry, JTMK", "Perpustakaan, cetak, dobi, JTMK", "图书馆、打印、洗衣、JTMK"],
+  ["Campus lake at dusk", "Tasik kampus waktu senja", "傍晚的校园湖"],
+  ["The Islamic Centre in blossom season", "Pusat Islam ketika musim bunga", "花开时的伊斯兰中心"],
+  ["Hostels by the lake", "Asrama di tepi tasik", "湖边的宿舍"],
+  ["Find your parcel", "Semak bungkusan", "包裹查询"],
+  ["Look up your name, order and basket number, then collect at Bizz Mall", "Cari nama, nombor pesanan dan nombor bakul, kemudian ambil di Bizz Mall", "找到名字、订单编号和篮子号，再去 Bizz Mall 领取"],
+  ["CIDOS learning platform", "Platform pembelajaran CIDOS", "CIDOS 学习平台"],
+  ["Course materials, assignments and deadlines", "Bahan kursus, tugasan dan tarikh akhir", "课程资料、作业要求和截止日期"],
+  ["Google Drive folder", "Folder Google Drive", "Google Drive 资料夹"],
+  ["Found or lost something? Post it on the forum", "Jumpa atau hilang barang? Kongsi di forum", "捡到或丢了东西，来论坛说一声"],
+  ["Campus notices and upcoming events", "Notis kampus dan acara akan datang", "校园通知和近期活动"]
 ];
 
 window.PMS_UI_COPY.push(["Pending club applications","Permohonan kelab belum diluluskan","待审批社团申请"]);

@@ -104,29 +104,47 @@
   today.id = "today-pms";
   today.className = "plus-card";
   today.setAttribute("data-ui-copy", "");
-  // Finding a place is the main task here, so search and quick access come first.
-  $("#explore .map-tools")?.after(today);
-  let updates = [],
-    updateError = false;
+  $("#explore .hero-campus")?.after(today);
+  let updates = [];
+  const tiles = {
+    "Cafe Koi": "open-koi",
+    "Coop Mart": "open-coop",
+    学术区食堂: "open-akademik",
+    食堂: "open-cafeteria",
+  };
+  const notes = {
+    "Cafe Koi": ["South side of the ring building", "Selatan bangunan bulat", "校园中心环形楼，南侧"],
+    "Coop Mart": ["In the hostel area, by the cafeteria", "Kawasan asrama, sebelah kafeteria", "宿舍区内，食堂旁"],
+    学术区食堂: ["Cafe Akademik", "Cafe Akademik", "Cafe Akademik"],
+    食堂: ["DuitNow, TNG or cash", "DuitNow, TNG atau tunai", "DuitNow、TNG、现金"],
+    图书馆: ["Level 1, Bilik Studio UIDM", "Aras 1, Bilik Studio UIDM", "1 楼，Bilik Studio UIDM"],
+    包裹中心: ["Inside Bizz Mall", "Di dalam Bizz Mall", "在 Bizz Mall 里面"],
+    "Café Siber": ["Below the HEP office", "Di bawah pejabat HEP", "学生事务处楼下"],
+  };
+  const minutes = (v) => Number(v.slice(0, 2)) * 60 + Number(v.slice(3));
+  const nextOpening = (name) => {
+    for (let days = 0; days < 7; days++) {
+      const date = new Date(Date.now() + days * 864e5),
+        t = todaySchedule(name, date),
+        slot = t.slots.find((v) => !v.label && (days || minutes(v.a) > t.clock.minutes));
+      if (slot) return { days, date, slot, at: days * 1440 + minutes(slot.a) };
+    }
+    return null;
+  };
   function drawToday() {
-    const day = new Intl.DateTimeFormat({ en: "en-GB", ms: "ms-MY", zh: "zh-CN" }[lang()] || "en-GB", {
-      timeZone: "Asia/Kuala_Lumpur",
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-    }).format(new Date());
-    const minutes = (v) => Number(v.slice(0, 2)) * 60 + Number(v.slice(3));
-    const listed = places
-      .filter((p) => matchesPlace(p, ""))
-      .map((p) => ({ p, t: todaySchedule(p[0]) }));
+    const locale = { en: "en-GB", ms: "ms-MY", zh: "zh-CN" }[lang()] || "en-GB",
+      weekday = (date) =>
+        new Intl.DateTimeFormat(locale, { timeZone: "Asia/Kuala_Lumpur", weekday: "long" }).format(date),
+      now = new Date(),
+      clock = klClock(now).minutes,
+      time = `${String(Math.floor(clock / 60)).padStart(2, "0")}:${String(clock % 60).padStart(2, "0")}`;
+    const listed = places.map((p) => ({ p, t: todaySchedule(p[0]) }));
     // Sessions with a label are limited to a group (e.g. pool), so they go last.
     const open = listed
       .filter(({ t }) => t.state === "open")
       .map(({ p, t }) => ({
         p,
-        slot: t.slots.find(
-          (v) => t.clock.minutes >= minutes(v.a) && t.clock.minutes < minutes(v.b),
-        ),
+        slot: t.slots.find((v) => t.clock.minutes >= minutes(v.a) && t.clock.minutes < minutes(v.b)),
       }))
       .sort(
         (x, y) =>
@@ -139,52 +157,70 @@
         t.state === "unknown" &&
         lifeByName.get(p[0])?.hours?.some((h) => /\d{2}:\d{2}/.test(h[1])),
     );
-    const name = (p) => esc(window.PMS_CMS?.title(p[0]) || tr(p[0]));
-    const button = (p, detail) =>
-      `<li><button class="soft-button" data-today-place="${esc(p[0])}"><span>${name(p)}</span><small>${detail}</small></button></li>`;
-    const shown = open.slice(0, 6);
-    today.innerHTML = `<div class="today-heading"><h2>${L("Today at PMS", "Hari Ini di PMS", "今天的 PMS")}</h2><small class="today-date">${esc(day)}</small></div><div class="plus-grid"><div class="today-panel today-schedule"><h3>${L("Open by timetable", "Dibuka mengikut jadual", "按时间表开放")} <span class="count">${open.length}</span></h3>${
-      open.length || unknown.length
-        ? "<ul>" +
-          shown
-            .map(({ p, slot }) =>
-              button(
-                p,
-                slot
-                  ? `${L("until", "hingga", "至")} ${slot.b}${slot.label ? " · " + tr(slot.label) : ""}`
-                  : "",
-              ),
-            )
-            .join("") +
-          unknown
-            .map(({ p }) =>
-              button(p, L("Hours unconfirmed today", "Waktu hari ini belum disahkan", "今日时间待确认")),
-            )
-            .join("") +
-          "</ul>"
-        : `<p>${L("Nothing is scheduled to be open right now.", "Tiada tempat dijadualkan buka sekarang.", "按时间表，目前没有开放的地点。")}</p>`
-    }<a class="today-link" href="#open-now">${open.length > shown.length ? L(`See all opening hours (${open.length - shown.length} more open)`, `Lihat semua waktu (${open.length - shown.length} lagi dibuka)`, `查看全部开放时间（还有 ${open.length - shown.length} 个开放）`) : L("See all opening hours", "Lihat semua waktu", "查看全部开放时间")}</a><small>${L("Timetables are not live availability.", "Jadual bukan status masa nyata.", "时间表不等于实时营业状态。")}</small></div><div class="today-panel"><h3>${L("Today’s updates & events", "Info & aktiviti hari ini", "今日资讯与活动")}</h3>${
-      updateError
-        ? `<p>${L("Updates unavailable. Open Campus Updates to retry.", "Info tidak dapat dimuatkan. Cuba di Info Kampus.", "资讯暂时无法读取，请到校园资讯页面重试。")}</p>`
-        : updates.length
-          ? updates
-              .slice(0, 3)
-              .map(
-                (u) =>
-                  `<p><a data-user-content href="campus.html?update=${Number(u.id)}">${esc(u.title)}</a></p>`,
-              )
-              .join("")
-          : `<p>${L("No active entries today.", "Tiada maklumat aktif hari ini.", "今日暂无有效资讯。")}</p>`
-    }<a class="today-link" href="campus.html">${L("All campus updates", "Semua info kampus", "全部校园资讯")}</a></div><div class="today-panel"><h3>${L("Lost & Found", "Lost & Found", "失物招领")}</h3><p>${L("Lost something or found an item? Check the community board.", "Barang hilang atau dijumpai? Semak papan komuniti.", "遗失或捡到物品？到社区查看。")}</p><a class="today-link" href="community.html?category=lost_found">${L("Open Lost & Found", "Buka Lost & Found", "打开失物招领")}</a></div></div>`;
+    const name = (p) =>
+      `<span class="place-name">${esc(window.PMS_CMS?.title(p[0]) || tr(p[0]))}</span>${
+        notes[p[0]] ? `<span class="place-note">${L(...notes[p[0]])}</span>` : ""
+      }`;
+    const clockText = (label, value) =>
+      `<span class="place-time"><i>${esc(label)}</i>${value}</span>`;
+    const tile = (p, when) =>
+      `<button type="button" data-today-place="${esc(p[0])}"><img src="photos/scene/${tiles[p[0]]}.webp" width="640" height="690" alt="" loading="lazy" decoding="async">${name(p)}${when}</button>`;
+    const row = (p, when) =>
+      `<li><button type="button" data-today-place="${esc(p[0])}"${notes[p[0]] ? "" : ' class="no-note"'}>${name(p)}${when}</button></li>`;
+    const until = (slot) => clockText(L("until", "hingga", "开到"), slot.b);
+    const pictured = open.filter(({ p }) => tiles[p[0]]),
+      others = open.filter(({ p }) => !tiles[p[0]]).slice(0, 4);
+    let pictures = pictured.map(({ p, slot }) => tile(p, until(slot))).join(""),
+      caption = `${weekday(now)} ${time}`;
+    if (!open.length) {
+      caption += L(". Everything is closed. Opening next:", ". Semua tutup. Buka seterusnya:", "，都关门了。接下来开门的是：");
+      pictures = Object.keys(tiles)
+        .map((key) => ({ p: placeNamed(key), next: nextOpening(key) }))
+        .filter(({ p, next }) => p && next)
+        .sort((x, y) => x.next.at - y.next.at)
+        .map(({ p, next }) =>
+          tile(
+            p,
+            clockText(
+              next.days === 0
+                ? L("today", "hari ini", "今天")
+                : next.days === 1
+                  ? L("tomorrow", "esok", "明天")
+                  : weekday(next.date),
+              next.slot.a,
+            ),
+          ),
+        )
+        .join("");
+    }
+    const rows = !open.length ? "" :
+      others.map(({ p, slot }) => row(p, until(slot))).join("") +
+      unknown
+        .map(({ p }) =>
+          row(
+            p,
+            `<span class="place-unknown">${L("Hours unconfirmed today", "Waktu hari ini belum disahkan", "今日时间待确认")}</span>`,
+          ),
+        )
+        .join("");
+    today.innerHTML = `<div class="today-heading"><h2>${L("Open now", "Buka sekarang", "现在开着")}</h2><p class="today-date">${esc(caption)}</p></div>${
+      pictures ? `<div class="open-tiles">${pictures}</div>` : ""
+    }${rows ? `<ul class="open-rows">${rows}</ul>` : ""}<a class="today-link" href="#open-now">${L("All opening hours", "Semua waktu buka", "全部开放时间")}</a><p class="today-caution">${L("Based on the regular timetable, not live.", "Berdasarkan jadual biasa, bukan status langsung.", "按平时的时间表推算，不是实时状态。")}</p>${
+      updates.length
+        ? `<div class="today-updates"><h3>${L("Today's updates", "Info hari ini", "今日资讯")}</h3>${updates
+            .slice(0, 3)
+            .map((u) => `<p><a data-user-content href="campus.html?update=${Number(u.id)}">${esc(u.title)}</a></p>`)
+            .join("")}</div>`
+        : ""
+    }`;
   }
   today.onclick = (e) => {
     const b = e.target.closest("[data-today-place]");
     if (!b) return;
     const i = places.findIndex((p) => p[0] === b.dataset.todayPlace);
     if (i >= 0) {
-      selected = i;
-      render();
-      $("#detail").scrollIntoView({ behavior: "smooth", block: "center" });
+      selectPlace(i);
+      $("#detail").scrollIntoView({ behavior: "smooth", block: "start" });
       count("place", places[i][0]);
     }
   };
@@ -198,10 +234,8 @@
       });
       drawToday();
     })
-    .catch(() => {
-      updateError = true;
-      drawToday();
-    });
+    // The updates page itself says when it cannot be reached.
+    .catch(() => {});
   drawToday();
   document.addEventListener("pms-cms-updated", drawToday);
   setInterval(drawToday, 60000);
