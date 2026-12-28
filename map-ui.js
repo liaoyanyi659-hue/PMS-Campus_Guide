@@ -6,6 +6,31 @@ function mapPoint(p) {
     y: ((p[3] / 100) * mapCrop.fullH - mapCrop.y) / mapCrop.h,
   };
 }
+// The map and the lake at dusk are the largest pictures on the home page, and both are further down.
+// Fetch each one when the reader is about half a screen away. It waits until the other scripts have
+// filled the page; before that the map sits right under the opening picture.
+document.addEventListener("DOMContentLoaded", () => {
+  const near = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        near.unobserve(target);
+        const img = target.querySelector("img[data-src]");
+        if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src;
+      }
+    },
+    { rootMargin: "500px 0px" },
+  );
+  document
+    .querySelectorAll("#explore img[data-src]")
+    .forEach((img) => near.observe(img.parentElement));
+});
+// A phone gets the lighter map; the sharper one follows when somebody zooms in.
+const mapPicture = document.querySelector('.campus-image[data-view="plan"]');
+function sharpenMap() {
+  mapPicture.sizes = "1682px";
+}
 document.querySelectorAll("[data-map-view]").forEach((b) => {
   b.onclick = () => {
     document.querySelectorAll("[data-map-view]").forEach((x) =>

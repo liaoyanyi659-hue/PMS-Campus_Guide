@@ -112,15 +112,6 @@
     学术区食堂: "open-akademik",
     食堂: "open-cafeteria",
   };
-  const notes = {
-    "Cafe Koi": ["South side of the ring building", "Selatan bangunan bulat", "校园中心环形楼，南侧"],
-    "Coop Mart": ["In the hostel area, by the cafeteria", "Kawasan asrama, sebelah kafeteria", "宿舍区内，食堂旁"],
-    学术区食堂: ["Cafe Akademik", "Cafe Akademik", "Cafe Akademik"],
-    食堂: ["DuitNow, TNG or cash", "DuitNow, TNG atau tunai", "DuitNow、TNG、现金"],
-    图书馆: ["Level 1, Bilik Studio UIDM", "Aras 1, Bilik Studio UIDM", "1 楼，Bilik Studio UIDM"],
-    包裹中心: ["Inside Bizz Mall", "Di dalam Bizz Mall", "在 Bizz Mall 里面"],
-    "Café Siber": ["Below the HEP office", "Di bawah pejabat HEP", "学生事务处楼下"],
-  };
   const minutes = (v) => Number(v.slice(0, 2)) * 60 + Number(v.slice(3));
   const nextOpening = (name) => {
     for (let days = 0; days < 7; days++) {
@@ -142,35 +133,35 @@
     // Sessions with a label are limited to a group (e.g. pool), so they go last.
     const open = listed
       .filter(({ t }) => t.state === "open")
-      .map(({ p, t }) => ({
-        p,
-        slot: t.slots.find((v) => t.clock.minutes >= minutes(v.a) && t.clock.minutes < minutes(v.b)),
-      }))
-      .sort(
-        (x, y) =>
-          !!x.slot?.label - !!y.slot?.label ||
-          minutes(x.slot?.b || "23:59") - minutes(y.slot?.b || "23:59"),
-      );
+      .map(({ p }) => ({ p, ...openingInfo(p[0], now) }))
+      .sort((x, y) => !!x.slot.label - !!y.slot.label || x.left - y.left);
     // Departments and offices never had a timetable; only count places that do.
     const unknown = listed.filter(
       ({ p, t }) =>
         t.state === "unknown" &&
         lifeByName.get(p[0])?.hours?.some((h) => /\d{2}:\d{2}/.test(h[1])),
     );
-    const name = (p) =>
-      `<span class="place-name">${esc(window.PMS_CMS?.title(p[0]) || tr(p[0]))}</span>${
-        notes[p[0]] ? `<span class="place-note">${L(...notes[p[0]])}</span>` : ""
+    const name = (p, slot) => {
+      const note = slot?.label
+        ? window.PMS_UI.translate(slot.label)
+        : placeNotes[p[0]] && L(...placeNotes[p[0]]);
+      return `<span class="place-name">${esc(window.PMS_CMS?.title(p[0]) || tr(p[0]))}</span>${
+        note ? `<span class="place-note">${note}</span>` : ""
       }`;
-    const clockText = (label, value) =>
-      `<span class="place-time"><i>${esc(label)}</i>${value}</span>`;
+    };
+    const clockText = (label, value, kind = "") =>
+      `<span class="place-time${kind}"><i>${esc(label)}</i>${value}</span>`;
     const tile = (p, when) =>
       `<button type="button" data-today-place="${esc(p[0])}"><img src="photos/scene/${tiles[p[0]]}.webp" width="640" height="690" alt="" loading="lazy" decoding="async">${name(p)}${when}</button>`;
-    const row = (p, when) =>
-      `<li><button type="button" data-today-place="${esc(p[0])}"${notes[p[0]] ? "" : ' class="no-note"'}>${name(p)}${when}</button></li>`;
-    const until = (slot) => clockText(L("until", "hingga", "开到"), slot.b);
+    const row = (p, when, slot) =>
+      `<li><button type="button" data-today-place="${esc(p[0])}"${slot?.label || placeNotes[p[0]] ? "" : ' class="no-note"'}>${name(p, slot)}${when}</button></li>`;
+    const until = (slot, left) =>
+      left <= closingSoon
+        ? clockText(L(`closes in ${left} min`, `tutup ${left} minit lagi`, `还有 ${left} 分钟关门`), slot.b, " soon")
+        : clockText(L("until", "hingga", "开到"), slot.b);
     const pictured = open.filter(({ p }) => tiles[p[0]]),
       others = open.filter(({ p }) => !tiles[p[0]]).slice(0, 4);
-    let pictures = pictured.map(({ p, slot }) => tile(p, until(slot))).join(""),
+    let pictures = pictured.map(({ p, slot, left }) => tile(p, until(slot, left))).join(""),
       caption = `${weekday(now)} ${time}`;
     if (!open.length) {
       caption += L(". Everything is closed. Opening next:", ". Semua tutup. Buka seterusnya:", "，都关门了。接下来开门的是：");
@@ -194,7 +185,7 @@
         .join("");
     }
     const rows = !open.length ? "" :
-      others.map(({ p, slot }) => row(p, until(slot))).join("") +
+      others.map(({ p, slot, left }) => row(p, until(slot, left), slot)).join("") +
       unknown
         .map(({ p }) =>
           row(

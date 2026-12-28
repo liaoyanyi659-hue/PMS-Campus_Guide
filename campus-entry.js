@@ -30,7 +30,7 @@
   root.className = "campus-entry";
   root.setAttribute("aria-label", "Campus updates and services");
   const target =
-    document.querySelector("#life .intro") || document.querySelector("#life");
+    document.querySelector("#open-now") || document.querySelector("#life");
   if (target) target.after(root);
   else document.querySelector("main")?.prepend(root);
   function render() {

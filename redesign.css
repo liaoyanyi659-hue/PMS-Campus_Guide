@@ -455,7 +455,7 @@ header > nav button.active {
 }
 .soft-button,
 .guide-action {
-  border-radius: 10px !important;
+  border-radius: 10px;
 }
 .source-badge {
   border-radius: 6px;

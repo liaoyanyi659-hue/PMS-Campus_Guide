@@ -114,6 +114,7 @@
       return {
         clock,
         slots,
+        special: true,
         note: esc(special.note) || note,
         state: on ? "open" : "closed",
         status:
@@ -216,6 +217,28 @@
       d.append(box);
     }
   };
+  // Monday first, with neighbouring days that keep the same hours on one line.
+  function weekRows(week) {
+    const names = {
+        en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        ms: ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"],
+        zh: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
+      }[language()],
+      rows = [];
+    for (const day of [1, 2, 3, 4, 5, 6, 0]) {
+      const last = rows.at(-1);
+      if (last?.time === week[day]) last.to = day;
+      else rows.push({ from: day, to: day, time: week[day] });
+    }
+    return rows.map(({ from, to, time }) => [
+      from === to
+        ? names[from]
+        : rows.length === 1
+          ? { en: "Every day", ms: "Setiap hari", zh: "每天" }[language()]
+          : names[from] + (language() === "zh" ? "至" : "–") + names[to],
+      time,
+    ]);
+  }
   function setRecords() {
     managed.clear();
     window.PMS_KAMSIS_RECORD = data.records.find(r=>r.kind==='place' && r.record_key==='Pejabat Kamsis')?.payload || null;
@@ -241,42 +264,23 @@
           desc: esc(hostels(text(v.body))),
         };
       if (v.schedule !== null)
-        entry.hours = v.schedule.map((day, i) => [
-          ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][i],
-          day.length
-            ? day
-                .map(
-                  (s) =>
-                    s.a + "–" + s.b + (s.label ? " · " + esc(s.label) : ""),
-                )
-                .join(" / ")
-            : "非营业",
-        ]);
+        entry.hours = weekRows(
+          v.schedule.map((day) =>
+            day.length
+              ? day
+                  .map(
+                    (s) =>
+                      s.a + "–" + s.b + (s.label ? " · " + esc(s.label) : ""),
+                  )
+                  .join(" / ")
+              : "非营业",
+          ),
+        );
       if (!entry.hours) entry.hours = [];
       lifeByName.set(r.record_key, entry);
     }
     // Content keys retain original map indices and deep links.
     render();
-    const daily = document.getElementById("daily-services");
-    if (daily)
-      daily.innerHTML = lifeEntries
-        .filter((e) => !hidden.has(e.name) && !["宿舍洗衣服务","Bizz Mall 旁洗衣服务"].includes(e.name))
-        .map((e) => {
-          const m = managed.get(e.name),
-            v = lifeByName.get(e.name) || e;
-          const title=m ? text(m.title) : e.name;
-          return `<article class="article"><span class="tag">餐饮 · 购物 · 洗衣</span><h2>${esc(title)}</h2>${photoMarkup(e.name)}${v.ms===esc(title)?'':`<p>${v.ms}</p>`}<p>${v.desc}</p>${todayMarkup(e.name)}${detailsMarkup(v)}</article>`;
-        })
-        .join("");
-    const laundry=document.getElementById('laundry-services');
-    if(laundry)laundry.innerHTML=['宿舍洗衣服务','Bizz Mall 旁洗衣服务'].filter(key=>!hidden.has(key)).map(key=>{const v=lifeByName.get(key),p=managed.get(key);return `<article class="article"><h2>${esc(p?text(p.title):key)}</h2>${photoMarkup(key)}<p>${v.desc}</p>${todayMarkup(key)}${hoursMarkup(v)}${sectionsMarkup(v)}</article>`;}).join('');
-    const pool = document.getElementById("pool-guide"),
-      p = managed.get(poolEntry.name);
-    if (pool) pool.hidden = hidden.has(poolEntry.name);
-    if (pool && p) {
-      const v = lifeByName.get(poolEntry.name);
-      pool.innerHTML = `<h2>${esc(text(p.title))}</h2>${photoMarkup(poolEntry.name)}<p>${esc(text(p.body))}</p>${todayMarkup(poolEntry.name)}${detailsMarkup(v)}${poolPhotoMarkup()}`;
-    }
     for (const key of ["report-place"]) {
       const select = document.getElementById(key);
       if (select) {

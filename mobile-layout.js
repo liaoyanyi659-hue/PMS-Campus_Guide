@@ -13,7 +13,7 @@
     logo.className = "logo";
     const name = document.createElement("span");
     name.className = "brand-name";
-    name.textContent = "PMS Explore";
+    name.textContent = isAdmin ? "PMS Explore" : "PMS 校园探索";
     brand.append(logo, name);
   }
   const logo = brand.querySelector(".logo");

@@ -646,9 +646,9 @@ window.PMS_UI_COPY = [
     "查看申请方式、课程与入学要求"
   ],
   [
-    "© PMS Campus Explorer · Student project draft, not the official PMS website.",
-    "© Jelajah Kampus PMS · Draf projek pelajar, bukan laman rasmi PMS.",
-    "© PMS 校园探索 · 学生项目草稿，非 PMS 官方网站。"
+    "© PMS Campus Explorer · Made by students, not the official PMS website.",
+    "© Jelajah Kampus PMS · Dibuat oleh pelajar, bukan laman rasmi PMS.",
+    "© PMS 校园探索 · 学生制作，非 PMS 官方网站。"
   ],
   [
     "Follow the latest PMS notices for opening hours and rules.",
@@ -5672,7 +5672,7 @@ window.PMS_UI_COPY = [
   ["The Islamic Centre in blossom season", "Pusat Islam ketika musim bunga", "花开时的伊斯兰中心"],
   ["Hostels by the lake", "Asrama di tepi tasik", "湖边的宿舍"],
   ["The campus lake by day", "Tasik kampus pada waktu siang", "白天的校园湖"],
-  ["At the Lantai Seni event", "Di acara Lantai Seni", "Lantai Seni 活动现场"],
+  ["Lantai Seni event (ended)", "Acara Lantai Seni (telah berakhir)", "Lantai Seni 活动（已结束）"],
   ["More campus photos", "Lagi foto kampus", "更多校园照片"],
   ["Find your parcel", "Semak bungkusan", "包裹查询"],
   ["Look up your name, order and basket number, then collect at Bizz Mall", "Cari nama, nombor pesanan dan nombor bakul, kemudian ambil di Bizz Mall", "找到名字、订单编号和篮子号，再去 Bizz Mall 领取"],
@@ -5680,7 +5680,14 @@ window.PMS_UI_COPY = [
   ["Course materials, assignments and deadlines", "Bahan kursus, tugasan dan tarikh akhir", "课程资料、作业要求和截止日期"],
   ["Google Drive folder", "Folder Google Drive", "Google Drive 资料夹"],
   ["Found or lost something? Post it on the forum", "Jumpa atau hilang barang? Kongsi di forum", "捡到或丢了东西，来论坛说一声"],
-  ["Campus notices and upcoming events", "Notis kampus dan acara akan datang", "校园通知和近期活动"]
+  ["Campus notices and upcoming events", "Notis kampus dan acara akan datang", "校园通知和近期活动"],
+  ["In Bizz Mall.", "Di Bizz Mall.", "位于 Bizz Mall。"],
+  ["Updates and events · PMS Campus Explorer", "Info dan aktiviti · Jelajah Kampus PMS", "资讯与活动 · PMS 校园探索"],
+  ["Worked out from the usual timetable, not live. On holidays, check with the shop first.", "Berdasarkan jadual biasa, bukan status langsung. Pada hari cuti, tanya kedai dahulu.", "按平常的时间表推算，不是实时状态。放假或临时调整，先问店家。"],
+  ["Mon–Thu 08:00–19:00, Fri–Sun 08:00–22:00", "Isnin–Khamis 08:00–19:00, Jumaat–Ahad 08:00–22:00", "周一至周四 08:00–19:00，周五至周日 08:00–22:00"],
+  ["Chinese-run salon in Satelit, closed on Sundays", "Salun rambut Cina di Satelit, tutup hari Ahad", "Satelit 的华人理发店，星期日休息"],
+  ["3:00 pm–10:00 pm", "3:00 petang–10:00 malam", "下午 3:00–晚上 10:00"],
+  ["Grab or taxi. There is no bus", "Grab atau teksi. Tiada bas", "Grab 或 Taxi，没有巴士"]
 ];
 
 window.PMS_UI_COPY.push(["Pending club applications","Permohonan kelab belum diluluskan","待审批社团申请"]);

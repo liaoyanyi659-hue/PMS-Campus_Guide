@@ -450,6 +450,7 @@ function setZoom(n) {
     y = (viewport.scrollTop + viewport.clientHeight / 2) / canvas.clientHeight;
   zoom = Math.min(2.5, Math.max(1, n));
   canvas.style.width = `${zoom * 100}%`;
+  if (zoom > 1) sharpenMap();
   if (x && y)
     viewport.scrollTo({
       left: x * canvas.clientWidth - viewport.clientWidth / 2,
@@ -471,13 +472,3 @@ setZoom(1);
 // The names on the map have their own three languages, and their width depends on the font.
 document.addEventListener("pms-language-change", () => render());
 document.fonts?.ready.then(() => render());
-
-document.getElementById("daily-services").innerHTML = lifeEntries
-  .map(
-    (e) =>
-      `<article class="article"><span class="tag">餐饮 · 购物 · 洗衣</span><h2>${e.name}</h2>${photoMarkup(e.name)}<p>${e.ms}</p><p>${e.desc}</p>${e.name === "Bizz Mall" ? sectionsMarkup(e) : todayMarkup(e.name) + detailsMarkup(e)}</article>`,
-  )
-  .join("");
-
-document.getElementById("pool-guide").innerHTML =
-  `<span class="tag">运动与休闲</span><h2>游泳池 · Kolam Renang PMS</h2>${photoMarkup(poolEntry.name)}<p>位于 JPH 旁，按日期及使用人群分时开放。</p>${todayMarkup(poolEntry.name)}${detailsMarkup(poolEntry)}<p class="detail-source">来源：泳池现场告示照片 · 2026年10月2日整理。</p>${poolPhotoMarkup()}`;
