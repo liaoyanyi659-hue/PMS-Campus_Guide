@@ -2173,7 +2173,7 @@ window.PMS_UI_COPY = [
   [
     "Based on the supplied hostel notices; check the latest notices for staff and duty arrangements.",
     "Berdasarkan notis asrama yang dibekalkan; rujuk notis terkini untuk pegawai dan jadual bertugas.",
-    "根据你提供的现场告示整理，值班人员与安排以宿舍最新通知为准。"
+    "根据宿舍现场告示整理，值班人员与安排以宿舍最新通知为准。"
   ],
   [
     "View the Felo office notice",
@@ -5687,7 +5687,38 @@ window.PMS_UI_COPY = [
   ["Mon–Thu 08:00–19:00, Fri–Sun 08:00–22:00", "Isnin–Khamis 08:00–19:00, Jumaat–Ahad 08:00–22:00", "周一至周四 08:00–19:00，周五至周日 08:00–22:00"],
   ["Chinese-run salon in Satelit, closed on Sundays", "Salun rambut Cina di Satelit, tutup hari Ahad", "Satelit 的华人理发店，星期日休息"],
   ["3:00 pm–10:00 pm", "3:00 petang–10:00 malam", "下午 3:00–晚上 10:00"],
-  ["Grab or taxi. There is no bus", "Grab atau teksi. Tiada bas", "Grab 或 Taxi，没有巴士"]
+  ["Grab or taxi. There is no bus", "Grab atau teksi. Tiada bas", "Grab 或 Taxi，没有巴士"],
+  ["Mostly from senior students, put together on 3 October 2026. For exact requirements, follow the college’s registration notice.", "Kebanyakannya daripada senior, disusun pada 3 Oktober 2026. Untuk keperluan sebenar, ikut notis pendaftaran politeknik.", "内容多来自学长姐经验，2026年10月3日整理。具体要求以学校的报到通知为准。"],
+  ["Register and get your key at Bizz Mall, then go to the hostel", "Daftar dan ambil kunci di Bizz Mall, kemudian ke asrama", "先到 Bizz Mall 报到、拿钥匙，再去宿舍"],
+  ["At least two white shirts", "Sekurang-kurangnya dua helai kemeja putih", "至少两套白色衬衫"],
+  ["Men: Block A–E. Women: Block 1–5", "Lelaki: Blok A–E. Perempuan: Blok 1–5", "男生 Block A–E，女生 Block 1–5"],
+  ["Tap your block to see the building on the 3D map.", "Ketik blok anda untuk lihat bangunannya pada peta 3D.", "点自己的 Block，在 3D 地图里看是哪一栋。"],
+  ["Men’s hostels", "Asrama lelaki", "男生宿舍"],
+  ["Women’s hostels", "Asrama perempuan", "女生宿舍"],
+  ["At registration, confirm your Block and room number first, then follow the signs to your hostel.", "Semasa mendaftar, sahkan Blok dan nombor bilik dahulu, kemudian ikut papan tanda ke asrama.", "报到时先确认自己的 Block 和房号，再跟着现场标示找宿舍。"],
+  ["Rooms for two or four; shared toilets and showers on every floor", "Bilik untuk dua atau empat orang; tandas dan bilik mandi dikongsi di setiap aras", "二人房或四人房，厕所和冲凉房每层共用"],
+  ["Check the room first; bring your own cleaning things and pillow", "Periksa bilik dahulu; bawa sendiri alat pembersih dan bantal", "先检查房间，打扫用品和枕头自己带"],
+  ["Fill in a repair report", "Isi laporan kerosakan", "填写设施报修"],
+  ["Apply first: motorcycle from Sem 2, car from Sem 3", "Mohon dahulu: motosikal mulai Sem 2, kereta mulai Sem 3", "先申请：摩托 Sem 2 起，汽车 Sem 3 起"],
+  ["Before 19:00 Mon–Thu, before 22:00 Fri–Sun", "Sebelum 19:00 Isnin–Khamis, sebelum 22:00 Jumaat–Ahad", "周一至周四 19:00 前，周五至周日 22:00 前"],
+  ["Apply in SPMP 3–5 days before you leave", "Mohon di SPMP 3–5 hari sebelum bertolak", "离校前 3–5 天，在 SPMP 申请"],
+  ["Assignments, requirements and due dates. If your lecturer gives a different link, use that one.", "Tugasan, keperluan dan tarikh akhir. Jika pensyarah memberi pautan lain, guna pautan itu.", "作业、要求和截止日期。讲师另外给链接的，用讲师的。"],
+  ["Sign in with the Microsoft account from the college", "Log masuk dengan akaun Microsoft daripada politeknik", "用学校发的 Microsoft 账号登录"],
+  ["Seniors suggest Digi and Yes", "Senior mengesyorkan Digi dan Yes", "学长姐推荐 Digi 和 Yes"],
+  ["What the course codes, room codes and PA mean", "Maksud kod kursus, kod bilik dan PA", "课程编号、课室代码和 PA 是什么意思"],
+  ["Clubs recruit 3–4 weeks after orientation; most hold interviews", "Pengambilan 3–4 minggu selepas orientasi; kebanyakannya ada temu duga", "迎新后 3–4 星期招募，多数要面试"],
+  ["JPP and JPKK, both by election", "JPP dan JPKK, kedua-duanya melalui pilihan raya", "JPP 和 JPKK，都要竞选"],
+  ["Ticks are kept only in this browser on this device.", "Tanda hanya disimpan dalam pelayar pada peranti ini.", "勾选只保存在这台设备的浏览器中。"],
+  ["Office open 21:00–23:00 daily; if you are ill, call the Felo-on-call", "Pejabat dibuka 21:00–23:00 setiap hari; jika sakit, hubungi Felo-on-call", "办公室每天 21:00–23:00，生病时找值班的 Felo-on-call"],
+  ["See it in 3D", "Lihat dalam 3D", "在 3D 里看"],
+  ["Walk from the gate", "Jalan dari pintu utama", "从校门怎么走"],
+  ["Walk from the hostels", "Jalan dari asrama", "从宿舍怎么走"],
+  ["e.g. wifi, parking, lost, printing", "cth. wifi, parkir, hilang, cetak", "例如：wifi、停车、失物、打印"],
+  ["Nothing found. Try another word, or one of these.", "Tiada hasil. Cuba perkataan lain, atau salah satu di bawah.", "没有找到相关内容。换个说法，或试试下面这些。"],
+  ["Often looked for", "Kerap dicari", "大家常找"],
+  ["Still nothing? Ask on the campus forum", "Masih tiada? Tanya di forum kampus", "还是没有？到校园论坛问一问"],
+  ["Repair report", "Laporan kerosakan", "设施报修"],
+  ["Walk from the gate to Bizz Mall", "Jalan dari pintu utama ke Bizz Mall", "从校门走到 Bizz Mall"]
 ];
 
 window.PMS_UI_COPY.push(["Pending club applications","Permohonan kelab belum diluluskan","待审批社团申请"]);

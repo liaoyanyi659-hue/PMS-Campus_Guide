@@ -11,7 +11,7 @@
   }
   document
     .querySelectorAll(
-      "#guide .guide-chapter-heading,#outing-guide .place-body",
+      "#outing-guide .place-body",
     )
     .forEach((el) => stamp(el, "2026-10-03"));
   const toast = document.createElement("div");

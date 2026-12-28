@@ -59,6 +59,8 @@
     "outing-guide",
     "about",
   ]);
+  // These keep the facts in the page (blocks, water dispensers, Wi-Fi steps, room codes); an edited text is added below them.
+  const keepOriginal = new Set(["hostel-blocks", "hostel-facilities", "campus-network", "timetable-guide"]);
   const backups = new Map();
   let nativePages={};
   window.PMS_CMS={title:key=>text(managed.get(key)?.title),hidden:key=>hidden.has(key)};
@@ -298,12 +300,9 @@
   }
   function pages() {
     document.querySelectorAll("[data-cms-block]").forEach((e) => e.remove());
-    for (const [slot, original] of backups) {
-      const el = document.getElementById(slot);
-      if (el) {
-        el.replaceChildren(...original);
-        backups.delete(slot);
-      }
+    for (const [slot, saved] of backups) {
+      saved.forEach(([el, nodes]) => el.replaceChildren(...nodes));
+      backups.delete(slot);
     }
     const rows = data.records
       .filter((r) => r.kind === "page")
@@ -333,12 +332,21 @@
         wrapper.innerHTML = photo(imgURL(p.media_id), text(p.title));
         block.append(wrapper);
       }
-      // .tip-fold only folds plain text, so it must not block an administrator's replacement.
-      const interactive=target.querySelector('a,input,button,details:not(.tip-fold),select,textarea,[data-read-target]');
-      if (p.replace && !interactive && leafSlots.has(p.slot) && !backups.has(p.slot)) {
-        backups.set(p.slot, [...target.childNodes]);
-        target.replaceChildren(block);
-      } else target.append(block);
+      // In the guide each entry is a row: the title stays in the row, the text goes inside it.
+      const summary=target.matches('details.place-row')?target.querySelector(':scope > summary'):null,
+        place=summary?target.querySelector(':scope > .place-body'):target;
+      // Links marked data-map-tool are the site's own shortcuts: they do not block an administrator's replacement, and they stay.
+      const interactive=[...place.querySelectorAll('a,input,button,details,select,textarea,[data-read-target]')].some(e=>!e.closest('[data-map-tool]'));
+      if (p.replace && !interactive && leafSlots.has(p.slot) && !keepOriginal.has(p.slot) && !backups.has(p.slot)) {
+        const saved=[[place,[...place.childNodes]]];
+        if(summary){
+          saved.push([summary,[...summary.childNodes]]);
+          const name=document.createElement('h3');name.className='row-name';name.dataset.noTranslate='';name.textContent=text(p.title);
+          summary.replaceChildren(name);h.remove();
+        }
+        backups.set(p.slot, saved);
+        place.replaceChildren(block, ...[...place.querySelectorAll('[data-map-tool]')].map(e=>e.cloneNode(true)));
+      } else place.append(block);
     }
   }
   function apply() {
