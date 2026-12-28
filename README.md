@@ -15,7 +15,7 @@
 ## 有什么功能
 
 - **校园地图**：搜索地点和服务，可以切换平面图、卫星图和 3D
-- **现在开着**：按时间表显示这个时间有哪些地方在营业
+- **现在开着**：按时间表显示哪些地方在营业、几点关门，快关门时会提醒
 - **新生指南**：报到准备、宿舍、网络与系统、学会，以及遇到问题找谁
 - **校园生活**：食堂、购物、洗衣、运动、包裹，以及校外去处
 - **论坛和失物招领**：登录后发帖、留言
@@ -58,7 +58,7 @@ python3 -m http.server 8000
 | 三种语言的文字 | `ui-copy.js`，每行顺序是英文、马来文、中文 |
 | 颜色、字体、间距 | `look.css`，颜色在开头的 `:root` |
 | 开场和光线切换的时间 | `campus-light.js`、`campus-opening.js` |
-| 照片 | 原图在 `photos/`，卡片用的小图在 `photos/small/`，风景和开场在 `photos/scene/` |
+| 照片 | 原图在 `photos/`，卡片用的小图在 `photos/small/`，列表用的方形小图在 `photos/thumb/`，风景和开场在 `photos/scene/` |
 | logo 和图标 | `icons/` |
 
 改了 `.js` 或 `.css` 之后，请把页面里那个文件的 `?v=` 数字加大，访客才会看到新版。
@@ -67,7 +67,7 @@ python3 -m http.server 8000
 
 `main` 分支更新后，GitHub Pages 会自动发布，通常要等几分钟。
 
-各版本改了什么，看 `README-v*.txt`，最新的是 [v1.26](README-v1.26.txt)。`github-site/` 和 `Navigation-Only/` 是旧版文件，现在的网站没有用到。
+各版本改了什么，看 `README-v*.txt`，最新的是 [v1.27](README-v1.27.txt)。`Navigation-Only/` 是旧版文件，现在的网站没有用到。
 
 ## 使用的字体和工具
 

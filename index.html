@@ -15,7 +15,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="fonts/xiaowei-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="theme.css?v=1.23" />
-    <link rel="stylesheet" href="redesign.css?v=1.23" />
+    <link rel="stylesheet" href="redesign.css?v=1.27" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icons/apple-touch-180.png" />
     <link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=1.25" />
@@ -23,13 +23,13 @@
     <link rel="stylesheet" href="polish.css?v=1.23" />
     <link rel="stylesheet" href="navigation.css?v=1.23" />
     <script src="campus-light.js?v=1.26"></script>
-    <script src="ui-copy.js?v=1.28"></script>
+    <script src="ui-copy.js?v=1.29"></script>
     <script src="ui-core.js?v=1.23"></script>
     <link rel="stylesheet" href="ui-system.css?v=1.23" />
     <link rel="stylesheet" href="mobile-layout.css?v=1.23" />
   <link rel="stylesheet" href="accounts.css?v=1.23" />
 <link rel="stylesheet" href="restore-theme.css?v=1.23">
-<link rel="stylesheet" href="display-fix.css?v=1.23"><link rel="stylesheet" href="look.css?v=1.26">
+<link rel="stylesheet" href="display-fix.css?v=1.23"><link rel="stylesheet" href="look.css?v=1.27">
 </head>
   <body>
     <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -169,12 +169,11 @@
                   <img
                     class="campus-image"
                     data-view="plan"
-                    src="campus-roofs-m.webp"
-                    srcset="campus-roofs-m.webp 1080w, campus-roofs.webp 1682w"
-                    sizes="(min-width: 851px) 760px, 100vw"
+                    data-src="campus-roofs-m.webp"
+                    data-srcset="campus-roofs-m.webp 1080w, campus-roofs.webp 1682w"
+                    sizes="(min-width: 851px) 760px, 340px"
                     width="841"
                     height="1120"
-                    loading="lazy"
                     alt="PMS 校园俯视图，3D 地图画面"
                   />
                   <img
@@ -212,7 +211,7 @@
         </details>
         <section class="scenery" aria-labelledby="scenery-title">
           <figure class="scenery-wide">
-            <img src="photos/scene/sunset.webp?v=1.26" width="1152" height="1137" alt="傍晚的校园湖" loading="lazy" decoding="async" />
+            <img data-src="photos/scene/sunset.webp?v=1.26" width="1152" height="1137" alt="傍晚的校园湖" decoding="async" />
             <h2 id="scenery-title">校园风景</h2>
             <figcaption>傍晚的校园湖</figcaption>
           </figure>
@@ -816,15 +815,89 @@
             <p>查找食堂、校园商店和洗衣服务，出门前确认门禁时间。</p>
           </div>
         </div>
-        <div class="community-entry">
-          <span>校园社区 · PMS Community</span>
-          <h2>校园生活，听听同学怎么说。</h2>
-          <p>分享校园见闻、美景、问题和日常心情。</p>
-          <a href="community.html">进入校园社区</a>
+        <div class="life-shortcuts" role="navigation" aria-label="校园生活分类">
+          <a href="#life-food">吃饭与购物</a
+          ><a href="#life-laundry">洗衣与服务</a
+          ><a href="#life-sports">运动与休闲</a
+          ><a href="#outing-guide">外出篇</a>
         </div>
-        <div class="outing-entry">
-          <a href="#outing-guide">周末去哪？打开外出篇</a>
-        </div>
+        <section id="open-now" aria-labelledby="open-now-title">
+          <div class="today-heading">
+            <h2 id="open-now-title">现在有开吗？</h2>
+            <p class="today-date" id="open-now-time" data-no-translate></p>
+          </div>
+          <p class="source-note">
+            按平常的时间表推算，不是实时状态。放假或临时调整，先问店家。
+          </p>
+          <!-- life-list.js fills these rows; the names and texts are in life-data.js and app.js. -->
+          <h3 id="life-food">吃饭与购物</h3>
+          <div class="place-rows" id="daily-services"></div>
+          <h3 id="life-laundry">洗衣与服务</h3>
+          <div class="place-rows" id="laundry-services"></div>
+          <h3 id="life-sports">运动与休闲</h3>
+          <div class="place-rows" id="sports-services">
+            <details class="place-row" id="life-sukan">
+              <div class="place-body">
+                <figure class="location-photo">
+                  <a
+                    href="photos/sports-complex.jpeg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="查看Kompleks Sukan 体育综合设施外观完整照片（新窗口）"
+                    ><img
+                      src="photos/small/sports-complex.webp"
+                      width="960"
+                      height="720" class="photo-scene"
+                      alt="Kompleks Sukan 体育综合设施外观"
+                      loading="lazy"
+                      decoding="async"
+                  /></a>
+                  <figcaption>
+                    Kompleks Sukan 体育综合设施外观
+                  </figcaption>
+                </figure>
+                <div class="place-text">
+                  <p class="place-ms" data-no-translate>Kompleks Sukan</p>
+                  <div class="hours">
+                    <span>每日开放时间</span><strong>08:00–19:00</strong>
+                  </div>
+                  <h5>运动设施</h5>
+                  <p>羽毛球场、排球场、乒乓球场、跑道、篮球场和射箭场。</p>
+                  <h5>现场服务</h5>
+                  <ul>
+                    <li>可在柜台购买饮用水。</li>
+                    <li>提供运动器材租借服务，费用与借用条件请向柜台确认。</li>
+                  </ul>
+                  <div class="highlight">
+                    提供的指南注明：阴天禁止进行户外运动。具体停用安排请以现场工作人员指示为准。
+                  </div>
+                  <p>傍晚 18:00–19:00 可欣赏夕阳，实际景色视天气而定。</p>
+                  <p class="updated-meta">资料更新：2026-10-02</p>
+                </div>
+                <figure class="location-photo">
+                  <a
+                    href="photos/athletics-track.jpeg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="查看田径场跑道与草地完整照片（新窗口）"
+                    ><img
+                      src="photos/small/athletics-track.webp"
+                      width="960"
+                      height="720" class="photo-scene"
+                      alt="田径场跑道与草地"
+                      loading="lazy"
+                      decoding="async"
+                  /></a>
+                  <figcaption>田径场跑道与草地</figcaption>
+                </figure>
+              </div>
+            </details>
+          </div>
+          <p class="source-note">
+            资料由网站维护者提供，整理于
+            2026年10月2日，尚未向校方核实；临时调整以校方及现场通知为准。外部页面由原作者维护。
+          </p>
+        </section>
         <div class="resourcebar">
           <a
             href="https://polycc.cidos.edu.my/"
@@ -846,114 +919,16 @@
             rel="noopener noreferrer"
             >历年考题 · Past Year Papers<small
               >打开 Google Drive 资料文件夹</small
+            ><small
+              >使用前核对科目代码、学期和年份；访问权限由资料拥有者管理。</small
             ></a
           >
         </div>
-        <p class="source-note">
-          资料由网站维护者提供，整理于
-          2026年10月2日，尚未向校方核实；临时调整以校方及现场通知为准。外部页面由原作者维护。
-        </p>
-        <h2 class="sectiontitle">食堂、购物与洗衣</h2>
-        <p class="source-note">
-          校园商店保留 Coop Mart 与 Bizz Mall。以下一般食堂资料与 Cafe Koi
-          分开记录；各店铺安排以现场为准。
-        </p>
-        <div class="lifegrid" id="daily-services"></div>
-        <h2 class="sectiontitle">运动与外出</h2>
-        <div class="lifegrid">
-          <article class="article" id="pool-guide"></article>
-          <article class="article">
-            <span class="tag">运动与休闲</span>
-            <h2>综合运动场 · Kompleks Sukan</h2>
-            <figure class="location-photo">
-              <a
-                href="photos/sports-complex.jpeg"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="查看Kompleks Sukan 体育综合设施外观完整照片（新窗口）"
-                ><img
-                  src="photos/small/sports-complex.webp"
-                  width="960"
-                  height="720" class="photo-scene"
-                  alt="Kompleks Sukan 体育综合设施外观"
-                  loading="lazy"
-                  decoding="async"
-              /></a>
-              <figcaption>
-                Kompleks Sukan 体育综合设施外观
-              </figcaption>
-            </figure>
-            <figure class="location-photo">
-              <a
-                href="photos/athletics-track.jpeg"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="查看田径场跑道与草地完整照片（新窗口）"
-                ><img
-                  src="photos/small/athletics-track.webp"
-                  width="960"
-                  height="720" class="photo-scene"
-                  alt="田径场跑道与草地"
-                  loading="lazy"
-                  decoding="async"
-              /></a>
-              <figcaption>田径场跑道与草地</figcaption>
-            </figure>
-            <div class="hours">
-              <span>每日开放时间</span><strong>08:00–19:00</strong>
-            </div>
-            <h3>运动设施</h3>
-            <p>羽毛球场、排球场、乒乓球场、跑道、篮球场和射箭场。</p>
-            <h3>现场服务</h3>
-            <ul>
-              <li>可在柜台购买饮用水。</li>
-              <li>提供运动器材租借服务，费用与借用条件请向柜台确认。</li>
-            </ul>
-            <div class="highlight">
-              提供的指南注明：阴天禁止进行户外运动。具体停用安排请以现场工作人员指示为准。
-            </div>
-            <p>傍晚 18:00–19:00 可欣赏夕阳，实际景色视天气而定。</p>
-          </article>
-          <article class="article">
-            <span class="tag">外出篇</span>
-            <h2>校园门禁时间</h2>
-            <div class="hours">
-              <span>周一至周四</span><strong>08:00–19:00</strong
-              ><span>周五至周日</span><strong>08:00–22:00</strong>
-            </div>
-            <div class="highlight">
-              周五 12:00–14:00：提供的资料注明，因主麻日祈祷（Solat）暂停出入。
-            </div>
-            <h3>外出必备</h3>
-            <ul>
-              <li>有领衣服及长裤。</li>
-              <li>包鞋或盖住脚部的鞋。</li>
-              <li><strong>学生卡</strong>：进出校园需交由警备处扫码。</li>
-            </ul>
-            <p>校门口设有 ATM，可按需要提款。</p>
-          </article>
-          <article class="article">
-            <span class="tag">常用入口</span>
-            <h2>包裹与学习资料</h2>
-            <p>
-              <a
-                href="https://datastudio.google.com/reporting/deb24628-453a-47b0-ab08-ba9ecd11f483/page/cwv3C"
-                target="_blank"
-                rel="noopener noreferrer"
-                >查看 Pusat Parcel 包裹查询报表</a
-              >
-            </p>
-            <p>包裹中心位于 Bizz Mall，领取时间待补充。</p>
-            <p>
-              <a
-                href="https://drive.google.com/drive/folders/1A4c5a6CFvhPxrKgaGEKQq7LqVCpbeLjy"
-                target="_blank"
-                rel="noopener noreferrer"
-                >打开历年考题文件夹</a
-              >
-            </p>
-            <p>使用前核对科目代码、学期和年份；访问权限由资料拥有者管理。</p>
-          </article>
+        <div class="community-entry">
+          <span>校园社区 · PMS Community</span>
+          <h2>校园生活，听听同学怎么说。</h2>
+          <p>分享校园见闻、美景、问题和日常心情。</p>
+          <a href="community.html">进入校园社区</a>
         </div>
         <section
           id="outing-guide"
@@ -967,269 +942,270 @@
               想吃点不一样的、补货或剪头发？先选一个区域，再把想去的店顺路逛完。
             </p>
           </div>
-          <div class="outing-jumps">
-            <a href="#outing-satelit">Satelit · 吃饭与剪发</a
-            ><a href="#outing-bandar">Bandar · 购物与 Pasar</a
-            ><a href="#outing-chinese-food">想吃华人餐？</a>
-          </div>
-          <div class="outing-areas">
-            <article id="outing-satelit" class="outing-area">
-              <span class="outing-number" data-no-translate>Satelit</span>
-              <h3>约朋友吃饭，顺便剪个头发</h3>
-              <p>想吃快餐、买杯饮料或补日用品，可以从这一区开始。</p>
-              <iframe
-                title="Satelit map"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                data-src="https://maps.google.com/maps?q=Marrybrown%20Muadzam%20Shah&amp;z=16&amp;output=embed"
-              ></iframe>
-              <div class="outing-places">
-                <div class="outing-place">
-                  <h4>MIXUE</h4>
-                  <p>冰淇淋、饮料；和朋友吃完饭后可以顺路看看。</p>
-                  <a
-                    href="https://www.google.com/maps/search/?api=1&amp;query=MIXUE%20Muadzam%20Shah"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >打开地点地图</a
-                  >
+          <div class="place-rows">
+            <details class="place-row" id="campus-gate">
+              <summary><h3 class="row-name">校园门禁时间</h3><span class="row-note">周一至周四 08:00–19:00，周五至周日 08:00–22:00</span></summary>
+              <div class="place-body">
+                <div class="hours">
+                  <span>周一至周四</span><strong>08:00–19:00</strong
+                  ><span>周五至周日</span><strong>08:00–22:00</strong>
                 </div>
-                <div class="outing-place">
-                  <h4>Marrybrown</h4>
-                  <p>快餐选择 · Jalan Makmur 9，No. 3 & 5。</p>
-                  <a
-                    href="https://www.google.com/maps/search/?api=1&amp;query=Marrybrown%20Muadzam%20Shah%20Jalan%20Makmur%209"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >打开地点地图</a
-                  >
+                <div class="highlight">
+                  周五 12:00–14:00：提供的资料注明，因主麻日祈祷（Solat）暂停出入。
                 </div>
-                <div class="outing-place">
-                  <h4>FamilyMart / ZUS Coffee</h4>
-                  <p>小食、咖啡 · Jalan PMS 3 1/1，门牌分别为 27 和 25-G。</p>
-                  <a
-                    href="https://www.google.com/maps/search/?api=1&amp;query=FamilyMart%20Muadzam%20Shah%20Jalan%20PMS%203%201/1"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >打开地点地图</a
-                  >
-                </div>
-                <div class="outing-place">
-                  <h4>Watsons</h4>
-                  <p>补个人护理用品 · Jalan Makmur 1，No. 6 & 7。</p>
-                  <a
-                    href="https://www.google.com/maps/search/?api=1&amp;query=Watsons%20Muadzam%20Shah%202%20Jalan%20Makmur%201"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >打开地点地图</a
-                  >
-                </div>
-              <article class="outing-place local-life-card" id="ayam-gepuk-boss-ry"><h4>Ayam Gepuk Boss Ry</h4><p>2, Jalan Makmur Utama, 26810 Muadzam Shah, Pahang</p><p>学生推荐的 Satelit 用餐地点。</p><p>参考营业时间：10:00–19:00。营业日待确认，出发前请先核实。</p><p>学生分享 · 2026年10月8日</p><div class="local-life-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ayam%20Gepuk%20Boss%20Ry%202%20Jalan%20Makmur%20Utama%20Muadzam%20Shah" target="_blank" rel="noopener noreferrer">打开地点地图</a></div></article></div>
-              <div class="outing-tip">
-                <b>学长姐小建议</b>
-                <p>
-                  吃饭、买东西、剪发排在同一趟，比较好安排回校时间。点餐前先看价格，交通费也记得算进预算。
-                </p>
+                <h5>外出必备</h5>
+                <ul>
+                  <li>有领衣服及长裤。</li>
+                  <li>包鞋或盖住脚部的鞋。</li>
+                  <li><strong>学生卡</strong>：进出校园需交由警备处扫码。</li>
+                </ul>
+                <p>校门口设有 ATM，可按需要提款。</p>
+                <p class="updated-meta">资料更新：2026-10-02</p>
               </div>
-            </article>
-            <article id="outing-bandar" class="outing-area">
-              <span class="outing-number" data-no-translate>Bandar</span>
-              <h3>补生活用品，星期六逛 Pasar</h3>
-              <p>要补货、去银行或逛市集，可以安排来 Bandar。</p>
-              <iframe
-                title="Bandar map"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                data-src="https://maps.google.com/maps?q=Eco-Shop%20Muadzam%20Shah%20Jalan%20Medan%20Mewah%2011&amp;z=16&amp;output=embed"
-              ></iframe>
-              <div class="outing-places">
-                <div class="outing-place">
-                  <h4>Eco-Shop · Bandar</h4>
-                  <p>日常用品 · MM164–MM167，Jalan Medan Mewah 11。</p>
-                  <a
-                    href="https://www.google.com/maps/search/?api=1&amp;query=Eco-Shop%20Muadzam%20Shah%20Jalan%20Medan%20Mewah%2011"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >打开地点地图</a
-                  >
-                </div>
-                <div class="outing-place">
-                  <h4>Watsons · Bandar</h4>
-                  <p>个人护理用品 · Medan Mewah，Lot 111。</p>
-                  <a
-                    href="https://www.google.com/maps/search/?api=1&amp;query=Watsons%20Muadzam%20Shah%20Lot%20111%20Medan%20Mewah"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >打开地点地图</a
-                  >
-                </div>
-                <div class="outing-place">
-                  <h4>星期六 Pasar</h4>
-                  <figure class="location-photo">
+            </details>
+            <details class="place-row" id="outing-satelit">
+              <summary><h3 class="row-name" data-no-translate>Satelit</h3><span class="row-note">约朋友吃饭，顺便剪个头发</span></summary>
+              <div class="place-body">
+                <p>想吃快餐、买杯饮料或补日用品，可以从这一区开始。</p>
+                <iframe
+                  title="Satelit map"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  data-src="https://maps.google.com/maps?q=Marrybrown%20Muadzam%20Shah&amp;z=16&amp;output=embed"
+                ></iframe>
+                <div class="outing-places">
+                  <div class="outing-place">
+                    <h4>MIXUE</h4>
+                    <p>冰淇淋、饮料；和朋友吃完饭后可以顺路看看。</p>
                     <a
-                      href="photos/bandar-pasar.jpeg"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=MIXUE%20Muadzam%20Shah"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >打开地点地图</a
+                    >
+                  </div>
+                  <div class="outing-place">
+                    <h4>Marrybrown</h4>
+                    <p>快餐选择 · Jalan Makmur 9，No. 3 & 5。</p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Marrybrown%20Muadzam%20Shah%20Jalan%20Makmur%209"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >打开地点地图</a
+                    >
+                  </div>
+                  <div class="outing-place">
+                    <h4>FamilyMart / ZUS Coffee</h4>
+                    <p>小食、咖啡 · Jalan PMS 3 1/1，门牌分别为 27 和 25-G。</p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=FamilyMart%20Muadzam%20Shah%20Jalan%20PMS%203%201/1"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >打开地点地图</a
+                    >
+                  </div>
+                  <div class="outing-place">
+                    <h4>Watsons</h4>
+                    <p>补个人护理用品 · Jalan Makmur 1，No. 6 & 7。</p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Watsons%20Muadzam%20Shah%202%20Jalan%20Makmur%201"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >打开地点地图</a
+                    >
+                  </div>
+                <article class="outing-place local-life-card" id="ayam-gepuk-boss-ry"><h4>Ayam Gepuk Boss Ry</h4><p>2, Jalan Makmur Utama, 26810 Muadzam Shah, Pahang</p><p>学生推荐的 Satelit 用餐地点。</p><p>参考营业时间：10:00–19:00。营业日待确认，出发前请先核实。</p><p>学生分享 · 2026年10月8日</p><div class="local-life-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ayam%20Gepuk%20Boss%20Ry%202%20Jalan%20Makmur%20Utama%20Muadzam%20Shah" target="_blank" rel="noopener noreferrer">打开地点地图</a></div></article></div>
+                <div class="outing-tip">
+                  <b>学长姐小建议</b>
+                  <p>
+                    吃饭、买东西、剪发排在同一趟，比较好安排回校时间。点餐前先看价格，交通费也记得算进预算。
+                  </p>
+                </div>
+              </div>
+            </details>
+            <details class="place-row" id="outing-bandar">
+              <summary><h3 class="row-name" data-no-translate>Bandar</h3><span class="row-note">补生活用品，星期六逛 Pasar</span></summary>
+              <div class="place-body">
+                <p>要补货、去银行或逛市集，可以安排来 Bandar。</p>
+                <iframe
+                  title="Bandar map"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  data-src="https://maps.google.com/maps?q=Eco-Shop%20Muadzam%20Shah%20Jalan%20Medan%20Mewah%2011&amp;z=16&amp;output=embed"
+                ></iframe>
+                <div class="outing-places">
+                  <div class="outing-place">
+                    <h4>Eco-Shop · Bandar</h4>
+                    <p>日常用品 · MM164–MM167，Jalan Medan Mewah 11。</p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Eco-Shop%20Muadzam%20Shah%20Jalan%20Medan%20Mewah%2011"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >打开地点地图</a
+                    >
+                  </div>
+                  <div class="outing-place">
+                    <h4>Watsons · Bandar</h4>
+                    <p>个人护理用品 · Medan Mewah，Lot 111。</p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Watsons%20Muadzam%20Shah%20Lot%20111%20Medan%20Mewah"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >打开地点地图</a
+                    >
+                  </div>
+                  <div class="outing-place">
+                    <h4>星期六 Pasar</h4>
+                    <figure class="location-photo">
+                      <a
+                        href="photos/bandar-pasar.jpeg"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><img
+                          src="photos/small/bandar-pasar.webp"
+                          width="720"
+                          height="960" class="photo-scene"
+                          alt="Bandar 星期六 Pasar 实景"
+                          loading="lazy"
+                      /></a>
+                      <figcaption>Bandar 星期六 Pasar 实景</figcaption>
+                    </figure>
+                    <p>
+                      每个星期六，在 Bandar Eco-Shop
+                      同一排。具体开摊和收摊时间先向当地同学确认。
+                    </p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Eco-Shop%20Muadzam%20Shah%20Jalan%20Medan%20Mewah%2011"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >打开地点地图</a
+                    >
+                  </div>
+                <article class="outing-place local-life-card" id="muadzam-bus-terminal"><h4>Muadzam Shah 巴士总站</h4><p>Jalan Masjid, Medan Mewah, 26810 Muadzam Shah, Pahang</p><p>如果找不到 Grab，可以尝试巴士站后面的 Taxi。</p><p>学生推荐在 redBus 买巴士票；购票时确认上车地点和出发时间。</p><p>学生分享 · 2026年10月8日</p><div class="local-life-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Stesen%20Bas%20Muadzam%20Shah%20Jalan%20Masjid" target="_blank" rel="noopener noreferrer">打开地点地图</a><a href="https://www.redbus.my/bus-online/muadzam-shah/stesen-bas-muadzam-shah" target="_blank" rel="noopener noreferrer">购买巴士票 · redBus</a><a href="tel:+60139220344">Taxi · +60 13-922 0344</a><a href="tel:+60137949229">Taxi · +60 13-794 9229</a><a href="tel:+60199029727">Taxi · +60 19-902 9727</a></div></article><article class="outing-place local-life-card" id="vegas-technology"><h4>Vegas Technology Ent · 电脑／羽毛球店</h4><p>Bangunan Kedai MM95 Tingkat Bawah, Jalan Medan Mewah 8, 26700 Muadzam Shah, Pahang</p><p>手机或电脑坏了，可以到这里询问维修；也有售卖电脑配件。</p><p>地址由学生提供，网上记录的街道不同；出发前请致电确认现址和维修服务。</p><p>学生分享 · 2026年10月8日</p><div class="local-life-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Vegas%20Technology%20Enterprise%20Muadzam%20Shah" target="_blank" rel="noopener noreferrer">打开地点地图</a><a href="tel:+60108026389">拨打电话 · +60 10-802 6389</a></div></article></div>
+                <div class="outing-tip">
+                  <b>逛 Pasar 小提醒</b>
+                  <p>
+                    带点零钱和购物袋；先问价格再买。地图指向 Eco-Shop
+                    这一排，抵达后再找当天的摊位。
+                  </p>
+                </div>
+              </div>
+            </details>
+            <details class="place-row" id="outing-salon">
+              <summary><h3 class="row-name">SP Hair Salon</h3><span class="row-note">Satelit 的华人理发店，星期日休息</span></summary>
+              <div class="place-body">
+                <p>Satelit 区 Eco-Shop 楼上的华人理发店。星期日休息，别白跑一趟啦。</p>
+                <dl class="outing-prices">
+                  <div>
+                    <dt>男生剪发</dt>
+                    <dd>RM15 起</dd>
+                  </div>
+                  <div>
+                    <dt>女生剪发</dt>
+                    <dd>RM20+，按长度</dd>
+                  </div>
+                  <div>
+                    <dt>休息日</dt>
+                    <dd>星期日</dd>
+                  </div>
+                </dl>
+                <p>
+                  以上为同学提供的参考价；照片价目表列男生 RM15–28、女生
+                  RM25–40。先说清楚只剪或洗剪，再让店家确认总价。
+                </p>
+                <div class="outing-actions">
+                  <a
+                    href="tel:+60169296515"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >拨打理发店 · 016-929 6515</a
+                  >
+                </div>
+                <div class="outing-photos">
+                  <figure>
+                    <a
+                      href="photos/salon-interior.jpeg"
                       target="_blank"
                       rel="noopener noreferrer"
                       ><img
-                        src="photos/small/bandar-pasar.webp"
+                        src="photos/small/salon-interior.webp"
                         width="720"
-                        height="960" class="photo-scene"
-                        alt="Bandar 星期六 Pasar 实景"
+                        height="956" class="photo-scene"
+                        alt="店内环境"
                         loading="lazy"
                     /></a>
-                    <figcaption>Bandar 星期六 Pasar 实景</figcaption>
+                    <figcaption>店内环境</figcaption>
                   </figure>
-                  <p>
-                    每个星期六，在 Bandar Eco-Shop
-                    同一排。具体开摊和收摊时间先向当地同学确认。
-                  </p>
+                  <figure>
+                    <a
+                      href="photos/salon-prices.jpeg"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><img
+                        src="photos/small/salon-prices.webp"
+                        width="1284"
+                        height="949" class="photo-notice"
+                        alt="查看店内价目表原图"
+                        loading="lazy"
+                    /></a>
+                    <figcaption>查看店内价目表原图</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </details>
+            <details class="place-row" id="outing-chinese-food">
+              <summary><h3 class="row-name">想吃煮炒，先约好时间</h3><span class="row-note">下午 3:00–晚上 10:00</span></summary>
+              <div class="place-body">
+                <p>
+                  煮炒时间：下午 3:00–晚上
+                  10:00。同学提供的地点和联络号码如下，出发前可先询问当天有没有开、菜单和价格。
+                </p>
+                <p><b>33G9+8J, 26700 Muadzam Shah, Pahang</b></p>
+                <div class="outing-actions">
                   <a
-                    href="https://www.google.com/maps/search/?api=1&amp;query=Eco-Shop%20Muadzam%20Shah%20Jalan%20Medan%20Mewah%2011"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=33G9%2B8J%20Muadzam%20Shah%20Pahang"
                     target="_blank"
                     rel="noopener noreferrer"
                     >打开地点地图</a
+                  ><a
+                    href="tel:+60163387093"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >016-338 7093</a
+                  ><a
+                    href="tel:+60192323266"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >019-232 3266</a
                   >
                 </div>
-              <article class="outing-place local-life-card" id="muadzam-bus-terminal"><h4>Muadzam Shah 巴士总站</h4><p>Jalan Masjid, Medan Mewah, 26810 Muadzam Shah, Pahang</p><p>如果找不到 Grab，可以尝试巴士站后面的 Taxi。</p><p>学生推荐在 redBus 买巴士票；购票时确认上车地点和出发时间。</p><p>学生分享 · 2026年10月8日</p><div class="local-life-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Stesen%20Bas%20Muadzam%20Shah%20Jalan%20Masjid" target="_blank" rel="noopener noreferrer">打开地点地图</a><a href="https://www.redbus.my/bus-online/muadzam-shah/stesen-bas-muadzam-shah" target="_blank" rel="noopener noreferrer">购买巴士票 · redBus</a><a href="tel:+60139220344">Taxi · +60 13-922 0344</a><a href="tel:+60137949229">Taxi · +60 13-794 9229</a><a href="tel:+60199029727">Taxi · +60 19-902 9727</a></div></article><article class="outing-place local-life-card" id="vegas-technology"><h4>Vegas Technology Ent · 电脑／羽毛球店</h4><p>Bangunan Kedai MM95 Tingkat Bawah, Jalan Medan Mewah 8, 26700 Muadzam Shah, Pahang</p><p>手机或电脑坏了，可以到这里询问维修；也有售卖电脑配件。</p><p>地址由学生提供，网上记录的街道不同；出发前请致电确认现址和维修服务。</p><p>学生分享 · 2026年10月8日</p><div class="local-life-actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=Vegas%20Technology%20Enterprise%20Muadzam%20Shah" target="_blank" rel="noopener noreferrer">打开地点地图</a><a href="tel:+60108026389">拨打电话 · +60 10-802 6389</a></div></article></div>
-              <div class="outing-tip">
-                <b>逛 Pasar 小提醒</b>
                 <p>
-                  带点零钱和购物袋；先问价格再买。地图指向 Eco-Shop
-                  这一排，抵达后再找当天的摊位。
+                  地图记录名称为「Restoran muadzam shah
+                  茶室包点心」。两支电话由同学提供，暂未确认分别对应哪间店；第二间餐馆的名称与定位待补充。
+                </p>
+                <div class="outing-tip">
+                  <b>别扑空，也别误会价格</b>
+                  <p>
+                    煮炒时段不等于整间店的营业时间。点合菜前先问份量、总价和等候时间；用餐需求也可以先向店家说明。
+                  </p>
+                </div>
+              </div>
+            </details>
+            <details class="place-row" id="outing-transport">
+              <summary><h3 class="row-name">现在出门怎么去？</h3><span class="row-note">Grab 或 Taxi，没有巴士</span></summary>
+              <div class="place-body">
+                <p>
+                  目前出门可选择 Grab 或
+                  Taxi，没有巴士服务。先确认有车接单，再安排出发；回程也记得提前约好。
+                </p>
+                <button type="button" class="soft-button" data-read-target="hostel-blocks">查看带车申请与校外停车说明</button>
+                <p class="detail-source">
+                  资料由同学于 2026年10月3日补充；车辆申请条件与批准安排以 HEP
+                  最新通知为准。
                 </p>
               </div>
-            </article>
+            </details>
           </div>
-          <article class="outing-feature">
-            <div>
-              <span class="tag">SATELIT</span>
-              <h3>SP Hair Salon</h3>
-              <p>
-                Satelit 区 Eco-Shop 楼上的华人理发店。星期日休息，别白跑一趟啦。
-              </p>
-              <dl class="outing-prices">
-                <div>
-                  <dt>男生剪发</dt>
-                  <dd>RM15 起</dd>
-                </div>
-                <div>
-                  <dt>女生剪发</dt>
-                  <dd>RM20+，按长度</dd>
-                </div>
-                <div>
-                  <dt>休息日</dt>
-                  <dd>星期日</dd>
-                </div>
-              </dl>
-              <p>
-                以上为同学提供的参考价；照片价目表列男生 RM15–28、女生
-                RM25–40。先说清楚只剪或洗剪，再让店家确认总价。
-              </p>
-              <div class="outing-actions">
-                <a
-                  href="tel:+60169296515"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >拨打理发店 · 016-929 6515</a
-                >
-              </div>
-            </div>
-            <div class="outing-photos">
-              <figure>
-                <a
-                  href="photos/salon-interior.jpeg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><img
-                    src="photos/small/salon-interior.webp"
-                    width="720"
-                    height="956" class="photo-scene"
-                    alt="店内环境"
-                    loading="lazy"
-                /></a>
-                <figcaption>店内环境</figcaption>
-              </figure>
-              <figure>
-                <a
-                  href="photos/salon-prices.jpeg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><img
-                    src="photos/small/salon-prices.webp"
-                    width="1284"
-                    height="949" class="photo-notice"
-                    alt="查看店内价目表原图"
-                    loading="lazy"
-                /></a>
-                <figcaption>查看店内价目表原图</figcaption>
-              </figure>
-            </div>
-          </article>
-          <article id="outing-chinese-food" class="outing-feature outing-food">
-            <div>
-              <span class="tag">华人餐 · 煮炒</span>
-              <h3>想吃煮炒，先约好时间</h3>
-              <p>
-                煮炒时间：下午 3:00–晚上
-                10:00。同学提供的地点和联络号码如下，出发前可先询问当天有没有开、菜单和价格。
-              </p>
-              <p><b>33G9+8J, 26700 Muadzam Shah, Pahang</b></p>
-              <div class="outing-actions">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&amp;query=33G9%2B8J%20Muadzam%20Shah%20Pahang"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >打开地点地图</a
-                ><a
-                  href="tel:+60163387093"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >016-338 7093</a
-                ><a
-                  href="tel:+60192323266"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >019-232 3266</a
-                >
-              </div>
-              <p>
-                地图记录名称为「Restoran muadzam shah
-                茶室包点心」。两支电话由同学提供，暂未确认分别对应哪间店；第二间餐馆的名称与定位待补充。
-              </p>
-            </div>
-            <div class="outing-tip">
-              <b>别扑空，也别误会价格</b>
-              <p>
-                煮炒时段不等于整间店的营业时间。点合菜前先问份量、总价和等候时间；用餐需求也可以先向店家说明。
-              </p>
-            </div>
-          </article>
-          <article class="outing-feature" id="outing-transport">
-            <div>
-              <span class="tag">Grab / Taxi</span>
-              <h3>现在出门怎么去？</h3>
-              <p>
-                目前出门可选择 Grab 或
-                Taxi，没有巴士服务。先确认有车接单，再安排出发；回程也记得提前约好。
-              </p>
-              <h3>想带摩托或汽车来学校？</h3>
-              <p>
-                可通过 SPMP 或到 HEP 申请：Sem 2 起可申请带摩托，Sem 3
-                起可申请带汽车。先完成申请并确认获批，再按学校要求停放。
-              </p>
-            </div>
-            <div class="outing-tip">
-              <h3>校外停车场</h3>
-              <p>
-                不论 Sem
-                几，也可选择把车停在校外停车场。但那里没有监管，车辆与财物需要自行看顾；这不等于获准把车带进校园。
-              </p>
-            </div>
-            <p class="detail-source">
-              资料由同学于 2026年10月3日补充；车辆申请条件与批准安排以 HEP
-              最新通知为准。
-            </p>
-          </article>
           <div class="outing-reminders">
             <h3>出门前，学长姐提醒你</h3>
             <ul>
@@ -1572,27 +1548,27 @@
     </dialog>
     <footer>
       <b>PMS 校园探索</b>
-      <span>© PMS 校园探索 · 学生项目草稿，非 PMS 官方网站。</span
+      <span>© PMS 校园探索 · 学生制作，非 PMS 官方网站。</span
       ><span>开放时间及使用条例以校方最新通知为准。</span
-      ><a href="community.html">校园社区 · Community</a
-      ><a href="admin.html">Admin</a>
+      ><a href="community.html">校园社区 · Community</a>
     </footer>
-    <script src="life-data.js?v=1.22"></script>
-    <script src="enhancements.js?v=1.23"></script>
-    <script src="map-ui.js?v=1.26"></script>
+    <script src="life-data.js?v=1.27"></script>
+    <script src="enhancements.js?v=1.27"></script>
+    <script src="map-ui.js?v=1.27"></script>
     <script src="photo-sizes.js?v=1.22"></script>
-    <script src="app.js?v=1.26"></script>
+    <script src="app.js?v=1.27"></script>
     <script src="guide-tools.js?v=1.26"></script>
-    <script src="site-tools.js?v=1.23"></script>
+    <script src="life-list.js?v=1.27"></script>
+    <script src="site-tools.js?v=1.27"></script>
     <script src="language.js?v=1.17"></script>
-    <script src="usability.js?v=1.23"></script>
-    <script src="campus-entry.js?v=1.23"></script>
+    <script src="usability.js?v=1.27"></script>
+    <script src="campus-entry.js?v=1.27"></script>
     <script src="forum-config.js?v=1.17"></script>
-    <script src="cms-public.js?v=1.27"></script>
-    <script src="complete.js?v=1.24"></script>
+    <script src="cms-public.js?v=1.28"></script>
+    <script src="complete.js?v=1.27"></script>
     <script src="navigation.js?v=1.21"></script>
-    <script src="ui-friendly.js?v=1.17"></script>
-    <script src="mobile-layout.js?v=1.25"></script>
-  <script src="accounts.js?v=1.25"></script>
+    <script src="ui-friendly.js?v=1.27"></script>
+    <script src="mobile-layout.js?v=1.27"></script>
+  <script src="accounts.js?v=1.27"></script>
 <script src="header-classic.js?v=1.23"></script><script src="repair.js?v=1.17"></script></body>
 </html>

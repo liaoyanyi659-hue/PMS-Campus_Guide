@@ -15,6 +15,11 @@
   const connection=()=>{offline.hidden=navigator.onLine;};window.addEventListener('online',connection);window.addEventListener('offline',connection);connection();
   // Dynamic content uses live announcements; content remains available without a connection.
   for(const id of ['notice','message','connection','correction-status']){const el=document.getElementById(id);if(el){el.setAttribute('role','status');el.setAttribute('aria-live','polite');}}
-  document.addEventListener('pms-language-change',()=>{if(location.pathname.endsWith('admin.html'))document.getElementById('campus-language').value=PMS_UI.language;document.title=location.pathname.endsWith('admin.html')?t('PMS Explore · Administration'):location.pathname.endsWith('campus.html')?t('Info & Events · PMS Explore'):document.title;});
+  function retitle(){
+    if(location.pathname.endsWith('admin.html')){document.getElementById('campus-language').value=PMS_UI.language;document.title=t('PMS Explore · Administration');}
+    else if(location.pathname.endsWith('campus.html'))document.title=t('资讯与活动 · PMS 校园探索');
+  }
+  document.addEventListener('pms-language-change',retitle);
+  retitle();
   PMS_UI.refresh();
 })();

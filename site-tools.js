@@ -17,47 +17,6 @@
     );
   let autoId = 0;
   const ensureId = (el) => el.id || (el.id = "reading-item-" + ++autoId);
-  // Separate laundry from food; retain every service card and existing handlers.
-  const services = $("#daily-services"),
-    laundry = document.createElement("div");
-  laundry.id = "laundry-services";
-  laundry.className = "lifegrid";
-  Array.from(services.children)
-    .filter((el) => el.querySelector("h2")?.textContent.includes("洗衣"))
-    .forEach((el) => laundry.append(el));
-  const laundryTitle = document.createElement("h2");
-  laundryTitle.className = "sectiontitle";
-  laundryTitle.id = "life-laundry";
-  laundryTitle.textContent = "洗衣与服务";
-  services.after(laundryTitle, laundry);
-  const foodTitle = services.previousElementSibling.previousElementSibling;
-  foodTitle.id = "life-food";
-  foodTitle.textContent = "吃饭与购物";
-  const sportsTitle = laundry.nextElementSibling;
-  sportsTitle.id = "life-sports";
-  sportsTitle.textContent = "运动与休闲";
-  const sportsGrid = sportsTitle.nextElementSibling;
-  Array.from(sportsGrid.children).forEach((el) => {
-    const h = el.querySelector("h2");
-    if (h?.textContent === "校园门禁时间") {
-      el.id = "campus-gate";
-      $("#outing-guide").prepend(el);
-    } else if (h?.textContent === "包裹与学习资料") laundry.append(el);
-  });
-  const shortcuts = document.createElement("div");
-  shortcuts.className = "life-shortcuts";
-  shortcuts.setAttribute("role", "navigation");
-  shortcuts.setAttribute("aria-label", "校园生活分类");
-  shortcuts.innerHTML = [
-    ["open-now", "营业状态"],
-    ["life-food", "吃饭与购物"],
-    ["life-laundry", "洗衣与服务"],
-    ["life-sports", "运动与休闲"],
-    ["outing-guide", "外出篇"],
-  ]
-    .map(([id, label]) => `<a href="#${id}">${label}</a>`)
-    .join("");
-  $("#life .intro").after(shortcuts);
   // Source labels describe provenance, not a new verification claim.
   function badge(el, label, kind = "experience") {
     const span = document.createElement("span");
@@ -75,12 +34,6 @@
   all("#about .article")
     .filter((el) => el.querySelector('a[href*="pms.mypolycc.edu.my"]'))
     .forEach((el) => badge(el, "校方资料 · 见官网来源", "official"));
-  all("#daily-services .article,#laundry-services .article").forEach((el) =>
-    badge(el, "维护者提供"),
-  );
-  const pool = $("#pool-guide");
-  if (pool) badge(pool, "现场告示照片", "notice");
-  all("#outing-guide .outing-feature").forEach((el) => badge(el, "学长姐分享"));
   const sourceHelp = document.createElement("details");
   sourceHelp.className = "source-key";
   sourceHelp.innerHTML =
@@ -132,11 +85,10 @@
   all("#guide .club-category").forEach((el) =>
     fold(el, Array.from(el.querySelectorAll("h4"), text).join(" · ")),
   );
+  // Load the Google map only when the area is opened.
   ["outing-satelit", "outing-bandar"].forEach((id) => {
     const area = document.getElementById(id);
-    fold(area, Array.from(area.querySelectorAll("h4"), text).join(" · "));
-    // Load the Google map only when the area is opened, never on the home page.
-    area.querySelector(".reading-details").addEventListener(
+    area.addEventListener(
       "toggle",
       () => {
         const map = area.querySelector("iframe[data-src]");
@@ -145,22 +97,6 @@
       { once: true },
     );
   });
-  // Consolidate repeated vehicle/parking instructions into the main guide.
-  const transport = $("#outing-transport");
-  transport.querySelectorAll("h3").forEach((h) => {
-    if (h.textContent === "想带摩托或汽车来学校？") {
-      const p = h.nextElementSibling;
-      p.remove();
-      h.remove();
-    }
-  });
-  transport.querySelector(".outing-tip")?.remove();
-  const vehicleLink = document.createElement("button");
-  vehicleLink.type = "button";
-  vehicleLink.className = "soft-button";
-  vehicleLink.dataset.readTarget = "hostel-blocks";
-  vehicleLink.textContent = "查看带车申请与校外停车说明";
-  transport.append(vehicleLink);
   // Download a self-contained text guide in the currently selected language.
   const offline = document.createElement("div");
   offline.className = "offline-entry";
@@ -243,7 +179,7 @@
     place: i,
   })).filter(r => !window.PMS_CMS?.hidden(r.title) && !window.PMS_CMS?.hidden(places[r.place][0]));
   const selector =
-    "#guide .guide-block,#guide .tip-fold:not(.check-group),#guide .faq-item,#guide .club-card,#life .article,#life .outing-place,#life .outing-feature,#about .article,#about .guide-block";
+    "#guide .guide-block,#guide .tip-fold:not(.check-group),#guide .faq-item,#guide .club-card,#life .place-row,#life .outing-place,#about .article,#about .guide-block";
   all(selector).forEach((el) => {
     if(el.hidden || el.closest('[hidden]')) return;
     const heading = el.querySelector("h2,h3,h4") || el.querySelector("summary");

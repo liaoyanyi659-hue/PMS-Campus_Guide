@@ -220,25 +220,22 @@ function todaySchedule(name, now = new Date()) {
         ? "周五维护与清洁，时间表列为关闭。"
         : "按分组告示展示，不代表所有人都可入场。手写告示另列 13:00–14:00 休息；周末如有课程将关闭，请向柜台确认。";
   } else known = false;
-  const minutes = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
-  const active = slots.find(
-    (s) => c.minutes >= minutes(s.a) && c.minutes < minutes(s.b),
+  // The pool closes for lunch at weekends, though its timetable shows one long session.
+  const sessions =
+    name === "游泳池" && [0, 6].includes(d)
+      ? slots.flatMap((s) => [
+          { ...s, b: "13:00" },
+          { ...s, a: "14:00" },
+        ])
+      : slots;
+  const open = sessions.some(
+    (s) => c.minutes >= clockMinutes(s.a) && c.minutes < clockMinutes(s.b),
   );
-  const poolRest =
-    name === "游泳池" &&
-    [0, 6].includes(d) &&
-    c.minutes >= 780 &&
-    c.minutes < 840;
   return {
-    state: !known
-      ? "unknown"
-      : poolRest
-        ? "closed"
-        : active
-          ? "open"
-          : "closed",
+    state: !known ? "unknown" : open ? "open" : "closed",
     clock: c,
     slots,
+    sessions,
     note: known
       ? note
       : note.startsWith("周末")
@@ -246,18 +243,95 @@ function todaySchedule(name, now = new Date()) {
         : "今天的开放安排未确认，请查看原营业页面或现场告示。",
     status: !known
       ? "时间待确认"
-      : poolRest
-        ? "按时间表 · 非营业"
-        : active
-          ? `按时间表 · ${active.label || "开放时段"}`
-          : slots.length
-            ? "按时间表 · 非营业"
-            : "按时间表 · 非营业",
+      : open
+        ? "按时间表 · 开放时段"
+        : "按时间表 · 非营业",
+  };
+}
+function clockMinutes(t) {
+  return Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+}
+const closingSoon = 30;
+// Until when a place is open, or when it opens next, from the same timetable as todaySchedule().
+function openingInfo(name, now = new Date()) {
+  const today = todaySchedule(name, now),
+    at = today.clock.minutes,
+    sessions = (t) => t.sessions || t.slots;
+  if (today.state === "unknown") return { state: "unknown", today };
+  if (today.state === "open") {
+    const slot = sessions(today).find(
+      (s) => at >= clockMinutes(s.a) && at < clockMinutes(s.b),
+    );
+    return { state: "open", today, slot, left: clockMinutes(slot.b) - at };
+  }
+  for (let days = 0; days < 8; days++) {
+    const date = new Date(now.getTime() + days * 864e5),
+      t = days ? todaySchedule(name, date) : today;
+    // Do not name a later day while an earlier one is still unconfirmed.
+    if (t.state === "unknown") return { state: "closed", today, days, date };
+    const slot = sessions(t).find((s) => days || clockMinutes(s.a) > at);
+    if (slot) return { state: "closed", today, days, date, slot };
+  }
+  return { state: "closed", today };
+}
+// One short line in the chosen language: "Open until 16:30", "Opens tomorrow 08:00".
+function openingLine(name, now = new Date()) {
+  const info = openingInfo(name, now),
+    { state, today, slot, days, date, left } = info,
+    language = window.PMS_UI?.language || "en",
+    L = (en, ms, zh) => ({ en, ms, zh })[language] || en,
+    weekday = () =>
+      days === 1
+        ? L("tomorrow", "esok", "明天")
+        : new Intl.DateTimeFormat({ en: "en-GB", ms: "ms-MY", zh: "zh-CN" }[language], {
+            timeZone: "Asia/Kuala_Lumpur",
+            weekday: language === "zh" ? "short" : "long",
+          }).format(date),
+    // Sessions with a label are for one group only, so the group always comes first.
+    group = slot?.label ? window.PMS_UI.translate(slot.label) : "";
+  if (state === "unknown")
+    return {
+      state,
+      text: lifeByName.get(name)?.hours?.some((h) => /\d{2}:\d{2}/.test(h[1]))
+        ? L("Today’s hours unconfirmed", "Waktu hari ini belum disahkan", "今日时间待确认")
+        : L("Hours unconfirmed", "Waktu belum disahkan", "时间待确认"),
+    };
+  if (state === "open" && group)
+    return {
+      state: "group",
+      text: L(`Now: ${group}, until ${slot.b}`, `Sekarang: ${group}, hingga ${slot.b}`, `现在：${group}，到 ${slot.b}`),
+    };
+  if (state === "open")
+    return left <= closingSoon
+      ? {
+          state: "soon",
+          text: L(`Closes in ${left} min`, `Tutup dalam ${left} minit`, `还有 ${left} 分钟关门`),
+        }
+      : { state, text: L(`Open until ${slot.b}`, `Buka hingga ${slot.b}`, `开到 ${slot.b}`) };
+  if (!slot && date)
+    return {
+      state,
+      text: L(
+        `Closed. Hours ${days === 1 ? "tomorrow" : "on " + weekday()} unconfirmed`,
+        `Tutup. Waktu ${weekday()} belum disahkan`,
+        `已关门，${weekday()}时间待确认`,
+      ),
+    };
+  if (!slot) return { state, text: window.PMS_UI.translate(today.status) };
+  const when = days ? `${weekday()} ${slot.a}` : slot.a;
+  return {
+    state,
+    text: group
+      ? L(`Next: ${group}, ${when}`, `Seterusnya: ${group}, ${when}`, `下一场：${group}，${when}`)
+      : days
+        ? L(`Opens ${when}`, `Buka ${when}`, `${when} 开门`)
+        : L(`Opens at ${when}`, `Buka pukul ${when}`, `${when} 开门`),
   };
 }
 function todayMarkup(name) {
-  const t = todaySchedule(name);
-  return `<div class="today-panel" data-today="${name}"><h3>今天 · ${["周日", "周一", "周二", "周三", "周四", "周五", "周六"][t.clock.day]}</h3><strong>${t.status}</strong><p>${t.slots.map((s) => `${s.a}–${s.b}${s.label ? " · " + s.label : ""}`).join("<br>") || "暂无开放时段"}</p><small${/^(按所提供的常规|今天的开放安排)/.test(t.note) ? ' class="common-note"' : ""}>${t.note}</small><small class="as-of">马来西亚时间 · ${t.clock.date}</small></div>`;
+  const t = todaySchedule(name),
+    line = openingLine(name);
+  return `<div class="today-panel" data-today="${name}"><h3>今天 · ${["周日", "周一", "周二", "周三", "周四", "周五", "周六"][t.clock.day]}</h3><strong data-no-translate>${line.text}</strong>${t.special ? `<p class="today-special">${t.status}</p>` : ""}${t.state === "unknown" ? "" : `<p>${t.slots.map((s) => `${s.a}–${s.b}${s.label ? " · " + s.label : ""}`).join("<br>") || "今日无开放时段"}</p>`}<small${/^(按所提供的常规|今天的开放安排)/.test(t.note) ? ' class="common-note"' : ""}>${t.note}</small><small class="as-of">马来西亚时间 · ${t.clock.date}</small></div>`;
 }
 function placeExtras(p) {
   return `${["Bizz Mall", "食堂"].includes(p[0]) || (p[1] === "教学区域" && p[0] !== "图书馆") ? "" : todayMarkup(p[0])}${p[0] === "学生宿舍区" ? '<div class="detail">' + kamsisOfficeMarkup() + feloMarkup() + "</div>" : ""}${window.PMS_BUILDINGS.markup(p[0]) || `<div class="wayfinding"><h3>入口与楼层</h3><p>${locationHints[p[0]] || "地图标示设施所在区域；具体入口与楼层待补充，请参照现场指示。"}</p></div>`}`;

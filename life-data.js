@@ -111,13 +111,21 @@ function hoursMarkup(e) {
     "</dl>"
   );
 }
-// Cards with a known timetable lead with today's status; the rest opens on demand.
-function detailsMarkup(e) {
-  const body = hoursMarkup(e) + sectionsMarkup(e);
-  return e.hours.some(([, time]) => /\d{2}:\d{2}/.test(time))
-    ? `<details class="reading-details"><summary>完整时间与详情</summary>${body}</details>`
-    : body;
-}
 function sectionsMarkup(e) {
   return e.sections.map(([title, body]) => `<h3>${title}</h3>${body}`).join("");
 }
+// Where a place is, or the one thing to know before going: English, Malay, Chinese.
+const placeNotes = {
+  食堂: ["DuitNow, TNG or cash", "DuitNow, TNG atau tunai", "DuitNow、TNG、现金"],
+  学术区食堂: ["Cafe Akademik", "Cafe Akademik", "Cafe Akademik"],
+  "Cafe Koi": ["South side of the ring building", "Selatan bangunan bulat", "校园中心环形楼，南侧"],
+  "Coop Mart": ["In the hostel area, by the cafeteria", "Kawasan asrama, sebelah kafeteria", "宿舍区内，食堂旁"],
+  "Café Siber": ["Below the HEP office", "Di bawah pejabat HEP", "学生事务处楼下"],
+  "Bizz Mall": ["The parcel centre is here", "Pusat Parcel di sini", "包裹中心就在这里"],
+  宿舍洗衣服务: ["In the hostels. Wash RM4, dry RM4", "Di asrama. Basuh RM4, kering RM4", "在宿舍里。洗 RM4，烘 RM4"],
+  "Bizz Mall 旁洗衣服务": ["Behind the women’s hostels. Wash RM5, dry RM4", "Belakang asrama perempuan. Basuh RM5, kering RM4", "女生宿舍后方。洗 RM5，烘 RM4"],
+  包裹中心: ["Inside Bizz Mall", "Di dalam Bizz Mall", "在 Bizz Mall 里面"],
+  图书馆: ["Level 1, Bilik Studio UIDM", "Aras 1, Bilik Studio UIDM", "1 楼，Bilik Studio UIDM"],
+  游泳池: ["Next to JPH. Each session is for one group", "Sebelah JPH. Setiap sesi untuk satu kumpulan", "JPH 旁，分时段给不同的人用"],
+  体育综合设施: ["Badminton, volleyball, basketball, track", "Badminton, bola tampar, bola keranjang, trek", "羽毛球、排球、篮球、跑道"],
+};
