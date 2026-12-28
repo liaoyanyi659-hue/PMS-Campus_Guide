@@ -77,9 +77,10 @@ function updateChecks() {
     group.querySelector(".check-count").textContent =
       `${group.querySelectorAll(":checked").length} / ${group.querySelectorAll("input").length}`;
   });
+  $("reset-checklist").hidden = !done;
   try {
     localStorage.setItem(storageKey, JSON.stringify(checked));
-    $("storage-note").textContent = "已保存在当前浏览器。";
+    $("storage-note").textContent = "勾选只保存在这台设备的浏览器中。";
   } catch {
     $("storage-note").textContent =
       "当前浏览器无法保存，关闭页面后勾选可能丢失。";
@@ -101,58 +102,58 @@ $("reset-checklist").onclick = () => {
   updateChecks();
 };
 updateChecks();
-// Start at the first group that still has something to do.
-Array.from(document.querySelectorAll(".check-group"))
-  .find((group) => group.querySelector("input:not(:checked)"))
-  ?.setAttribute("open", "");
 const directoryUrl =
   "https://pms.mypolycc.edu.my/index.php/hubungi-kami-2/direktori";
+const contactRow = (id, name, note, body) =>
+  `<details class="place-row" id="${id}"><summary><h4 class="row-name">${name}</h4><span class="row-note">${note}</span></summary><div class="place-body">${body}</div></details>`;
 $("contact-list").innerHTML =
-  `<article class="contact-card"><h3>学校总机 · PMS</h3><p>一般咨询，或请总机协助转接相关单位。</p><div class="contact-calls"><a href="tel:+6094502005">09-450 2005</a><a href="tel:+6094502006">09-450 2006</a><a href="tel:+6094502007">09-450 2007</a></div><small>来源：<a href="${directoryUrl}" target="_blank" rel="noopener noreferrer">学校官网通讯录</a><br>2026-10-02 查阅公开检索资料；拨通后请确认单位。</small></article>` +
+  contactRow(
+    "contact-felo",
+    "宿舍有事，找 Felo",
+    "办公室每天 21:00–23:00，生病时找值班的 Felo-on-call",
+    feloMarkup().replace("<h3>宿舍有事，找 Felo</h3>", ""),
+  ) +
   [
     [
-      "学生事务处 · HEP",
-      "报到、学生事务及福利问题",
-      "前往校园中心 HEP 办公区域。",
-    ],
-    [
+      "contact-security",
       "校园警卫处",
       "校园出入及现场安全求助",
       "请前往警卫处；直线号码尚未核实。",
     ],
     [
+      "contact-hep",
+      "学生事务处 · HEP",
+      "报到、学生事务及福利问题",
+      "前往校园中心 HEP 办公区域。",
+    ],
+    [
+      "contact-department",
       "科系办公室 · JKM / JTMK / JPH 等",
       "课表、科系手续及学业咨询",
       "请联系所属科系办公室，或请总机协助转接。",
     ],
   ]
-    .map(
-      ([name, help, where]) =>
-        `<details class="contact-card tip-fold"><summary><h3>${name}</h3></summary><p>${help}</p><p>${where}</p><small>专用电话待确认；以下为学校总机。</small><p><a href="tel:+6094502005">拨打总机 09-450 2005</a></p><a href="${directoryUrl}" target="_blank" rel="noopener noreferrer">查看官方通讯录</a></details>`,
+    .map(([id, name, help, where]) =>
+      contactRow(
+        id,
+        name,
+        help,
+        `<p>${where}</p><p>专用电话待确认；以下为学校总机。</p><p><a href="tel:+6094502005">拨打总机 09-450 2005</a></p><p><a href="${directoryUrl}" target="_blank" rel="noopener noreferrer">查看官方通讯录</a></p>`,
+      ),
     )
-    .join("");
-$("contact-list").innerHTML +=
-  '<article class="contact-card">' + feloMarkup() + "</article>";
+    .join("") +
+  contactRow(
+    "contact-switchboard",
+    "学校总机 · PMS",
+    "09-450 2005",
+    `<p>一般咨询，或请总机协助转接相关单位。</p><div class="contact-calls"><a href="tel:+6094502005">09-450 2005</a><a href="tel:+6094502006">09-450 2006</a><a href="tel:+6094502007">09-450 2007</a></div><p class="detail-source">来源：<a href="${directoryUrl}" target="_blank" rel="noopener noreferrer">学校官网通讯录</a></p><p class="detail-source">2026-10-02 查阅公开检索资料；拨通后请确认单位。</p>`,
+  );
+// Only questions that no row above already answers.
 const questions = [
-  [
-    "房间设备坏了怎么办？",
-    "迎新期间，如果房间的灯、风扇、水管、门锁等设备损坏，可以找 Felo 老师或负责的学长姐协助。说明 Block、房号和损坏情况，方便他们跟进。",
-    null,
-  ],
   [
     "现在出门有巴士吗？",
     "目前出门可选择 Grab 或 Taxi，没有巴士服务。先确认有车接单，再安排出发；回程也记得提前约好。",
     null,
-  ],
-  [
-    "哪一个 Sem 可以带车？",
-    "可通过 SPMP 或到 HEP 申请：Sem 2 起可申请带摩托，Sem 3 起可申请带汽车。先完成申请并确认获批，再按学校要求停放。不论 Sem 几，也可选择把车停在校外停车场。但那里没有监管，车辆与财物需要自行看顾；这不等于获准把车带进校园。",
-    null,
-  ],
-  [
-    "男生和女生宿舍怎样分？",
-    "男生宿舍：Block A–E。女生宿舍：Block 1–5。",
-    "学生宿舍区",
   ],
   [
     "包裹在哪里领？",
@@ -175,11 +176,6 @@ const questions = [
     "Bizz Mall 旁洗衣服务",
   ],
   [
-    "外出需要带什么？最迟几点回来？",
-    "按提供的指南，需学生卡、有领衣服、长裤及包鞋。周一至周四门禁 08:00–19:00，周五至周日 08:00–22:00；周五 12:00–14:00 暂停出入。实际安排以校方通知为准。",
-    null,
-  ],
-  [
     "周末哪里可能没有营业？",
     "食堂周末及假期大部分店铺可能不营业；Café Siber 周末时间待确认。Coop Mart 有周末时段，可查看地点详情。",
     "Coop Mart",
@@ -198,7 +194,7 @@ const questions = [
 $("faq-list").innerHTML = questions
   .map(
     ([q, a, name]) =>
-      `<details class="faq-item"><summary>${q}</summary><p>${a}</p>${name ? `<button class="soft-button" data-jump="${name}">查看${name}</button>` : ""}</details>`,
+      `<details class="place-row"><summary><h4 class="row-name">${q}</h4></summary><div class="place-body"><p>${a}</p>${name ? `<button class="soft-button" data-jump="${name}">查看${name}</button>` : ""}</div></details>`,
   )
   .join("");
 document.querySelectorAll("[data-jump]").forEach(

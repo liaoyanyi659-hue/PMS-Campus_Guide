@@ -9,6 +9,11 @@
     let signedIn=false;try{signedIn=!!sessionStorage.getItem('pms-forum-token');}catch(_){}
     if(!signedIn){event.preventDefault();event.stopImmediatePropagation();location.assign('login.html?next=complaints.html');}
   },true);
+  // The 3D map keeps its own language setting: open it in the language being read here.
+  document.addEventListener('click', (event) => {
+    if(event.target.closest('a[href*="/map-pms-3d/"]'))
+      try{localStorage.setItem('pms3d.lang',JSON.stringify(window.PMS_UI?.language||'zh'));}catch(_){}
+  },true);
   if (document.getElementById("pms-navigation-menu")) return;
   const header = document.querySelector("body > header");
   if (!header || !window.HTMLDialogElement) return;

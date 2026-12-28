@@ -87,7 +87,7 @@
       sections = sectionsMarkup(e).replace(/<(\/?)h3>/g, "<$1h5>");
     return `<div class="place-body">${photoMarkup(name)}<div class="place-text">${
       e.ms && e.ms !== name && e.ms !== safe(managed || "") ? `<p class="place-ms" data-no-translate>${e.ms}</p>` : ""
-    }<p>${about}</p>${known(e) ? todayMarkup(name) + hoursMarkup(e) : ""}${sections}${extra[name]?.() || ""}<p class="updated-meta">资料更新：${updated[name] || "2026-10-02"}</p></div>${name === "游泳池" ? poolPhotoMarkup() : ""}</div>`;
+    }<p>${about}</p>${known(e) ? todayMarkup(name) + hoursMarkup(e) : ""}${sections}${extra[name]?.() || ""}${map3dMarkup(name)}<p class="updated-meta">资料更新：${updated[name] || "2026-10-02"}</p></div>${name === "游泳池" ? poolPhotoMarkup() : ""}</div>`;
   }
   const rows = new Map(),
     drawn = new Map();
@@ -102,6 +102,7 @@
       row.dataset.place = name;
       // A row whose text is in the page keeps it.
       row.fixed = row.querySelector(".place-body");
+      row.fixed?.querySelector(".updated-meta").insertAdjacentHTML("beforebegin", map3dMarkup(name));
       $(box).append(row);
       rows.set(name, row);
     }

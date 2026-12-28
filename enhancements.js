@@ -99,7 +99,8 @@ const locationHints = {
   游泳池: "JPH 旁，地图标示泳池区域；具体入口以现场为准。",
 };
 const searchAliases = {
-  图书馆: "library perpustakaan books buku 读书 自习",
+  伊斯兰中心: "surau masjid solat prayer room 祈祷室 清真寺",
+  图书馆: "library perpustakaan books buku 读书 自习 借书",
   "Coop Mart": "便利店 购物 生活用品 coop mall",
   "Café Siber":
     "cyber cafe siber printing print cetak cetakan fotokopi alat tulis 打印 photostat 复印 文具",
@@ -336,6 +337,46 @@ function todayMarkup(name) {
 function placeExtras(p) {
   return `${["Bizz Mall", "食堂"].includes(p[0]) || (p[1] === "教学区域" && p[0] !== "图书馆") ? "" : todayMarkup(p[0])}${p[0] === "学生宿舍区" ? '<div class="detail">' + kamsisOfficeMarkup() + feloMarkup() + "</div>" : ""}${window.PMS_BUILDINGS.markup(p[0]) || `<div class="wayfinding"><h3>入口与楼层</h3><p>${locationHints[p[0]] || "地图标示设施所在区域；具体入口与楼层待补充，请参照现场指示。"}</p></div>`}`;
 }
+// The same places in the 3D map: #p= opens the place, #r=from,to draws the way there.
+const map3d = "https://liaoyanyi659-hue.github.io/map-pms-3d/";
+const map3dPlaces = {
+  行政办公室: "admin",
+  旅游与酒店管理系: "jph",
+  伊斯兰中心: "pusat_islam",
+  体育综合设施: "sukan",
+  发展与维修单位: "jps",
+  田径场: "track",
+  图书馆: "library",
+  "Coop Mart": "coop_mart",
+  "Cafe Koi": "cafe_koi",
+  包裹中心: "parcel",
+  "Bizz Mall": "bizz_mall",
+  "Bizz Mall 旁洗衣服务": "dobi_bizz",
+  食堂: "cafeteria",
+  "Café Siber": "cafe_siber",
+  学生事务处: "hep",
+  机械工程系: "jkm",
+  "JRKV 教学区域": "jrkv",
+  资讯与通讯科技系: "jtmk",
+  "JP / JPA / JMSK 教学区域": "jp_jpa_jmsk",
+  学术区食堂: "cafe_akademik",
+  学生宿舍区: "kamsis",
+  宿舍洗衣服务: "dobi_kamsis",
+  游泳池: "pool",
+  校园湖: "tasik",
+};
+function map3dMarkup(name) {
+  const id = map3dPlaces[name];
+  if (!id) return "";
+  const link = (hash, label) =>
+    `<a href="${map3d}#${hash}" target="_blank" rel="noopener">${label}</a>`;
+  // The hostel laundry is inside the blocks; its pin in the 3D map is the card machine, so no way there.
+  const ways = ["gate", "kamsis"]
+    .filter((from) => from !== id && id !== "dobi_kamsis")
+    .map((from) => link(`r=${from},${id}`, from === "gate" ? "从校门怎么走" : "从宿舍怎么走"))
+    .join("");
+  return `<p class="map3d-links" data-map-tool>${link("p=" + id, "在 3D 里看")}${ways}</p>`;
+}
 function kamsisOfficeMarkup() {
   const managed=window.PMS_KAMSIS_RECORD;
   if(managed){
@@ -359,5 +400,5 @@ function reportButton(name) {
 }
 
 function feloMarkup() {
-  return '<h3>宿舍有事，找 Felo</h3><p>生病时请致电当天值班的 Felo-on-call，说明自己的 Block、房号和情况。值班电话请查看宿舍最新值班表。</p><p>Felo 办公室每天 21:00–23:00 开放，包括周末；此安排与 Kamsis 管理办公室的日间办公时间不同。</p><h4>紧急值班 · Felo-on-call</h4><ul><li>周一至周五：17:00 至隔天 08:00。</li><li>周六、周日：24 小时紧急值班。</li></ul><p>宿舍主任（Ketua Felo）：En. Akhwan Hafis bin Akmal Hidzri</p><p><a href="tel:+60132899987">013-289 9987</a></p><details><summary>什么事情可以找 Felo？</summary><ul><li>紧急情况下申请夜间离开宿舍。</li><li>回乡申请及 i-Kamsis 批准手续；请通过 SPMP 的 i-Kamsis 至少提前 3 天申请。</li><li>办公时间后的住宿问题。</li><li>办公时间后或周末，需要送院的紧急情况。</li></ul></details><p class="detail-source">根据你提供的现场告示整理，值班人员与安排以宿舍最新通知为准。</p><p><a href="photos/felo-office.jpeg" target="_blank" rel="noopener noreferrer">查看 Felo 办公室告示</a> · <a href="photos/felo-board.jpeg" target="_blank" rel="noopener noreferrer">查看宿舍 Felo 名单</a></p>';
+  return '<h3>宿舍有事，找 Felo</h3><p>生病时请致电当天值班的 Felo-on-call，说明自己的 Block、房号和情况。值班电话请查看宿舍最新值班表。</p><p>Felo 办公室每天 21:00–23:00 开放，包括周末；此安排与 Kamsis 管理办公室的日间办公时间不同。</p><h4>紧急值班 · Felo-on-call</h4><ul><li>周一至周五：17:00 至隔天 08:00。</li><li>周六、周日：24 小时紧急值班。</li></ul><p>宿舍主任（Ketua Felo）：En. Akhwan Hafis bin Akmal Hidzri</p><p><a href="tel:+60132899987">013-289 9987</a></p><details><summary>什么事情可以找 Felo？</summary><ul><li>紧急情况下申请夜间离开宿舍。</li><li>回乡申请及 i-Kamsis 批准手续；请通过 SPMP 的 i-Kamsis 至少提前 3 天申请。</li><li>办公时间后的住宿问题。</li><li>办公时间后或周末，需要送院的紧急情况。</li></ul></details><p class="detail-source">根据宿舍现场告示整理，值班人员与安排以宿舍最新通知为准。</p><p><a href="photos/felo-office.jpeg" target="_blank" rel="noopener noreferrer">查看 Felo 办公室告示</a> · <a href="photos/felo-board.jpeg" target="_blank" rel="noopener noreferrer">查看宿舍 Felo 名单</a></p>';
 }

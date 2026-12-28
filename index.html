@@ -23,13 +23,13 @@
     <link rel="stylesheet" href="polish.css?v=1.23" />
     <link rel="stylesheet" href="navigation.css?v=1.23" />
     <script src="campus-light.js?v=1.26"></script>
-    <script src="ui-copy.js?v=1.29"></script>
+    <script src="ui-copy.js?v=1.30"></script>
     <script src="ui-core.js?v=1.23"></script>
     <link rel="stylesheet" href="ui-system.css?v=1.23" />
     <link rel="stylesheet" href="mobile-layout.css?v=1.23" />
   <link rel="stylesheet" href="accounts.css?v=1.23" />
 <link rel="stylesheet" href="restore-theme.css?v=1.23">
-<link rel="stylesheet" href="display-fix.css?v=1.23"><link rel="stylesheet" href="look.css?v=1.27">
+<link rel="stylesheet" href="display-fix.css?v=1.23"><link rel="stylesheet" href="look.css?v=1.28">
 </head>
   <body>
     <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -256,114 +256,124 @@
       <section id="guide" class="page">
         <div class="intro">
           <div>
-            <div class="eyebrow">从这里开始</div>
             <h1>你好，新同学。</h1>
-            <p>以下为一般准备建议；具体要求以当届学校报到通知为准。</p>
+            <p>内容多来自学长姐经验，2026年10月3日整理。具体要求以学校的报到通知为准。</p>
           </div>
         </div>
         <div class="guide-layout">
           <aside class="guide-sidebar">
-            <p class="guide-nav-label">新生指南快捷目录</p>
-            <nav
-              class="guide-tools guide-contents"
-              aria-label="新生指南快捷目录"
-            >
-              <a href="#guide-preparation"
-                ><span class="guide-nav-number" aria-hidden="true">01</span
-                ><span>报到准备</span></a
-              ><a href="#guide-hostel"
-                ><span class="guide-nav-number" aria-hidden="true">02</span
-                ><span>宿舍生活</span></a
-              ><a href="#guide-digital"
-                ><span class="guide-nav-number" aria-hidden="true">03</span
-                ><span>网络与系统</span></a
-              ><a href="#guide-clubs"
-                ><span class="guide-nav-number" aria-hidden="true">04</span
-                ><span>学会与学生组织</span></a
-              ><a href="#guide-support"
-                ><span class="guide-nav-number" aria-hidden="true">05</span
-                ><span>联络与求助</span></a
-              >
-            </nav>
+            <nav class="guide-contents" aria-label="新生指南快捷目录"><a href="#guide-preparation">报到准备</a><a href="#guide-hostel">宿舍生活</a><a href="#guide-digital">网络与系统</a><a href="#guide-clubs">学会与学生组织</a><a href="#guide-support">联络与求助</a></nav>
           </aside>
           <div class="guide-content">
             <section class="guide-chapter" id="guide-preparation">
               <div class="guide-chapter-heading">
-                <span aria-hidden="true">01</span>
                 <h2>报到准备</h2>
               </div>
-              <div class="articles">
-                <article class="article">
-                  <span class="big">01</span>
-                  <h2>报到前的准备</h2>
-                  <ul>
-                    <li>查看录取通知书，确认报到日期。</li>
-                    <li>按校方清单准备所需文件。</li>
-                    <li>提前安排交通及住宿。</li>
-                  </ul>
-                </article>
-                <article class="article">
-                  <span class="big">02</span>
-                  <h2>报到当天</h2>
-                  <ul>
-                    <li>按报到通知指定的时间和地点办理手续。</li>
-                    <li>保存相关负责人的联络方式。</li>
-                    <li>认识所属科系及基本校园设施。</li>
-                  </ul>
-                </article>
-                <article class="article">
-                  <span class="big">03</span>
-                  <h2>适应校园生活</h2>
-                  <ul>
-                    <li>查看课表与新生说明会安排。</li>
-                    <li>阅读学校正式的校园及宿舍条例。</li>
-                    <li>认识同学、讲师及校内求助渠道。</li>
-                  </ul>
-                </article>
-              </div>
-              <section class="guide-block" id="arrival-route">
-                <h3>报到当天，先去哪里？</h3>
+              <section class="guide-block" id="checklist">
+                <div class="checklist-head">
+                  <h3>我的新生报到清单</h3>
+                  <div id="check-progress" role="status"></div>
+                </div>
+                <div id="check-items" class="check-grid"></div>
+                <div class="checklist-foot">
+                  <p id="storage-note"></p>
+                  <button class="soft-button" id="reset-checklist">
+                    重置清单
+                  </button>
+                </div>
+              </section>
+              <div class="place-rows">
+              <details class="place-row" id="arrival-route">
+                <summary><h3 class="row-name">报到当天，先去哪里？</h3><span class="row-note">先到 Bizz Mall 报到、拿钥匙，再去宿舍</span></summary>
+                <div class="place-body">
                 <ol class="arrival-steps">
                   <li>从校门进入校园。</li>
                   <li>前往 Bizz Mall 报到、交资料及领取宿舍钥匙。</li>
                   <li>确认自己的 Block 与房号，再前往宿舍。</li>
                 </ol>
-                <p class="detail-source">
-                  学长姐经验分享 · 具体安排请留意校方官方群通知。
-                </p>
-              </section>
-              <section class="guide-block" id="orientation-clothes">
-                <h3>迎新服装，记得提前准备</h3>
+                <p class="map3d-links" data-map-tool><a href="https://liaoyanyi659-hue.github.io/map-pms-3d/#r=gate,bizz_mall" target="_blank" rel="noopener">从校门走到 Bizz Mall</a></p>
+                </div>
+              </details>
+              <details class="place-row" id="orientation-clothes">
+                <summary><h3 class="row-name">迎新服装，记得提前准备</h3><span class="row-note">至少两套白色衬衫</span></summary>
+                <div class="place-body">
                 <p><strong>至少准备两套白色衬衫，迎新活动时需要穿。</strong></p>
-              </section>
-              <section class="guide-block" id="checklist">
-                <h3>我的新生报到清单</h3>
-                <p>
-                  一般准备建议，具体文件及住宿要求以当届报到通知为准。勾选只保存在这台设备的浏览器中。
-                </p>
-                <div id="check-progress" role="status"></div>
-                <div id="check-items" class="check-grid"></div>
-                <p id="storage-note"></p>
-                <button class="soft-button" id="reset-checklist">
-                  重置清单
-                </button>
-              </section>
+                </div>
+              </details>
+              </div>
             </section>
             <section class="guide-chapter" id="guide-hostel">
               <div class="guide-chapter-heading">
-                <span aria-hidden="true">02</span>
                 <h2>宿舍生活</h2>
               </div>
-              <section class="guide-block" id="hostel-blocks">
-                <h3>宿舍分区 · Kamsis</h3>
-                <p>
-                  <strong>男生宿舍：Block A–E。女生宿舍：Block 1–5。</strong>
-                </p>
-                <p>
-                  报到时先确认自己的 Block
-                  和房号，再跟着现场标示找宿舍。地图目前标示宿舍区域，尚未逐栋定位。
-                </p>
-                <h4>想带摩托或汽车来学校？</h4>
+              <div class="place-rows">
+              <details class="place-row" id="hostel-blocks">
+                <summary><h3 class="row-name">宿舍分区 · Kamsis</h3><span class="row-note">男生 Block A–E，女生 Block 1–5</span></summary>
+                <div class="place-body">
+                  <p>点自己的 Block，在 3D 地图里看是哪一栋。</p>
+                  <div class="block-links" data-map-tool>
+                    <h4>男生宿舍</h4>
+                    <p data-no-translate><a href="https://liaoyanyi659-hue.github.io/map-pms-3d/#o=BLD_Building_34" target="_blank" rel="noopener" aria-label="Block A">A</a><a href="https://liaoyanyi659-hue.github.io/map-pms-3d/#o=BLD_Building_35" target="_blank" rel="noopener" aria-label="Block B">B</a><a href="https://liaoyanyi659-hue.github.io/map-pms-3d/#o=BLD_Building_31" target="_blank" rel="noopener" aria-label="Block C">C</a><a href="https://liaoyanyi659-hue.github.io/map-pms-3d/#o=BLD_Building_32" target="_blank" rel="noopener" aria-label="Block D">D</a><a href="https://liaoyanyi659-hue.github.io/map-pms-3d/#o=BLD_Building_29" target="_blank" rel="noopener" aria-label="Block E">E</a></p>
+                    <h4>女生宿舍</h4>
+                    <p data-no-translate><a href="https://liaoyanyi659-hue.github.io/map-pms-3d/#o=BLD_Building_27" target="_blank" rel="noopener" aria-label="Block 1">1</a><a href="https://liaoyanyi659-hue.github.io/map-pms-3d/#o=BLD_roof_021h_hostel" target="_blank" rel="noopener" aria-label="Block 2">2</a><a href="https://liaoyanyi659-hue.github.io/map-pms-3d/#o=BLD_Building_26" target="_blank" rel="noopener" aria-label="Block 3">3</a><a href="https://liaoyanyi659-hue.github.io/map-pms-3d/#o=BLD_roof_023h_hostel" target="_blank" rel="noopener" aria-label="Block 4">4</a><a href="https://liaoyanyi659-hue.github.io/map-pms-3d/#o=BLD_Building_23" target="_blank" rel="noopener" aria-label="Block 5">5</a></p>
+                  </div>
+                  <p>报到时先确认自己的 Block 和房号，再跟着现场标示找宿舍。</p>
+                </div>
+              </details>
+              <details class="place-row" id="hostel-facilities">
+                <summary><h3 class="row-name">宿舍设施与生活空间</h3><span class="row-note">二人房或四人房，厕所和冲凉房每层共用</span></summary>
+                <div class="place-body">
+                <div class="hostel-tips">
+                  <article>
+                    <h4>房间与厕所</h4>
+                    <p>宿舍有二人房和四人房。每层有两大间共用厕所，每间内至少有三个厕所隔间和三个冲凉房。</p>
+                  </article>
+                  <article>
+                    <h4>插座与储物</h4>
+                    <p>每个插座位置只有一个插口；房间设有双开门大衣橱。</p>
+                  </article>
+                  <article>
+                    <h4>男生宿舍饮水机</h4>
+                    <p>Block A／Block B 区域与 Block C／Block D 区域各有一台饮水机。</p>
+                  </article>
+                  <article>
+                    <h4>楼层与晾衣区</h4>
+                    <p>宿舍楼层为 G 楼至 4 楼。G 楼的晾衣区在左右两侧的中间位置；1–4 楼的晾衣区在门口就能看到。</p>
+                  </article>
+                </div>
+                </div>
+              </details>
+              <details class="place-row" id="hostel-living">
+                <summary><h3 class="row-name">入住前，学长姐的小提醒</h3><span class="row-note">先检查房间，打扫用品和枕头自己带</span></summary>
+                <div class="place-body">
+                <div class="hostel-tips">
+                  <article>
+                    <h4>宿舍入住检查</h4>
+                    <p>入住时先检查灯、风扇、门锁、水管和衣橱。发现损坏先拍照，再找 Felo 老师或负责的学长姐，并说明 Block、房号和损坏情况。</p>
+                  </article>
+                  <article>
+                    <h4>房间设备坏了怎么办？</h4>
+                    <p>迎新期间，如果房间的灯、风扇、水管、门锁等设备损坏，可以找 Felo 老师或负责的学长姐协助。说明 Block、房号和损坏情况，方便他们跟进。</p>
+                    <p data-map-tool><a href="complaints.html">填写设施报修</a></p>
+                  </article>
+                  <article>
+                    <h4>打扫用品记得自己带</h4>
+                    <p>记得带扫把、垃圾桶、垃圾袋和其他打扫用品，学校通常不提供。可以先和室友商量哪些用品一起准备。</p>
+                  </article>
+                  <article>
+                    <h4>睡得舒服一点</h4>
+                    <p>建议自带自己习惯的枕头。</p>
+                  </article>
+                  <article>
+                    <h4>Printer 可以带</h4>
+                    <p>根据同学分享，可以带 Printer，也可以在宿舍提供收费打印／复印服务；具体经营安排以宿舍管理方要求为准。</p>
+                  </article>
+                </div>
+                </div>
+              </details>
+              <details class="place-row" id="hostel-vehicle">
+                <summary><h3 class="row-name">想带摩托或汽车来学校？</h3><span class="row-note">先申请：摩托 Sem 2 起，汽车 Sem 3 起</span></summary>
+                <div class="place-body">
                 <p>
                   可通过 SPMP 或到 HEP 申请：Sem 2 起可申请带摩托，Sem 3
                   起可申请带汽车。先完成申请并确认获批，再按学校要求停放。
@@ -377,96 +387,18 @@
                   资料由同学于 2026年10月3日补充；车辆申请条件与批准安排以 HEP
                   最新通知为准。
                 </p>
-              </section>
-              <section class="guide-block" id="hostel-facilities">
-                <h3>宿舍设施与生活空间</h3>
-                <div class="hostel-tips">
-                  <article>
-                    <h4>插座与储物</h4>
-                    <p>每个插座位置只有一个插口；房间设有双开门大衣橱。</p>
-                  </article>
-                  <article>
-                    <h4>男生宿舍饮水机</h4>
-                    <p>
-                      Block A／Block B 区域与 Block C／Block D
-                      区域各有一台饮水机。
-                    </p>
-                  </article>
-                  <article>
-                    <h4>楼层与晾衣区</h4>
-                    <p>
-                      宿舍楼层为 G 楼至 4 楼。G
-                      楼的晾衣区在左右两侧的中间位置；1–4
-                      楼的晾衣区在门口就能看到。
-                    </p>
-                  </article>
                 </div>
-                <p class="detail-source">
-                  学长姐经验分享 · 具体安排请留意校方官方群通知。
-                </p>
-              </section>
-              <section class="guide-block" id="hostel-living">
-                <h3>入住前，学长姐的小提醒</h3>
-                <div class="hostel-tips">
-                  <article>
-                    <h4>宿舍入住检查</h4>
-                    <p>
-                      入住时先检查灯、风扇、门锁、水管和衣橱。发现损坏先拍照，再找
-                      Felo 老师或负责的学长姐，并说明 Block、房号和损坏情况。
-                    </p>
-                  </article>
-                  <article>
-                    <h4>房间设备坏了怎么办？</h4>
-                    <p>
-                      迎新期间，如果房间的灯、风扇、水管、门锁等设备损坏，可以找
-                      Felo 老师或负责的学长姐协助。说明
-                      Block、房号和损坏情况，方便他们跟进。
-                    </p>
-                  </article>
-                  <article>
-                    <h4>房间与厕所</h4>
-                    <p>
-                      宿舍有二人房和四人房。每层有两大间共用厕所，每间内至少有三个厕所隔间和三个冲凉房。
-                    </p>
-                  </article>
-                  <article>
-                    <h4>打扫用品记得自己带</h4>
-                    <p>
-                      记得带扫把、垃圾桶、垃圾袋和其他打扫用品，学校通常不提供。可以先和室友商量哪些用品一起准备。
-                    </p>
-                  </article>
-                  <article>
-                    <h4>不舒服，联系 Felo-on-call</h4>
-                    <p>
-                      生病时请致电当天值班的 Felo-on-call，说明自己的
-                      Block、房号和情况。值班电话请查看宿舍最新值班表。
-                    </p>
-                  </article>
-                  <article>
-                    <h4>Printer 可以带</h4>
-                    <p>
-                      根据同学分享，可以带
-                      Printer，也可以在宿舍提供收费打印／复印服务；具体经营安排以宿舍管理方要求为准。
-                    </p>
-                  </article>
-                  <article>
-                    <h4>外出记得准时回来</h4>
-                    <p>
-                      根据同学提醒，超过规定／获批的外出时间回校，会被罚款和没收学生卡。出门前确认回校时间，并为等车和路程预留时间；实际处分以校方执行为准。
-                    </p>
-                  </article>
-                  <article>
-                    <h4>睡得舒服一点</h4>
-                    <p>建议自带自己习惯的枕头。</p>
-                  </article>
+              </details>
+              <details class="place-row" id="hostel-return">
+                <summary><h3 class="row-name">外出记得准时回来</h3><span class="row-note">周一至周四 19:00 前，周五至周日 22:00 前</span></summary>
+                <div class="place-body">
+                <p>根据同学提醒，超过规定／获批的外出时间回校，会被罚款和没收学生卡。出门前确认回校时间，并为等车和路程预留时间；实际处分以校方执行为准。</p>
+                <p>按提供的指南，需学生卡、有领衣服、长裤及包鞋。周一至周四门禁 08:00–19:00，周五至周日 08:00–22:00；周五 12:00–14:00 暂停出入。实际安排以校方通知为准。</p>
                 </div>
-                <p class="detail-source">
-                  以上为同学于
-                  2026年10月3日提供的住宿经验与提醒，非校方正式规章。
-                </p>
-              </section>
-              <section class="guide-block" id="holiday-departure">
-                <h3>放假离校前，记得申请</h3>
+              </details>
+              <details class="place-row" id="holiday-departure">
+                <summary><h3 class="row-name">放假离校前，记得申请</h3><span class="row-note">离校前 3–5 天，在 SPMP 申请</span></summary>
+                <div class="place-body">
                 <p>
                   放假离校需要在 SPMP 提交申请。建议在离校前 3–5
                   天申请，预留处理时间，避免临时出现状况。
@@ -478,18 +410,22 @@
                   rel="noopener noreferrer"
                   >打开 SPMP PMS</a
                 >
-                <p class="detail-source">
-                  学长姐经验分享 · 具体安排请留意校方官方群通知。
-                </p>
-              </section>
+                </div>
+              </details>
+              </div>
             </section>
             <section class="guide-chapter" id="guide-digital">
               <div class="guide-chapter-heading">
-                <span aria-hidden="true">03</span>
                 <h2>网络与系统</h2>
               </div>
-              <section class="guide-block" id="campus-network">
-                <h3>校园网络 · eduroam</h3>
+              <div class="place-rows" id="student-systems">
+                <a class="place-row link-row" href="https://spmp.pms.edu.my/" target="_blank" rel="noopener noreferrer"><h3 class="row-name" data-no-translate>SPMP</h3><span class="row-note">i-Kamsis、课程管理、个人信息、实习（Intern／Latihan Industri）等学生事务。</span></a>
+                <a class="place-row link-row" href="https://polycc.cidos.edu.my/" target="_blank" rel="noopener noreferrer"><h3 class="row-name" data-no-translate>CIDOS</h3><span class="row-note">作业、要求和截止日期。讲师另外给链接的，用讲师的。</span></a>
+              </div>
+              <div class="place-rows">
+              <details class="place-row" id="campus-network">
+                <summary><h3 class="row-name">校园网络 · eduroam</h3><span class="row-note">用学校发的 Microsoft 账号登录</span></summary>
+                <div class="place-body">
                 <ol>
                   <li>开学后，先领取学校发给学生的 Microsoft 账号。</li>
                   <li>下载学校指引使用的 eduroam 配置应用。</li>
@@ -507,50 +443,21 @@
                   以上连接步骤由同学提供；实际使用的应用、账号格式及设置以开学后的学校指引为准。若搜不到学校或登录失败，请向学校
                   IT 单位确认。
                 </p>
-              </section>
-              <section class="guide-block" id="mobile-signal">
-                <h3>手机信号 · 学长姐经验</h3>
-                <p><strong>学长姐推荐：Digi、Yes。</strong></p>
-                <p>
+                </div>
+              </details>
+              <details class="place-row" id="mobile-signal">
+                <summary><h3 class="row-name">手机信号 · 学长姐经验</h3><span class="row-note">学长姐推荐 Digi 和 Yes</span></summary>
+                <div class="place-body">
+<p>
                   这是同学的使用经验；实际信号会因宿舍
                   Block、房间位置、手机及使用时段而异。
                 </p>
                 <p class="detail-source">资料由同学于 2026年10月3日分享。</p>
-              </section>
-              <section class="guide-block" id="student-systems">
-                <h3>常用学生系统入口</h3>
-                <div class="hostel-tips">
-                  <article>
-                    <h4>SPMP</h4>
-                    <p>
-                      i-Kamsis、课程管理、个人信息、实习（Intern／Latihan
-                      Industri）等学生事务。
-                    </p>
-                    <a
-                      href="https://spmp.pms.edu.my/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >打开 SPMP PMS</a
-                    >
-                  </article>
-                  <article>
-                    <h4>CIDOS</h4>
-                    <p>
-                      科目的 Assignment
-                      通常会发布在这里。按讲师指示进入对应课程，查看作业要求与截止日期。
-                    </p>
-                    <a
-                      href="https://polycc.cidos.edu.my/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >打开 CIDOS</a
-                    >
-                    <p>若讲师提供专用课程链接，请以该链接为准。</p>
-                  </article>
                 </div>
-              </section>
-              <section class="guide-block" id="timetable-guide">
-                <h3>第一周上课：怎么看课表？</h3>
+              </details>
+              <details class="place-row" id="timetable-guide">
+                <summary><h3 class="row-name">第一周上课：怎么看课表？</h3><span class="row-note">课程编号、课室代码和 PA 是什么意思</span></summary>
+                <div class="place-body">
                 <p>
                   入学后，登录 SPMP
                   查看自己的课程表。请确认班级、学期和最新版本；下图仅为课表阅读示例。
@@ -644,18 +551,21 @@
                   课表图片及课室位置说明由同学提供；实际课程、课室与 PA
                   安排以自己的最新课表和校方通知为准。
                 </p>
-              </section>
+                </div>
+              </details>
+              </div>
             </section>
             <section class="guide-chapter" id="guide-clubs">
               <div class="guide-chapter-heading">
-                <span aria-hidden="true">04</span>
                 <h2>学会与学生组织</h2>
               </div>
               <p class="clubs-intro">
                 想参加活动、认识朋友，先看看各个学会在做什么。以下介绍及推荐来自学长姐分享，招募条件与活动安排以当届公告为准。
               </p>
-              <section class="guide-block" id="club-joining">
-                <h3>学会怎么加入？</h3>
+              <div class="place-rows">
+              <details class="place-row" id="club-joining">
+                <summary><h3 class="row-name">学会怎么加入？</h3><span class="row-note">迎新后 3–4 星期招募，多数要面试</span></summary>
+                <div class="place-body">
                 <p>
                   通常在迎新会结束后 3–4
                   星期，官方群会公布招募时间，请记得留意消息！
@@ -664,12 +574,11 @@
                   大多数活跃的学会通常会安排面试；JPP
                   则会在指定时间举办竞选。报名、面试和竞选日期以当届公告为准。
                 </p>
-                <p class="detail-source">
-                  学长姐经验分享 · 具体安排请留意校方官方群通知。
-                </p>
-              </section>
-              <section class="club-category">
-                <h3>兴趣、活动与服务</h3>
+                </div>
+              </details>
+              <details class="place-row" id="club-interest">
+                <summary><h3 class="row-name">兴趣、活动与服务</h3><span class="row-note"><span data-no-translate>MLC, RAPI, Protege, Orator, RSY, PRS, PROSIS, SRN, SRM</span></span></summary>
+                <div class="place-body">
                 <div class="club-grid">
                   <article class="club-card">
                     <div class="club-card-top"><h4>MLC</h4></div>
@@ -681,7 +590,6 @@
                     <p class="club-fullname">Rakan Pusat Islam</p>
                     <p>协助 Pusat Islam／清真寺管理与相关事务。</p>
                     <div class="club-experience">
-                      <span>学长姐分享</span>
                       <p>华人成员较少，成员友善。</p>
                     </div>
                   </article>
@@ -698,7 +606,6 @@
                     <p class="club-fullname">Rakan Siswa YADIM</p>
                     <p>规模较大的学生社团。</p>
                     <div class="club-experience">
-                      <span>学长姐分享</span>
                       <p>成员友善，容易相处。</p>
                     </div>
                   </article>
@@ -707,7 +614,6 @@
                     <p class="club-fullname">Pembimbing Rakan Siswa</p>
                     <p>据学长姐分享，侧重学生娱乐与活动。</p>
                     <div class="club-experience">
-                      <span>学长姐分享</span>
                       <p>成员很团结。</p>
                     </div>
                   </article>
@@ -724,7 +630,6 @@
                     </div>
                     <p>面向非穆斯林学生的活动社团。</p>
                     <div class="club-experience">
-                      <span>学长姐分享</span>
                       <p>
                         推荐加入；据同学经验，有较多获得国际活动证书（Sijil）的机会，视当届活动而定。
                       </p>
@@ -737,16 +642,17 @@
                     </div>
                     <p>参与国际活动的筹办与协调。</p>
                     <div class="club-experience">
-                      <span>学长姐分享</span>
                       <p>
                         推荐加入；据同学经验，有较多参与国际活动的机会，视当届安排而定。
                       </p>
                     </div>
                   </article>
                 </div>
-              </section>
-              <section class="club-category">
-                <h3>学生代表与宿舍管理</h3>
+                </div>
+              </details>
+              <details class="place-row" id="club-representatives">
+                <summary><h3 class="row-name">学生代表与宿舍管理</h3><span class="row-note">JPP 和 JPKK，都要竞选</span></summary>
+                <div class="place-body">
                 <div class="club-grid">
                   <article class="club-card">
                     <div class="club-card-top">
@@ -756,7 +662,6 @@
                     <p class="club-fullname">Jawatankuasa Perwakilan Pelajar</p>
                     <p>学生会，需参加竞选。</p>
                     <div class="club-experience">
-                      <span>学长姐分享</span>
                       <p>
                         学长姐个人不太推荐：工作较多、比较累，加入前先考虑课业与时间安排。
                       </p>
@@ -770,9 +675,11 @@
                     <p>宿舍管理相关学生组织，需参加竞选。</p>
                   </article>
                 </div>
-              </section>
-              <section class="club-category">
-                <h3>科系专属社团</h3>
+                </div>
+              </details>
+              <details class="place-row" id="club-department">
+                <summary><h3 class="row-name">科系专属社团</h3><span class="row-note"><span data-no-translate>Bit Byte Club (JTMK), MESA (JKM)</span></span></summary>
+                <div class="place-body">
                 <div class="club-grid">
                   <article class="club-card">
                     <div class="club-card-top">
@@ -787,21 +694,21 @@
                     <p>JKM 学生专属社团，负责 JKM 学生活动。</p>
                   </article>
                 </div>
-              </section>
-              <p class="updated-meta">资料更新：2026-10-03</p>
+                </div>
+              </details>
+              </div>
             </section>
             <section class="guide-chapter" id="guide-support">
               <div class="guide-chapter-heading">
-                <span aria-hidden="true">05</span>
                 <h2>联络与求助</h2>
               </div>
               <section class="guide-block" id="contacts">
                 <h3>常用联络方式</h3>
-                <div id="contact-list" class="contact-grid"></div>
+                <div id="contact-list" class="place-rows"></div>
               </section>
               <section class="guide-block" id="faq">
                 <h3>新生常见问题</h3>
-                <div id="faq-list"></div>
+                <div id="faq-list" class="place-rows"></div>
               </section>
             </section>
           </div>
@@ -960,6 +867,7 @@
                   <li><strong>学生卡</strong>：进出校园需交由警备处扫码。</li>
                 </ul>
                 <p>校门口设有 ATM，可按需要提款。</p>
+                <p class="map3d-links" data-map-tool><a href="https://liaoyanyi659-hue.github.io/map-pms-3d/#p=gate" target="_blank" rel="noopener">在 3D 里看</a></p>
                 <p class="updated-meta">资料更新：2026-10-02</p>
               </div>
             </details>
@@ -1198,7 +1106,7 @@
                   目前出门可选择 Grab 或
                   Taxi，没有巴士服务。先确认有车接单，再安排出发；回程也记得提前约好。
                 </p>
-                <button type="button" class="soft-button" data-read-target="hostel-blocks">查看带车申请与校外停车说明</button>
+                <button type="button" class="soft-button" data-read-target="hostel-vehicle">查看带车申请与校外停车说明</button>
                 <p class="detail-source">
                   资料由同学于 2026年10月3日补充；车辆申请条件与批准安排以 HEP
                   最新通知为准。
@@ -1553,20 +1461,20 @@
       ><a href="community.html">校园社区 · Community</a>
     </footer>
     <script src="life-data.js?v=1.27"></script>
-    <script src="enhancements.js?v=1.27"></script>
+    <script src="enhancements.js?v=1.28"></script>
     <script src="map-ui.js?v=1.27"></script>
     <script src="photo-sizes.js?v=1.22"></script>
-    <script src="app.js?v=1.27"></script>
-    <script src="guide-tools.js?v=1.26"></script>
-    <script src="life-list.js?v=1.27"></script>
-    <script src="site-tools.js?v=1.27"></script>
+    <script src="app.js?v=1.28"></script>
+    <script src="guide-tools.js?v=1.28"></script>
+    <script src="life-list.js?v=1.28"></script>
+    <script src="site-tools.js?v=1.28"></script>
     <script src="language.js?v=1.17"></script>
-    <script src="usability.js?v=1.27"></script>
+    <script src="usability.js?v=1.28"></script>
     <script src="campus-entry.js?v=1.27"></script>
     <script src="forum-config.js?v=1.17"></script>
-    <script src="cms-public.js?v=1.28"></script>
+    <script src="cms-public.js?v=1.29"></script>
     <script src="complete.js?v=1.27"></script>
-    <script src="navigation.js?v=1.21"></script>
+    <script src="navigation.js?v=1.28"></script>
     <script src="ui-friendly.js?v=1.27"></script>
     <script src="mobile-layout.js?v=1.27"></script>
   <script src="accounts.js?v=1.27"></script>
